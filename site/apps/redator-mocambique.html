@@ -45,7 +45,6 @@ a.btn{text-decoration:none;display:inline-block;border-radius:10px;border:1px so
 <div class="row"><input type="text" id="lnk" inputmode="url" placeholder="Ou cole o link da vaga (https://...)" style="flex:1;min-width:200px"><button type="button" id="lkb">Extrair do link</button></div>
 <div class="row"><button type="button" onclick="$('pic').click()">Anexar foto da vaga</button><input id="pic" type="file" accept="image/*" multiple hidden><span class="cnt" id="th"></span></div>
 <details class="opt"><summary>Gerar vários links de uma só vez</summary><textarea id="lks" rows="4" placeholder="Um link por linha (até 10)"></textarea><div class="row"><button type="button" id="lkg">Gerar todos</button><button type="button" id="lkr" hidden>Tentar de novo os que falharam</button></div></details>
-<label class="opt"><input type="checkbox" id="ctx" checked> Incluir dicas de candidatura e perguntas frequentes</label>
 <label class="opt"><input type="checkbox" id="lmp" checked> Limpar o texto colado (emojis, divulgação, repetições)</label>
 <label class="opt"><input type="checkbox" id="rev" checked> Revisão extra de gramática (mais lenta)</label>
 <div class="row"><button class="main" id="go">Gerar publicação</button><button id="clr">Limpar</button></div>
@@ -55,7 +54,7 @@ a.btn{text-decoration:none;display:inline-block;border-radius:10px;border:1px so
   <details class="card" id="dfc" hidden><summary>O que a revisão mudou</summary><div id="dfl" class="cnt"></div></details>
   <div class="card"><h2>Bloco 1 · Título <button data-c="t">Copiar</button></h2><input type="text" id="t"></div>
   <div class="card"><h2>Bloco 2 · Etiquetas <button data-c="l">Copiar</button></h2><textarea class="mono" id="l" rows="3"></textarea><div class="cnt" id="n"></div></div>
-  <div class="card"><h2>Bloco 3 · Código HTML <span><button type="button" id="tgl">Ver texto</button> <button data-c="h">Copiar</button></span></h2><textarea class="mono" id="h" rows="16"></textarea><iframe id="pv" hidden sandbox="allow-same-origin allow-popups" title="Pré-visualização do texto" style="width:100%;height:420px;border:1px solid var(--bd);border-radius:10px;background:var(--card)"></iframe><div class="row"><button type="button" id="ltb">Verificar ortografia</button><span class="cnt" id="ltm"></span></div><div class="cnt" id="orm"></div></div>
+  <div class="card"><h2>Bloco 3 · Código HTML <span><button type="button" id="tgl">Ver texto</button> <button data-c="h">Copiar</button></span></h2><textarea class="mono" id="h" rows="16"></textarea><iframe id="pv" hidden sandbox="allow-same-origin allow-popups" title="Pré-visualização do texto" style="width:100%;height:420px;border:1px solid var(--bd);border-radius:10px;background:var(--card)"></iframe><div class="row"><button type="button" id="ltb">Verificar ortografia</button><span class="cnt" id="ltm"></span></div><div class="cnt" id="orm"></div><label class="opt"><input type="checkbox" id="alg" checked> Anexar o logótipo da empresa ao post</label><div class="cnt" id="lgm"></div></div>
   <div class="card"><h2>Bloco 4 · Descrição para pesquisa <button data-c="dsc">Copiar</button></h2><textarea class="mono" id="dsc" rows="3" maxlength="150"></textarea><div class="cnt" id="dsn"></div><div class="row"><button type="button" id="fly">Copiar dados para flyer</button></div></div>
   <div class="card"><h2>Importar no Blogger (.xml)</h2>
     <label class="opt" style="margin-top:0"><input type="checkbox" id="drf" checked> Importar como rascunho</label>
@@ -185,15 +184,11 @@ const EX=[
  html:'<p>Estão abertas, até 30 de Janeiro de 2027, as candidaturas ao cargo de <b>Assistente de Atendimento</b> (1 vaga), em regime de contrato, na <b>Clínica Vida Plena</b>, em Quelimane, província da Zambézia.</p>\n\n<h2>Responsabilidades e atribuições</h2>\n<ul>\n  <li>Atender os pacientes;</li>\n  <li>Dar apoio à recepção;</li>\n  <li>Marcar consultas;</li>\n</ul>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Ter a 12.ª classe completa;</li>\n  <li>Ter boa comunicação;</li>\n</ul>'+AP('<p><b>Candidaturas até 30 de Janeiro de 2027</b>. Para participar, entregue a candidatura na sede da Clínica Vida Plena, na Av. Samora Machel, em Quelimane, de segunda a sexta-feira, das 8h às 15h.</p>','30 DE JANEIRO DE 2027','A fonte refere uma taxa de ficha de 200 MT a pagar presencialmente: confirme directamente na sede oficial e nunca transfira dinheiro via M-Pesa/e-Mola para números particulares.'),
  avisos:[]}}
 ];
-const CTX=`Blocos de contexto: no fim do html, depois do alerta de segurança e antes da nota final, acrescenta:
-<h2>Dicas para a candidatura</h2> com <ul> de 3 dicas gerais e úteis (currículo, preparação, atenção ao prazo), itens terminados por ponto e vírgula; não afirmes nada sobre a empresa que não esteja na fonte.
-<h2>Perguntas frequentes</h2> com até 2 perguntas no formato <p><b>Pergunta?</b></p><p>Resposta.</p>, respondidas SOMENTE com informações da fonte (prazo, forma de candidatura, documentos, etapas). Omite a secção inteira se a fonte não permitir responder.`;
-const ctx=()=>$("ctx").checked?"\n"+CTX:"";
 const EXTXT="Exemplos de formato:\n"+EX.map((e,i)=>"Exemplo "+(i+1)+"\nEntrada: "+e.entrada+"\nSaída: "+JSON.stringify(e.saida)).join("\n\n");
 const SCHEMA={type:"OBJECT",properties:{titulo:{type:"STRING"},marcadores:{type:"STRING"},html:{type:"STRING"},avisos:{type:"ARRAY",items:{type:"STRING"}}},required:["titulo","marcadores","html","avisos"]};
 const SRCTXT=t=>t||"(consulte a imagem anexada)";
-const pPrompt=t=>RULES+"\n\n"+EXTRA+ctx()+"\n\n"+EXTXT+"\n\nAgora processe esta vaga.\nTexto da vaga:\n"+SRCTXT(t)+"\n\nResponda somente com o JSON.";
-const rPrompt=(t,r)=>"Actua como revisor de português de Moçambique (norma culta, grafia anterior ao Acordo Ortográfico de 1990) do portal Moz Carreiras. Abaixo estão as REGRAS, o TEXTO ORIGINAL da vaga e o JSON GERADO. Revê o JSON palavra a palavra: corrige TODOS os erros ortográficos (grafia, acentuação, hífenes, maiúsculas e minúsculas) e TODOS os erros de concordância e de gramática, sem deixar nenhum, e devolve o texto final já limpo, escrito em português formal de Moçambique. Relê frase a frase e corrige qualquer erro gramatical, em especial a concordância verbal (sujeito e verbo), a concordância nominal (artigo, nome, adjectivo e particípio, em género e número), as contracções, a regência, a crase, a pontuação, a acentuação e a coerência dos tempos verbais; garante o registo formal do português de Moçambique, sem coloquialismos; garante o vocabulário e a grafia de Moçambique; uniformiza a forma verbal nos itens das listas; confirma que título, etiquetas e HTML seguem as regras (formato e ordem das etiquetas, espaços substituídos por hífen, bloco final com data de validade, alerta e nota); remove ou corrige qualquer dado que não esteja na fonte. Confirma também a originalidade: se algum trecho (actividades, requisitos, etapas) estiver copiado ou quase igual à fonte, reescreve com outras palavras, mantendo exactos nomes, cargos, valores, datas, links, e-mails e contactos. Antes de responder, repete a revisão do texto já corrigido e confirma que não restam erros ortográficos, de concordância nem de registo; os nomes próprios, os valores, as datas, os links, os e-mails e os contactos mantêm-se exactos. Mantém o formato e as mesmas chaves, e não acrescentes informações novas.\n\nREGRAS:\n"+RULES+"\n\n"+EXTRA+ctx()+"\n\nTEXTO ORIGINAL:\n"+SRCTXT(t)+"\n\nJSON GERADO:\n"+JSON.stringify(r);
+const pPrompt=t=>RULES+"\n\n"+EXTRA+"\n\n"+EXTXT+"\n\nAgora processe esta vaga.\nTexto da vaga:\n"+SRCTXT(t)+"\n\nResponda somente com o JSON.";
+const rPrompt=(t,r)=>"Actua como revisor de português de Moçambique (norma culta, grafia anterior ao Acordo Ortográfico de 1990) do portal Moz Carreiras. Abaixo estão as REGRAS, o TEXTO ORIGINAL da vaga e o JSON GERADO. Revê o JSON palavra a palavra: corrige TODOS os erros ortográficos (grafia, acentuação, hífenes, maiúsculas e minúsculas) e TODOS os erros de concordância e de gramática, sem deixar nenhum, e devolve o texto final já limpo, escrito em português formal de Moçambique. Relê frase a frase e corrige qualquer erro gramatical, em especial a concordância verbal (sujeito e verbo), a concordância nominal (artigo, nome, adjectivo e particípio, em género e número), as contracções, a regência, a crase, a pontuação, a acentuação e a coerência dos tempos verbais; garante o registo formal do português de Moçambique, sem coloquialismos; garante o vocabulário e a grafia de Moçambique; uniformiza a forma verbal nos itens das listas; confirma que título, etiquetas e HTML seguem as regras (formato e ordem das etiquetas, espaços substituídos por hífen, bloco final com data de validade, alerta e nota); remove ou corrige qualquer dado que não esteja na fonte. Confirma também a originalidade: se algum trecho (actividades, requisitos, etapas) estiver copiado ou quase igual à fonte, reescreve com outras palavras, mantendo exactos nomes, cargos, valores, datas, links, e-mails e contactos. Antes de responder, repete a revisão do texto já corrigido e confirma que não restam erros ortográficos, de concordância nem de registo; os nomes próprios, os valores, as datas, os links, os e-mails e os contactos mantêm-se exactos. Mantém o formato e as mesmas chaves, e não acrescentes informações novas.\n\nREGRAS:\n"+RULES+"\n\n"+EXTRA+"\n\nTEXTO ORIGINAL:\n"+SRCTXT(t)+"\n\nJSON GERADO:\n"+JSON.stringify(r);
 
 
 const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
@@ -421,12 +416,40 @@ async function conferir(){
 }
 $("ltb").onclick=()=>{medir();conferir()};
 
+/* logótipos guardados na página Logótipos: só os confirmados entram nos posts */
+const LOGOS=new Map();
+const chaveLogo=s=>NZ(s).join(" ").replace(/ (mocambique|moz|sa|lda|limitada)$/g,"");
+async function repositorio(){try{const r=await fetch('logos.json',{cache:'no-cache'}),j=r.ok?await r.json():[];return j.filter(x=>x&&typeof x.n==='string'&&!x.v&&typeof x.img==='string'&&x.img.startsWith('data:image/'))}catch(e){return[]}}
+function carregarLogos(){
+  try{const q=indexedDB.open("mz_logos",1);q.onupgradeneeded=()=>q.result.createObjectStore("l");
+  q.onsuccess=()=>{const db=q.result,a=db.transaction("l").objectStore("l").getAll();a.onsuccess=async()=>{const repo=await repositorio();
+    LOGOS.clear();db.close();let falta=0;const bons=[...new Map(repo.concat(a.result.filter(x=>x.img&&!x.v)).map(x=>[chaveLogo(x.n),x])).values()];
+    bons.forEach(x=>{falta++;const im=new Image();im.onload=()=>{const z=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext("2d").drawImage(im,0,0,c.width,c.height);LOGOS.set(chaveLogo(x.n),{n:x.n,img:c.toDataURL("image/png")});if(!--falta)avisarLogo()};im.src=x.img});
+    if(!bons.length)avisarLogo()}}}catch(_){}
+}
+function logoDe(m,t){
+  const emp=tg(m,"empresa").replace(/-/g," ")||(String(t||"").match(/ (?:na|no|nas|nos) (.+) - [^-]+$/)||[])[1]||"";
+  return emp?LOGOS.get(chaveLogo(emp))||null:null;
+}
+function comLogo(h,m,t){
+  const l=$("alg").checked&&logoDe(m,t);if(!l)return h;
+  return '<p style="text-align: center;"><img src="'+l.img+'" alt="Logótipo: '+l.n.replace(/[&<>"]/g,"")+'" style="max-width: 220px; max-height: 160px; height: auto; background: #ffffff;"></p>\n'+h;
+}
+function avisarLogo(){
+  const e=$("lgm"),t=$("t").value;if(!e)return;const l=logoDe($("l").value,t);
+  e.textContent=!t?"":!$("alg").checked?"":l?"Logótipo anexado: "+l.n+".":"Sem logótipo confirmado para esta empresa. Acrescente-o na página Logótipos.";
+}
+["l","t"].forEach(i=>$(i).addEventListener("input",avisarLogo));
+$("alg").addEventListener("change",()=>{avisarLogo();if(!$("pv").hidden)setView(true)});
+addEventListener("focus",carregarLogos);document.addEventListener("visibilitychange",carregarLogos);
+carregarLogos();
+
 let mud=null;
 const HK="mz_hist",hist=()=>{try{return JSON.parse(ls.get(HK)||"[]")}catch(_){return[]}};
 const chave=l=>{const a=String(l).split(",").map(x=>x.trim()).filter(x=>/^(empresa|fun[cç][aã]o)-/i.test(x));return a.length>=2?a.map(x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()).sort().join("|"):""};
 function salvarHist(p){const a=hist().filter(x=>x.t!==p.t);a.unshift({t:p.t,l:p.l,h:p.h,ts:Date.now()});ls.set(HK,JSON.stringify(a.slice(0,50)));renderHist()}
 function renderHist(){const a=hist(),d=$("hl");d.textContent="";if(!a.length){d.textContent="Nada guardado ainda.";return}a.forEach((x,i)=>{const r=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");r.className="row";s.textContent=x.t;s.style.flex="1";b.textContent="Abrir";b.dataset.i=i;r.append(s,b);d.appendChild(r)})}
-$("hl").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=hist()[+b.dataset.i];if(!x)return;$("t").value=x.t;$("l").value=x.l;$("h").value=x.h;cnt();setView(false);$("dsc").value=descricao(x.t,x.l,x.h);dn();$("wr").hidden=true;$("dfc").hidden=true;$("orm").textContent="";$("ltm").textContent="";$("res").hidden=false;$("t").scrollIntoView({behavior:"smooth"})};
+$("hl").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=hist()[+b.dataset.i];if(!x)return;$("t").value=x.t;$("l").value=x.l;$("h").value=x.h;cnt();setView(false);avisarLogo();$("dsc").value=descricao(x.t,x.l,x.h);dn();$("wr").hidden=true;$("dfc").hidden=true;$("orm").textContent="";$("ltm").textContent="";$("res").hidden=false;$("t").scrollIntoView({behavior:"smooth"})};
 $("hcl").onclick=()=>{ls.set(HK,"[]");renderHist()};renderHist();
 
 function mudancas(a,b){const L=x=>(String(x.titulo||"")+"\n"+String(x.marcadores||"")+"\n"+String(x.html||"").replace(/<\/(p|li|h[1-6])>/gi,"\n").replace(/<[^>]+>/g,"")).split("\n").map(z=>z.trim()).filter(Boolean),A=L(a),B=L(b),sa=new Set(A),sb=new Set(B);return{del:A.filter(z=>!sb.has(z)),add:B.filter(z=>!sa.has(z))}}
@@ -544,7 +567,7 @@ function setView(ver){
   if(ver){
     const cs=getComputedStyle(document.documentElement),c=n=>cs.getPropertyValue(n).trim();const th=document.documentElement.getAttribute("data-theme"),sc=(th==="dark"||th==="light")?th:((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");
     v.onload=()=>{try{marcar(v.contentDocument)}catch(_){}try{v.style.height=Math.max(160,v.contentDocument.documentElement.scrollHeight+8)+"px"}catch(_){}};
-    v.srcdoc='<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="'+sc+'"><style>html{color-scheme:'+sc+'}html,body{background:'+c("--card")+'}body{margin:0;padding:12px 14px;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:'+c("--tx")+'}b{font-weight:700}h2{font-size:1.15rem;margin:1.2em 0 .4em}h3{font-size:1.02rem;margin:1em 0 .3em}p{margin:.6em 0}ul{padding-left:20px}a{color:'+c("--ac")+'}.erro{color:'+(c("--err")||"#dc2626")+';font-weight:700;text-decoration:underline wavy;text-underline-offset:3px}.sug{color:'+(c("--err")||"#dc2626")+';font-size:.68em;font-weight:600}</style>'+h.value;
+    v.srcdoc='<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="'+sc+'"><style>html{color-scheme:'+sc+'}html,body{background:'+c("--card")+'}body{margin:0;padding:12px 14px;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:'+c("--tx")+'}b{font-weight:700}h2{font-size:1.15rem;margin:1.2em 0 .4em}h3{font-size:1.02rem;margin:1em 0 .3em}p{margin:.6em 0}ul{padding-left:20px}a{color:'+c("--ac")+'}.erro{color:'+(c("--err")||"#dc2626")+';font-weight:700;text-decoration:underline wavy;text-underline-offset:3px}.sug{color:'+(c("--err")||"#dc2626")+';font-size:.68em;font-weight:600}</style>'+comLogo(h.value,$("l").value,$("t").value);
     v.hidden=false;h.hidden=true;b.textContent="Ver código";
   }else{v.hidden=true;h.hidden=false;b.textContent="Ver texto"}
 }
@@ -560,7 +583,7 @@ function show(r,extra,sem){
   const ul=$("wl");ul.textContent="";
   v.w.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
   $("wr").hidden=!v.w.length;$("res").hidden=false;
-  medir();conferir();
+  medir();conferir();avisarLogo();
 }
 
 $("go").onclick=async()=>{
@@ -615,7 +638,7 @@ const X=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&g
 const cur=()=>({t:$("t").value.trim(),l:$("l").value.replace(/\s*,\s*/g,", ").trim(),h:$("h").value});
 function xml(posts){
   const bid=$("bid").value.replace(/\D/g,"")||"0",dr=$("drf").checked,now=new Date().toISOString(),t0=Date.now();
-  const es=posts.map((p,i)=>"<entry><id>tag:blogger.com,1999:blog-"+bid+".post-"+(t0+i)+"</id><blogger:type>POST</blogger:type><blogger:status>"+(dr?"DRAFT":"LIVE")+"</blogger:status><author><name>Moz Carreiras</name></author><published>"+now+"</published><updated>"+now+"</updated><title type='text'>"+X(p.t)+"</title><content type='html'>"+X(p.h)+"</content>"+p.l.split(",").map(s=>s.trim()).filter(Boolean).map(l=>"<category scheme='http://www.blogger.com/atom/ns#' term='"+X(l)+"'/>").join("")+"</entry>").join("");
+  const es=posts.map((p,i)=>"<entry><id>tag:blogger.com,1999:blog-"+bid+".post-"+(t0+i)+"</id><blogger:type>POST</blogger:type><blogger:status>"+(dr?"DRAFT":"LIVE")+"</blogger:status><author><name>Moz Carreiras</name></author><published>"+now+"</published><updated>"+now+"</updated><title type='text'>"+X(p.t)+"</title><content type='html'>"+X(comLogo(p.h,p.l,p.t))+"</content>"+p.l.split(",").map(s=>s.trim()).filter(Boolean).map(l=>"<category scheme='http://www.blogger.com/atom/ns#' term='"+X(l)+"'/>").join("")+"</entry>").join("");
   return "<?xml version='1.0' encoding='UTF-8'?><feed xmlns='http://www.w3.org/2005/Atom' xmlns:blogger='http://schemas.google.com/blogger/2018'><id>tag:blogger.com,1999:blog-"+bid+"</id><updated>"+now+"</updated><title type='text'>Moz Carreiras</title><generator version='7.00' uri='http://www.blogger.com'>Blogger</generator>"+es+"</feed>";
 }
 $("addq").onclick=()=>{const c=cur();if(!c.t||!c.h.trim()){$("msg").textContent="Gere uma publicação primeiro.";return}fila.push(c);salvarHist(c);$("qn").textContent="Fila: "+fila.length+(fila.length===1?" publicação":" publicações")};
@@ -627,7 +650,7 @@ $("dlx").onclick=()=>{
 };
 document.addEventListener("click",async e=>{
   const k=e.target.closest("[data-c]");if(!k)return;
-  try{await navigator.clipboard.writeText($(k.dataset.c).value);const o=k.textContent;k.textContent="Copiado!";setTimeout(()=>k.textContent=o,1200)}catch(_){}
+  try{await navigator.clipboard.writeText(k.dataset.c==="h"?comLogo($("h").value,$("l").value,$("t").value):$(k.dataset.c).value);const o=k.textContent;k.textContent="Copiado!";setTimeout(()=>k.textContent=o,1200)}catch(_){}
 });
 [["lim","Limite diário de chamadas"],["src","Texto da vaga"],["lnk","Link da vaga"],["lks","Links, um por linha"],["t","Título"],["l","Etiquetas"],["h","Código HTML"],["dsc","Descrição para pesquisa"],["bid","ID do blogue"]].forEach(a=>$(a[0]).setAttribute("aria-label",a[1]));
 </script>
@@ -689,7 +712,7 @@ document.addEventListener("click",async e=>{
       m.textContent="A enviar…";
       const r=await fetch("https://www.googleapis.com/blogger/v3/blogs/"+blogue+"/posts/?isDraft="+rascunho,{method:"POST",
         headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},
-        body:JSON.stringify({kind:"blogger#post",title:titulo,content:html,labels:el("l").value.split(",").map(x=>x.trim()).filter(Boolean)})});
+        body:JSON.stringify({kind:"blogger#post",title:titulo,content:comLogo(html,el("l").value,titulo),labels:el("l").value.split(",").map(x=>x.trim()).filter(Boolean)})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok){if(r.status===401)chave="";throw new Error("O Blogger recusou ("+r.status+"): "+((d.error&&d.error.message)||"erro desconhecido"))}
       ultimo=marca;

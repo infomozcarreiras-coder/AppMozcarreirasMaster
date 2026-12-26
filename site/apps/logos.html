@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<title>Logótipos · Moz Carreiras</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1b2a22;--mut:#5f6f66;--ac:#0b7a43;--bd:#d9e0db;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1b2420;--tx:#e8efe9;--mut:#9fb0a5;--ac:#4cc38a;--bd:#2d3b34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1b2420;--tx:#e8efe9;--mut:#9fb0a5;--ac:#4cc38a;--bd:#2d3b34;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}.mut{color:var(--mut);font-size:.88rem}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+button,a.b{cursor:pointer;font-size:.85rem;padding:7px 10px}
+a.b{color:var(--tx);text-decoration:none;border:1px solid var(--bd);border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>input{flex:1;min-width:160px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.q{height:90px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:8px;color:#888;font-size:.8rem}
+.q img{max-width:100%;max-height:84px}
+.c b{font-size:.9rem;line-height:1.3;flex:1}
+.c .row{justify-content:center;margin:0;gap:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Logótipos · Moz Carreiras</h1>
+<div class="mut" id="tot"></div>
+<div class="row"><input type="search" id="q" placeholder="Procurar entidade..." aria-label="Procurar entidade"><select id="f" aria-label="Categoria"></select><select id="e" aria-label="Estado"><option value="">Todas</option><option value="1">Com logótipo</option><option value="0">Sem logótipo</option></select></div>
+<div class="row"><input id="nn" placeholder="Nova entidade" aria-label="Nova entidade"><select id="nc" aria-label="Categoria da nova entidade"></select><button id="add">Adicionar</button></div>
+<div class="row"><button id="auto">Procurar logótipos automaticamente</button><button id="todos">Confirmar todos</button><button id="lote">Carregar vários</button><button id="exp">Descarregar logos.json</button><button id="imp">Restaurar cópia</button></div>
+<div class="mut" id="msg" role="status">Para partilhar com todos os aparelhos, descarregue o logos.json e publique-o na pasta apps/.</div>
+<details class="row"><summary>Adicionar muitas entidades de uma vez</summary><textarea id="lst" rows="6" placeholder="Um nome por linha" aria-label="Lista de entidades" style="width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px"></textarea><select id="lc" aria-label="Categoria da lista"></select><button id="la">Adicionar lista</button></details>
+<input type="file" id="um" accept="image/*" hidden><input type="file" id="varios" accept="image/*" multiple hidden><input type="file" id="bk" accept=".json,application/json" hidden>
+<div id="grid"></div>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const BASE={
+"Banca e seguros":"Banco de Moçambique|Millennium bim|BCI|Standard Bank|Absa Bank Moçambique|Moza Banco|FNB Moçambique|Emose",
+"Telecomunicações":"Vodacom|Movitel|Tmcel",
+"Energia e recursos":"EDM|HCB|Petromoc|ENH|TotalEnergies|ExxonMobil|Eni|Sasol|Mozal|Vulcan|Kenmare",
+"Transportes e logística":"CFM|Aeroportos de Moçambique|LAM|MPDC|Cornelder de Moçambique",
+"Indústria e comércio":"Cervejas de Moçambique|Coca-Cola Beverages Africa",
+"ONG":"World Vision|Save the Children|CARE|Médicos Sem Fronteiras|Helvetas|FHI 360|ICAP|FDC|Cruz Vermelha de Moçambique",
+"Organizações internacionais":"UNICEF|PMA|OMS|PNUD",
+"Instituições públicas":"Autoridade Tributária de Moçambique|INSS|Conselho Municipal de Maputo",
+"Ensino e investigação":"Universidade Eduardo Mondlane|Universidade Pedagógica de Maputo|CISM",
+"Serviços, construção e tecnologia":"",
+"Saúde":"",
+"Hotelaria e turismo":"",
+"Outras":""};
+const MAIS={"Banca e seguros": "Access Bank Moçambique|First Capital Bank|Nedbank Moçambique|Ecobank Moçambique|United Bank for Africa|Letshego|Socremo|MyBucks|Hollard Moçambique|Fidelidade Ímpar|Global Alliance Seguros|M-Pesa|e-Mola", "Energia e recursos": "Galp|Puma Energy|Electrotec|Gigawatt|Central Térmica de Ressano Garcia|Montepuez Ruby Mining|Syrah Resources|Jindal|ICVL|Saipem|TechnipFMC|Halliburton|SLB|Baker Hughes", "Transportes e logística": "DHL|Maersk|MSC|CMA CGM|Grindrod|Bolloré|TRAC|Fastjet|Airlink|TAP Air Portugal|Qatar Airways|Kenya Airways|Ethiopian Airlines", "Indústria e comércio": "Heineken|Tongaat Hulett|Merec|Cimentos de Moçambique|Mozambique Leaf Tobacco|British American Tobacco|Olam|Portucel Moçambique|Green Resources|Shoprite|Game|Mica|Toyota de Moçambique", "Serviços, construção e tecnologia": "Deloitte|PwC|KPMG|EY|G4S|MultiChoice|TV Cabo|StarTimes|Mota-Engil|Teixeira Duarte|Soares da Costa|China Road and Bridge Corporation|Huawei|Ericsson", "ONG": "Plan International|Oxfam|ActionAid|PSI|Jhpiego|ADPP|Aga Khan Foundation|SNV|TechnoServe|Food for the Hungry|WaterAid|Concern Worldwide|Norwegian Refugee Council|Danish Refugee Council|ChildFund|Right to Play|Visão Mundial|N'weti|CESC|WWF", "Organizações internacionais": "FAO|OIT|ACNUR|OIM|UNFPA|ONUSIDA|ONU Mulheres|UNOPS|Banco Mundial|Banco Africano de Desenvolvimento|FMI|União Europeia|JICA|GIZ", "Instituições públicas": "Assembleia da República|Instituto Nacional de Estatística|INATRO|INCM|ARENE|FIPAG|ANE|Bolsa de Valores de Moçambique|IGEPE|APIEX|Correios de Moçambique|Televisão de Moçambique|Rádio Moçambique", "Ensino e investigação": "Universidade Lúrio|Universidade Zambeze|Universidade Rovuma|Universidade Púnguè|Universidade Save|Universidade Licungo|Universidade Joaquim Chissano|ISCTEM|A Politécnica|Universidade Católica de Moçambique|UDM|ISUTC|Instituto Nacional de Saúde"};
+for(const c in MAIS)BASE[c]=[BASE[c],MAIS[c]].filter(Boolean).join("|");
+const MAIS2={"Banca e seguros": "BNI|MyBucks Moçambique|Banco Mais|Banco Big Moçambique|Bayport|Microbanco Confiança|Indico Seguros|Sanlam Moçambique|Diamond Seguros|Britam Moçambique", "Energia e recursos": "Mozambique Rovuma Venture|Coral FLNG|CCS JV|Engen|Petrogal Moçambique|Vivo Energy|Savannah Resources|Twigg Exploration and Mining|Gemfields|Highland African Mining Company|Globeleq|Central Solar de Mocuba", "Transportes e logística": "Portos do Norte|CDN|Nacala Logistics|Transportes Lalgy|J&J Transport|Super Group|Manica Freight Services|Kuehne+Nagel|AGS Movers|Metrobus|ETM Maputo", "Indústria e comércio": "Açucareira de Xinavane|Maragra|Companhia de Sena|Dugongo Cimentos|Africa Steel|Midal Cables|Sumol+Compal Moçambique|Lactalis Moçambique|Higest|Frango King|ETG|Export Trading Group|Philip Morris|Pep|Builders Warehouse|Premier Group|Recheio", "Serviços, construção e tecnologia": "Bureau Veritas|SGS|Intertek|Contact Recrutamento|EY Moçambique|BDO|Ernst & Young|Securitas|Omega Security|SAL & Caldeira Advogados|WBHO|Conduril|Gabriel Couto|Zagope|Soico|STV|Miramar|Internet Solutions|Montepio Gestão", "ONG": "Abt Associates|Pathfinder International|FHI Partners|EGPAF|CCS|ARIEL Glaser|Chemonics|DAI|ADRA|Cáritas Moçambique|Islamic Relief|Mercy Corps|Muslim Hands|SOS Aldeias de Crianças|Handicap International|Humanity & Inclusion|Light for the World|Malaria Consortium|Clinton Health Access Initiative|N'Weti|Fundação MASC|CIP|IESE|OMR|CDD|Fórum Mulher|WLSA Moçambique|LAMBDA|ROSC|AMODEFA|Girl Move Academy|Kulima|AMDEC|Livaningo|Centro Terra Viva", "Organizações internacionais": "PNUMA|UNESCO|UNIDO|FIDA|UN-Habitat|Comité Internacional da Cruz Vermelha|FICV|AFD|Camões|AICS|KfW|Embaixada dos Estados Unidos|Embaixada de Portugal|KOICA|Fundo Global", "Instituições públicas": "Presidência da República|Ministério da Defesa Nacional|Ministério do Interior|Ministério da Saúde|Ministério dos Negócios Estrangeiros e Cooperação|Ministério das Finanças|Ministério da Economia|Ministério da Agricultura, Ambiente e Pescas|Ministério dos Transportes e Logística|Ministério da Educação e Cultura|Ministério do Trabalho, Género e Acção Social|Ministério das Comunicações e Transformação Digital|Ministério da Planificação e Desenvolvimento|Ministério da Juventude e Desportos|Ministério da Justiça, Assuntos Constitucionais e Religiosos|Tribunal Supremo|Tribunal Administrativo|Procuradoria-Geral da República|Conselho Constitucional|Comissão Nacional de Eleições|STAE|PRM|SERNIC|SENAMI|SENSAP|INAM|INGD|IPEME|INEFP|IFPELAC|ARC|ANAC|INNOQ|INAE|Conselho Municipal da Matola|Conselho Municipal da Beira|Conselho Municipal de Nampula|Conselho Municipal de Quelimane|Conselho Municipal de Tete|Conselho Municipal de Pemba|Conselho Municipal de Chimoio|Conselho Municipal de Nacala|Conselho Municipal de Xai-Xai|Conselho Municipal de Inhambane|Conselho Municipal de Lichinga", "Ensino e investigação": "Universidade São Tomás de Moçambique|Universidade Mussa Bin Bique|Universidade Wutivi|ISCAM|ISAP|ISRI|ACIPOL|Academia Militar Marechal Samora Machel|Instituto Superior de Ciências de Saúde|Escola Portuguesa de Moçambique|American International School of Mozambique", "Saúde": "Hospital Central de Maputo|Hospital Central da Beira|Hospital Central de Nampula|Hospital Privado de Maputo|Clínica da Sommerschield|ICOR", "Hotelaria e turismo": "Polana Serena Hotel|Radisson Blu Maputo|Southern Sun|Hotel Avenida|Hotel Cardoso"};
+for(const c in MAIS2)BASE[c]=[BASE[c],MAIS2[c]].filter(Boolean).join("|");
+const MAIS3={"Instituições públicas": "Conselho Municipal de Namaacha|Conselho Municipal de Boane|Conselho Municipal de Manhiça|Conselho Municipal de Xai-Xai|Conselho Municipal de Chibuto|Conselho Municipal de Chókwè|Conselho Municipal de Macia|Conselho Municipal de Mandlakazi|Conselho Municipal de Praia do Bilene|Conselho Municipal de Maxixe|Conselho Municipal de Massinga|Conselho Municipal de Vilankulo|Conselho Municipal de Quissico|Conselho Municipal de Dondo|Conselho Municipal de Gorongosa|Conselho Municipal de Marromeu|Conselho Municipal de Nhamatanda|Conselho Municipal de Manica|Conselho Municipal de Gondola|Conselho Municipal de Catandica|Conselho Municipal de Sussundenga|Conselho Municipal de Moatize|Conselho Municipal de Ulónguè|Conselho Municipal de Nhamayábuè|Conselho Municipal de Mocuba|Conselho Municipal de Gurué|Conselho Municipal de Milange|Conselho Municipal de Alto Molócuè|Conselho Municipal de Maganja da Costa|Conselho Municipal de Angoche|Conselho Municipal de Ilha de Moçambique|Conselho Municipal de Monapo|Conselho Municipal de Ribáuè|Conselho Municipal de Malema|Conselho Municipal de Montepuez|Conselho Municipal de Mocímboa da Praia|Conselho Municipal de Mueda|Conselho Municipal de Chiúre|Conselho Municipal de Cuamba|Conselho Municipal de Metangula|Conselho Municipal de Marrupa|Conselho Municipal de Mandimba|Conselho Executivo Provincial de Maputo|Conselho Executivo Provincial de Gaza|Conselho Executivo Provincial de Inhambane|Conselho Executivo Provincial de Sofala|Conselho Executivo Provincial de Manica|Conselho Executivo Provincial de Tete|Conselho Executivo Provincial de Zambézia|Conselho Executivo Provincial de Nampula|Conselho Executivo Provincial de Cabo Delgado|Conselho Executivo Provincial de Niassa|Serviços de Representação do Estado na Província de Maputo|Serviços de Representação do Estado na Província de Gaza|Serviços de Representação do Estado na Província de Inhambane|Serviços de Representação do Estado na Província de Sofala|Serviços de Representação do Estado na Província de Manica|Serviços de Representação do Estado na Província de Tete|Serviços de Representação do Estado na Província de Zambézia|Serviços de Representação do Estado na Província de Nampula|Serviços de Representação do Estado na Província de Cabo Delgado|Serviços de Representação do Estado na Província de Niassa|Secretaria de Estado na Cidade de Maputo", "Banca e seguros": "Cooperativa de Poupança e Crédito|Phoenix Seguros|Imperial Insurance|MCS Seguros", "Energia e recursos": "Capitol Resources|Baobab Resources|Vale Logística|Kibiri Gás|Petroenergia", "Indústria e comércio": "Cimentos Maputo|Sasseka|Parmalat Moçambique|Maeva|Novos Horizontes|Mozfoods|Sunshine Nuts|OLAM Moçambique|Plexus Moçambique|SAN-JFS|Entreposto|João Ferreira dos Santos|Grupo MBS|VIP SPAR|Premier SuperSpar", "ONG": "Acção Contra a Fome|Ayuda en Acción|Associação Progresso|AMMCJ|MONASO|ANDA|Rede HOPEM|Fundação Ariel|Muleide|Kukumbi|OLIPA-ODES|Young Africa|Village Reach|IntraHealth|Population Services International|Marie Stopes Moçambique|Operation Smile|Nutrition International|GAIN|iDE|We Effect|Solidaridad|Gorongosa National Park|Peace Parks Foundation|Wildlife Conservation Society", "Organizações internacionais": "Comissão da União Africana|SADC|AGRA|GGGI|MCC|Enabel|FCDO|Embaixada da Noruega|Embaixada da Suécia|Embaixada da Irlanda|Embaixada do Japão"};
+for(const c in MAIS3)BASE[c]=[BASE[c],MAIS3[c]].filter(Boolean).join("|");
+const cats=Object.keys(BASE);
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+let dados=new Map(),db=null,alvo=null;
+const aviso=t=>$("msg").textContent=t;
+cats.forEach(c=>BASE[c].split("|").filter(Boolean).forEach(n=>dados.set(norm(n),{n,c,img:""})));
+function abrir(){return new Promise((ok,no)=>{const r=indexedDB.open("mz_logos",1);r.onupgradeneeded=()=>r.result.createObjectStore("l");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function guardar(x){dados.set(norm(x.n),x);if(!db)return;const t=db.transaction("l","readwrite");t.objectStore("l").put(x,norm(x.n));t.onerror=t.onabort=()=>aviso("Não foi possível guardar. Verifique o espaço livre.")}
+function apagar(k){dados.delete(k);if(db)db.transaction("l","readwrite").objectStore("l").delete(k)}
+function reduzir(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const w=i.width||600,h=i.height||600,s=Math.min(1,600/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/png"))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
+function baixar(href,nome){const a=document.createElement("a");a.href=href;a.download=nome;document.body.appendChild(a);a.click();a.remove()}
+function el(tag,txt,fn){const e=document.createElement(tag);if(txt)e.textContent=txt;if(fn)e.onclick=fn;return e}
+function ver(){
+  const q=norm($("q").value),f=$("f").value,es=$("e").value,g=$("grid");g.textContent="";
+  [...dados].sort((a,b)=>a[1].n.localeCompare(b[1].n,"pt")).forEach(([k,x])=>{
+    if((q&&!k.includes(q))||(f&&x.c!==f)||(es&&(x.img?"1":"0")!==es))return;
+    const c=el("div"),p=el("div"),r=el("div");c.className="c";p.className="q";r.className="row";
+    if(x.img){const i=el("img");i.src=x.img;i.alt="Logótipo de "+x.n;p.appendChild(i)}else p.textContent="Sem logótipo";
+    r.appendChild(el("button",x.img?"Trocar":"Carregar",()=>{alvo=k;$("um").click()}));
+    if(x.img)r.appendChild(el("button","Descarregar",()=>baixar(x.img,k.replace(/[^a-z0-9]+/g,"-")+".png")));
+    else{const z=encodeURIComponent(x.n+" Moçambique");[["Site oficial","https://www.google.com/search?q="+z+"%20site%20oficial"],["Imagens","https://www.google.com/search?tbm=isch&q="+z+"%20log%C3%B3tipo"],["Facebook","https://www.facebook.com/search/pages/?q="+z]].forEach(([t,u])=>{const a=el("a",t);a.className="b";a.target="_blank";a.rel="noopener";a.href=u;r.appendChild(a)})}
+    r.appendChild(el("button","Apagar",()=>{if(!confirm("Apagar "+(x.img?"o logótipo de ":"")+x.n+"?"))return;if(x.img)guardar({...x,img:"",v:0});else apagar(k);ver()}));
+    if(x.v)r.appendChild(el("button","Confirmar",()=>{guardar({...x,v:0});ver()}));
+    c.append(p,el("b",x.n),el("span",x.v?"A confirmar"+(x.fonte?" · "+x.fonte:""):x.c),r);c.children[2].className="mut";g.appendChild(c);
+  });
+  $("tot").textContent=dados.size+" entidades · "+[...dados.values()].filter(x=>x.img).length+" com logótipo";
+}
+[["f","Todas as categorias"],["nc",null],["lc",null]].forEach(([id,t])=>{if(t)$(id).add(new Option(t,""));cats.forEach(c=>$(id).add(new Option(c,c)))});
+["q","f","e"].forEach(i=>$(i).oninput=ver);
+$("add").onclick=()=>{const n=$("nn").value.trim();if(!n)return;if(dados.has(norm(n))){aviso("Essa entidade já existe.");return}guardar({n,c:$("nc").value,img:""});$("nn").value="";ver();aviso(n+" foi adicionada.")};
+$("la").onclick=()=>{let ok=0;$("lst").value.split("\n").map(l=>l.trim()).filter(Boolean).forEach(n=>{if(!dados.has(norm(n))){guardar({n,c:$("lc").value,img:""});ok++}});$("lst").value="";ver();aviso(ok+" entidades adicionadas.")};
+$("um").onchange=async e=>{const f=e.target.files[0],x=dados.get(alvo);e.target.value="";if(!f||!x)return;try{guardar({...x,img:await reduzir(f),v:0});ver()}catch(_){aviso("Imagem inválida.")}};
+$("lote").onclick=()=>$("varios").click();
+$("varios").onchange=async e=>{let ok=0;for(const f of [...e.target.files]){const n=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();if(!n)continue;try{const x=dados.get(norm(n))||{n,c:"Outras"};guardar({...x,img:await reduzir(f),v:0});ok++}catch(_){}}e.target.value="";ver();aviso(ok+" logótipos carregados.")};
+$("exp").onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify([...dados.values()])],{type:"application/json"}));baixar(u,"logos.json")};
+$("imp").onclick=()=>$("bk").click();
+$("bk").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{let ok=0;JSON.parse(await f.text()).forEach(x=>{if(!x||typeof x.n!=="string"||!x.n.trim())return;const img=typeof x.img==="string"&&x.img.startsWith("data:image/")?x.img:"",velho=dados.get(norm(x.n));guardar({n:x.n.trim(),c:cats.includes(x.c)?x.c:"Outras",img:img||(velho&&velho.img)||"",v:x.v?1:0});ok++});ver();aviso(ok+" entidades restauradas.")}catch(_){aviso("Ficheiro de cópia inválido.")}};
+/* procura na Wikidata e no Wikimedia Commons; só aceita nomes iguais */
+async function api(host,p){const r=await fetch("https://"+host+"/w/api.php?"+new URLSearchParams({...p,format:"json",origin:"*"}));if(!r.ok)throw new Error("rede");return r.json()}
+async function daWikidata(nome){
+  const s=await api("www.wikidata.org",{action:"wbsearchentities",search:nome,language:"pt",uselang:"pt",limit:"7"});
+  const ids=(s.search||[]).filter(x=>x.match&&norm(x.match.text)===norm(nome)).map(x=>x.id);if(!ids.length)return"";
+  const d=await api("www.wikidata.org",{action:"wbgetentities",ids:ids.join("|"),props:"claims"});
+  const com=ids.map(i=>(d.entities[i]||{}).claims||{}).filter(c=>c.P154);if(!com.length)return"";
+  const moz=com.find(c=>(c.P17||[]).some(y=>y.mainsnak.datavalue&&y.mainsnak.datavalue.value.id==="Q1029"));
+  const fich=(moz||com[0]).P154[0].mainsnak.datavalue.value;
+  const i=await api("commons.wikimedia.org",{action:"query",titles:"File:"+fich,prop:"imageinfo",iiprop:"url",iiurlwidth:"600"});
+  const info=(Object.values(i.query.pages)[0].imageinfo||[])[0];if(!info)return"";
+  return imagem(info.thumburl||info.url);
+}
+async function imagem(u){const r=await fetch(u);if(!r.ok)throw new Error("rede");return reduzir(await r.blob())}
+const LOGO=/logo|log[oó]tipo|emblem/i;
+async function daWikipedia(nome,lg){
+  const j=await api(lg+".wikipedia.org",{action:"query",titles:nome,redirects:"1",prop:"pageimages",piprop:"thumbnail|name",pithumbsize:"600",pilicense:"any"});
+  const p=Object.values((j.query&&j.query.pages)||{})[0];
+  return p&&p.thumbnail&&LOGO.test(p.pageimage||"")?imagem(p.thumbnail.source):"";
+}
+async function doCommons(nome){
+  const partes=norm(nome).split(/[^a-z0-9]+/).filter(Boolean);if(partes.join("").length<4)return"";
+  const j=await api("commons.wikimedia.org",{action:"query",generator:"search",gsrsearch:nome+" logo",gsrnamespace:"6",gsrlimit:"10",prop:"imageinfo",iiprop:"url",iiurlwidth:"600"});
+  const p=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).find(x=>{const t=" "+norm(x.title).replace(/[^a-z0-9]+/g," ")+" ";return LOGO.test(t)&&t.includes(" "+partes.join(" ")+" ")&&x.imageinfo});
+  return p?imagem(p.imageinfo[0].thumburl||p.imageinfo[0].url):"";
+}
+const FONTES=[["Wikidata",daWikidata],["Wikipédia PT",n=>daWikipedia(n,"pt")],["Wikipédia EN",n=>daWikipedia(n,"en")],["Commons",doCommons]];
+async function procurar(nome){
+  let falhas=0;
+  for(const [fonte,fn] of FONTES){try{const img=await fn(nome);if(img)return{img,fonte}}catch(_){falhas++}}
+  if(falhas===FONTES.length)throw new Error("rede");
+  return null;
+}
+/* ao abrir, procura só o que ainda não foi tentado; o botão volta a tentar tudo o que falta */
+const TK="mz_logos_tentados";
+let tentados=new Set();try{tentados=new Set(JSON.parse(localStorage.getItem(TK)||"[]"))}catch(_){}
+async function buscar(soNovos){
+  const b=$("auto"),falta=[...dados.values()].filter(x=>!x.img&&!(soNovos&&tentados.has(norm(x.n))));let ok=0,erros=0,n=0;
+  if(b.disabled||!falta.length)return;b.disabled=true;
+  for(const x of falta){
+    aviso("A procurar "+(++n)+"/"+falta.length+": "+x.n);
+    try{const r=await procurar(x.n),a=dados.get(norm(x.n));if(r&&a&&!a.img){guardar({...a,img:r.img,fonte:r.fonte,v:1});ok++;ver()}erros=0;tentados.add(norm(x.n));try{localStorage.setItem(TK,JSON.stringify([...tentados]))}catch(_){}}
+    catch(_){if(++erros>=5){aviso("A procura parou: verifique a internet. "+ok+" logótipos encontrados.");b.disabled=false;return}}
+    await new Promise(z=>setTimeout(z,400));
+  }
+  b.disabled=false;aviso(ok+" logótipos encontrados. Confirme cada um antes de usar.");
+}
+$("auto").onclick=()=>buscar(false);
+$("todos").onclick=()=>{const l=[...dados.values()].filter(x=>x.img&&x.v);if(!l.length){aviso("Não há logótipos por confirmar.");return}if(!confirm("Já verificou as imagens? Confirmar "+l.length+" logótipos?"))return;l.forEach(x=>guardar({...x,v:0}));ver();aviso(l.length+" logótipos confirmados.")};
+async function repositorio(){try{const r=await fetch('logos.json',{cache:'no-cache'}),j=r.ok?await r.json():[];return j.filter(x=>x&&typeof x.n==='string'&&!x.v&&typeof x.img==='string'&&x.img.startsWith('data:image/'))}catch(e){return[]}}
+async function juntarRepositorio(){(await repositorio()).forEach(x=>{const k=norm(x.n),a=dados.get(k);if(!a||!a.img)dados.set(k,{n:x.n,c:cats.includes(x.c)?x.c:"Outras",img:x.img})});ver()}
+(async()=>{try{db=await abrir();const r=db.transaction("l").objectStore("l").getAll();r.onsuccess=()=>{r.result.forEach(x=>dados.set(norm(x.n),x));ver();juntarRepositorio().then(()=>buscar(true))}}catch(_){aviso("Este navegador não permite guardar os logótipos.")}ver()})();
+</script>
+</body>
+</html>
