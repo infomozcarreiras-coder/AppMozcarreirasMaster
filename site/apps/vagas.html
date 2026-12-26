@@ -77,7 +77,7 @@ function cartao(v){
   if(!a.href)return c;
   const caixa=document.createElement("div");caixa.hidden=true;
   // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
-  const tudo=(!v.conteudo?v.titulo+"\n\n"+v.link:limpa(v.conteudo.slice(0,300)).includes(limpa(v.titulo))?v.conteudo:v.titulo+"\n\n"+v.conteudo)+"\n\nVálida até: "+fmt(v.val);
+  const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+"\n\nVálida até: "+fmt(v.val);
   const rotulo=v.conteudo?"Copiar conteúdo":"Copiar título e link";
   const b=botao(rotulo,async()=>{
       if(await copiar(tudo)){
