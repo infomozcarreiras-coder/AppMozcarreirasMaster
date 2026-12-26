@@ -1,1 +1,688 @@
-{"sites":[]}
+{
+ "sites": [
+  {
+   "nome": "emprego.co.mz",
+   "url": "https://www.emprego.co.mz/",
+   "vagas": [
+    {
+     "titulo": "Oficial de Salvaguarda",
+     "link": "https://www.emprego.co.mz/vaga/oficial-de-salvaguarda-2/"
+    },
+    {
+     "titulo": "Supervisor de Manutenção Civil",
+     "link": "https://www.emprego.co.mz/vaga/supervisor-de-manutencao-civil/"
+    },
+    {
+     "titulo": "Consultor Técnico de Combate à Caça Furtiva",
+     "link": "https://www.emprego.co.mz/vaga/consultor-tecnico-de-combate-a-caca-furtiva/"
+    },
+    {
+     "titulo": "Cost Administrator",
+     "link": "https://www.emprego.co.mz/vaga/cost-administrator-2-2/"
+    },
+    {
+     "titulo": "Oficial de Campo de Proteção",
+     "link": "https://www.emprego.co.mz/vaga/oficial-de-campo-de-protecao-2/"
+    },
+    {
+     "titulo": "Coordenador Financeiro",
+     "link": "https://www.emprego.co.mz/vaga/coordenador-financeiro-2/"
+    },
+    {
+     "titulo": "Gender Coordinator",
+     "link": "https://www.emprego.co.mz/vaga/gender-coordinator-diakonie/"
+    },
+    {
+     "titulo": "Assistentes Administrativos",
+     "link": "https://www.emprego.co.mz/vaga/assistentes-administrativos-4/"
+    },
+    {
+     "titulo": "Oficial de Logística e Compras",
+     "link": "https://www.emprego.co.mz/vaga/oficial-de-logistica-e-compras/"
+    },
+    {
+     "titulo": "Fisheries Programs Officer",
+     "link": "https://www.emprego.co.mz/vaga/fisheries-programs-officer-2/"
+    },
+    {
+     "titulo": "Localtas – Insulation / Paint / PFP QA/QC Specialist",
+     "link": "https://www.emprego.co.mz/vaga/localtas-insulation-paint-pfp-qa-qc-specialist/"
+    },
+    {
+     "titulo": "Alternative Livelihoods Coordinator",
+     "link": "https://www.emprego.co.mz/vaga/alternative-livelihoods-coordinator-2/"
+    },
+    {
+     "titulo": "QA/QC Coordinator",
+     "link": "https://www.emprego.co.mz/vaga/qa-qc-coordinator/"
+    },
+    {
+     "titulo": "Assistente de Monitoria Comunitária",
+     "link": "https://www.emprego.co.mz/vaga/assistente-de-monitoria-comunitaria/"
+    },
+    {
+     "titulo": "Junior Software Developer",
+     "link": "https://www.emprego.co.mz/vaga/junior-software-developer/"
+    },
+    {
+     "titulo": "TechRisk_Asu",
+     "link": "https://www.emprego.co.mz/vaga/techrisk_asu/"
+    },
+    {
+     "titulo": "Sales and Marketing Representative",
+     "link": "https://www.emprego.co.mz/vaga/sales-and-marketing-representative/"
+    },
+    {
+     "titulo": "Operations Supervisor",
+     "link": "https://www.emprego.co.mz/vaga/operations-supervisor-3/"
+    },
+    {
+     "titulo": "Estagiário em Gestão de Conteúdos e Comunicação",
+     "link": "https://www.emprego.co.mz/vaga/estagiario-de-gestao-de-conteudos-e-comunicacao/"
+    },
+    {
+     "titulo": "Representante de Vendas",
+     "link": "https://www.emprego.co.mz/vaga/representante-de-vendas-kabum-digital/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:18.723Z"
+  },
+  {
+   "nome": "MMO Emprego",
+   "url": "https://emprego.mmo.co.mz/vagas/",
+   "vagas": [
+    {
+     "titulo": "C Técnico Electrónico (TV/Som) Casa das Loiças Tempo inteiroMaputoHá 3 diasPrazo 03/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-tecnico-electronico-tv-som-casa-das-loicas/"
+    },
+    {
+     "titulo": "R Em destaque Operário de Armazém RHDC – Consultoria & Serviços Tempo inteiroLisboa, PortugalHá 3 diasPrazo 27/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/operario-de-armazem-lisboa-rhdc/"
+    },
+    {
+     "titulo": "U Docentes e Investigadores (68) Universidade Jean Piaget de Moçambique Tempo inteiroBeiraHá 4 diasPrazo 12/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-docentes-e-investigadores-68-unipiaget/"
+    },
+    {
+     "titulo": "F Técnico(a) de Tecnologia de Informação (TI) Future Services & Trading Tempo inteiroMatolaHá 4 diasPrazo 30/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-tecnico-a-de-tecnologia-de-informacao-ti-fuse/"
+    },
+    {
+     "titulo": "A Director Operacional Afrigotel Tempo inteiroMaputoHá 4 diasPrazo 01/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-director-operacional-afrigotel/"
+    },
+    {
+     "titulo": "G Estagiário(a) – Facilitador(a) Girl Move EstágioNampula, Monapo, Rapale, Meconta, Nacala-a-Velha, Nacala PortoHá 5 diasPrazo 26/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-estagiario-facilitador-girl-move/"
+    },
+    {
+     "titulo": "A Controlador de Stocks Afrigotel Tempo inteiroMaputoHá 5 diasPrazo 01/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-controlador-de-stocks-afrigotel/"
+    },
+    {
+     "titulo": "J Em destaque Logistics Manager Johanniter International Assistance Tempo inteiroPembaHá 5 diasPrazo 01/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/logistics-manager-johanniter-pemba/"
+    },
+    {
+     "titulo": "D Logistics Coordinator DKT Tempo inteiroMaputoHá 6 diasPrazo 31/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/logistics-coordinator-dkt/"
+    },
+    {
+     "titulo": "A Encarregado de Obra African Century Real Estate Tempo inteiroPembaHá 6 diasPrazo 02/01/2027Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-encarregado-de-obra-african-century-real-estate/"
+    },
+    {
+     "titulo": "N Motorista Nitidae Tempo inteiroNampulaHá 6 diasPrazo 31/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/para-motorista-nitidae/"
+    },
+    {
+     "titulo": "S Em destaque Coordenador/a de Finanças e Gestão de Awards Save the Children Internacional Tempo inteiroPembaHá 6 diasPrazo 31/12/2026Ver vaga",
+     "link": "https://emprego.mmo.co.mz/vaga/coordenador-de-financas-e-gestao-de-awards-pemba/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:19.528Z"
+  },
+  {
+   "nome": "Só Vagas",
+   "url": "https://sovagas.co.mz/",
+   "vagas": [
+    {
+     "titulo": "Técnico(a) de Contabilidade (m/f) Tempo Inteiro MSTAR (ZAP) · Maputo Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/tecnicoa-de-contabilidade-m-f/"
+    },
+    {
+     "titulo": "Técnico de Contabilidade (m/f) Tempo Inteiro Grupo CB · Matola Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/tecnico-de-contabilidade-m-f/"
+    },
+    {
+     "titulo": "Assistente Administrativo (m/f) Tempo Inteiro Recruit Manpower · Maputo Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/assistente-administrativo-m-f-2/"
+    },
+    {
+     "titulo": "Oficial de Frota (veículos e geradores) (m/f) Tempo Inteiro Ayuda en Acción · Pemba, Cabo Delgado 60,000.00 - 65,000.00 MZN / Mês Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/oficial-de-frota-veiculos-e-geradores-m-f/"
+    },
+    {
+     "titulo": "Humanitarian Protection and Programme Quality Lead (m/f) Tempo Inteiro Ayuda en Acción · Pemba, Cabo Delgado Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/humanitarian-protection-and-programme-quality-lead-m-f/"
+    },
+    {
+     "titulo": "Procurement Technical Officer (m/f) Tempo Inteiro Norwegian Refugee Council (NRC) · Pemba, Cabo Delgado Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/procurement-technical-officer-m-f/"
+    },
+    {
+     "titulo": "Youth Team Leader (m/f) Tempo Inteiro Norwegian Refugee Council (NRC) · Mocímboa da Praia, Cabo Delgado Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/youth-team-leader-m-f/"
+    },
+    {
+     "titulo": "Técnico de Operações Júnior (m/f) Tempo Inteiro Contact Moçambique Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/tecnico-de-operacoes-junior-m-f/"
+    },
+    {
+     "titulo": "Contabilista (m/f) Tempo Inteiro Recruit Manpower · Matola Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/contabilista-m-f/"
+    },
+    {
+     "titulo": "Ativistas Voluntários (m/f) Associação de Órfãos e Serviços Sociais de Moçambique (AOSSM-MZ) · Matola Há 3 horas Ver vaga",
+     "link": "https://sovagas.co.mz/vaga/ativistas-voluntarios-m-f/"
+    },
+    {
+     "titulo": "A SLB Abre (08) vagas Para Profissionais Com ou Sem Experiência Moçambique SLB Tempo Inteiro",
+     "link": "https://sovagas.co.mz/vaga/a-slb-esta-a-recrutar-candidatos-com-ou-sem-experiencia-em-10-areas-para-inicio-de-carreira/"
+    },
+    {
+     "titulo": "Vaga Para Executive Assistant (G6) Maputo Nações Unidas em Moçambique Estágio",
+     "link": "https://sovagas.co.mz/vaga/vaga-para-executive-assistant-g6/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:20.948Z"
+  },
+  {
+   "nome": "Vagas Moz",
+   "url": "https://vagasmoz.com/",
+   "vagas": [
+    {
+     "titulo": "Vaga Para Técnica de Género Moamba Livaningo Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-tecnica-de-genero/"
+    },
+    {
+     "titulo": "Vagas Para (02) Técnicos Extensionistas (m/f) Moamba Livaningo Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vagas-para-02-tecnicos-extensionistas-m-f-2/"
+    },
+    {
+     "titulo": "Vaga Para IA Generativa-Analista Inteligente de Dados (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-ia-generativa-analista-inteligente-de-dados-m-f/"
+    },
+    {
+     "titulo": "Vaga Para Oficial de Ciência de Comunicação em Saúde (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-oficial-de-ciencia-de-comunicacao-em-saude-m-f/"
+    },
+    {
+     "titulo": "Vaga Para Médico Coordenador (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-medico-coordenador-m-f/"
+    },
+    {
+     "titulo": "Vaga Para Técnico de Vigilância em Saúde (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-tecnico-de-vigilancia-em-saude-m-f/"
+    },
+    {
+     "titulo": "Vaga Para Especialista de Saúde Digital (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vaga-para-especialista-de-saude-digital-m-f/"
+    },
+    {
+     "titulo": "Vagas Para (02) Gestores de Cupons (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vagas-para-02-gestores-de-cupons-m-f/"
+    },
+    {
+     "titulo": "Vagas Para (02) Recepcionistas (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vagas-para-02-recepcionistas-m-f-10/"
+    },
+    {
+     "titulo": "Vagas Para (02) Agentes de Limpeza (m/f) Maputo Instituto Nacional de Saúde Tempo Inteiro",
+     "link": "https://vagasmoz.com/vaga/vagas-para-02-agentes-de-limpeza-m-f-6/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:21.252Z"
+  },
+  {
+   "nome": "Njobs",
+   "url": "https://njobs.co.mz/",
+   "vagas": [
+    {
+     "titulo": "Consultor Técnico de Combate à Caça Furtiva",
+     "link": "https://njobs.co.mz/vaga/consultor-tecnico-de-combate-a-caca-furtiva/"
+    },
+    {
+     "titulo": "Supervisor de Manutenção Civil",
+     "link": "https://njobs.co.mz/vaga/supervisor-de-manutencao-civil/"
+    },
+    {
+     "titulo": "Técnico de Redes",
+     "link": "https://njobs.co.mz/vaga/tecnico-de-redes/"
+    },
+    {
+     "titulo": "Gestor de Vendas",
+     "link": "https://njobs.co.mz/vaga/gestor-de-vendas-3/"
+    },
+    {
+     "titulo": "Professor(a)",
+     "link": "https://njobs.co.mz/vaga/professora-15/"
+    },
+    {
+     "titulo": "Professor(a)",
+     "link": "https://njobs.co.mz/vaga/professora-6/"
+    },
+    {
+     "titulo": "Técnico de operações júnior (m/f)",
+     "link": "https://njobs.co.mz/vaga/tecnico-de-operacoes-junior-m-f-2/"
+    },
+    {
+     "titulo": "Oficial de Comunicação",
+     "link": "https://njobs.co.mz/vaga/oficial-de-comunicacao-2/"
+    },
+    {
+     "titulo": "Responsável de Gestão de Frota",
+     "link": "https://njobs.co.mz/vaga/responsavel-de-gestao-de-frota/"
+    },
+    {
+     "titulo": "Professor(a)",
+     "link": "https://njobs.co.mz/vaga/professora-2/"
+    },
+    {
+     "titulo": "Facilitador(a)",
+     "link": "https://njobs.co.mz/vaga/facilitadora/"
+    },
+    {
+     "titulo": "Construction Shared Resources Manager (m/f)",
+     "link": "https://njobs.co.mz/vaga/construction-shared-resources-manager-m-f/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:23.809Z"
+  },
+  {
+   "nome": "Trovagas",
+   "url": "https://www.trovagas.com/",
+   "vagas": [
+    {
+     "titulo": "Técnico de Operações Júnior",
+     "link": "https://www.trovagas.com/Vaga/tecnico-de-operacoes-junior/"
+    },
+    {
+     "titulo": "Operador de Empilhadora",
+     "link": "https://www.trovagas.com/Vaga/operador-de-empilhadora-2/"
+    },
+    {
+     "titulo": "Motoristas de Distribuição",
+     "link": "https://www.trovagas.com/Vaga/motoristas-de-distribuicao/"
+    },
+    {
+     "titulo": "Técnico de Segurança Electrónica",
+     "link": "https://www.trovagas.com/Vaga/tecnico-de-seguranca-electronica/"
+    },
+    {
+     "titulo": "Técnico(a) Assistente de RH",
+     "link": "https://www.trovagas.com/Vaga/tecnicoa-assistente-de-rh/"
+    },
+    {
+     "titulo": "Finance Manager",
+     "link": "https://www.trovagas.com/Vaga/finance-manager-3/"
+    },
+    {
+     "titulo": "Analista de Sistemas",
+     "link": "https://www.trovagas.com/Vaga/analista-de-sistemas/"
+    },
+    {
+     "titulo": "Chefe do Centro de Operações Principais de Maputo",
+     "link": "https://www.trovagas.com/Vaga/chefe-do-centro-de-operacoes-principais-de-maputo/"
+    },
+    {
+     "titulo": "Tesoureiro",
+     "link": "https://www.trovagas.com/Vaga/tesoureiro-6/"
+    },
+    {
+     "titulo": "QC Welding Inspector",
+     "link": "https://www.trovagas.com/Vaga/qc-welding-inspector/"
+    },
+    {
+     "titulo": "Técnico Misto (Máquinas de Lavar/Termos/Micro-ondas/Fogões)",
+     "link": "https://www.trovagas.com/Vaga/tecnico-misto-maquinas-de-lavar-termos-micro-ondas-fogoes/"
+    },
+    {
+     "titulo": "Técnico Electrónico (TV/Som)",
+     "link": "https://www.trovagas.com/Vaga/tecnico-electronico-tv-som/"
+    },
+    {
+     "titulo": "Técnico de Refrigeração – Frio (Geleiras/AC’s)",
+     "link": "https://www.trovagas.com/Vaga/tecnico-de-refrigeracao-frio-geleiras-acs/"
+    },
+    {
+     "titulo": "Coordenador Geológico e de Minas",
+     "link": "https://www.trovagas.com/Vaga/coordenador-geologico-e-de-minas/"
+    },
+    {
+     "titulo": "Controlador de Operações",
+     "link": "https://www.trovagas.com/Vaga/controlador-de-operacoes/"
+    },
+    {
+     "titulo": "Assistente de Contabilidade e Finanças",
+     "link": "https://www.trovagas.com/Vaga/assistente-de-contabilidade-e-financas/"
+    },
+    {
+     "titulo": "Motorista e assistente de logística",
+     "link": "https://www.trovagas.com/Vaga/motorista-e-assistente-de-logistica/"
+    },
+    {
+     "titulo": "Enfermeira",
+     "link": "https://www.trovagas.com/Vaga/enfermeira-3/"
+    },
+    {
+     "titulo": "Enfermeiras",
+     "link": "https://www.trovagas.com/Vaga/enfermeira-2/"
+    },
+    {
+     "titulo": "Responsável de Armazém",
+     "link": "https://www.trovagas.com/Vaga/responsavel-de-armazem-2/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:24.022Z"
+  },
+  {
+   "nome": "Vaga Emprego MZ",
+   "url": "https://vagaempregomz.com/",
+   "vagas": [
+    {
+     "titulo": "VAGA PARA RECEPCIONISTA",
+     "link": "https://vagaempregomz.com/vaga-para-recepcionista-17/"
+    },
+    {
+     "titulo": "VAGA PARA ANALISTA INTELIGENTE DE DADOS",
+     "link": "https://vagaempregomz.com/vaga-para-analista-inteligente-de-dados/"
+    },
+    {
+     "titulo": "VAGA PARA ESTATÍSTICO",
+     "link": "https://vagaempregomz.com/vaga-para-estatistico/"
+    },
+    {
+     "titulo": "VAGAS PARA RECEPCIONISTAS",
+     "link": "https://vagaempregomz.com/vagas-para-recepcionistas-6/"
+    },
+    {
+     "titulo": "VAGAS PARA SUPERVISORES",
+     "link": "https://vagaempregomz.com/vagas-para-supervisores/"
+    },
+    {
+     "titulo": "VAGA PARA GESTOR DE CUPONS",
+     "link": "https://vagaempregomz.com/vaga-para-gestor-de-cupons/"
+    },
+    {
+     "titulo": "VAGA PARA ESPECIALISTA DE SAÚDE DIGITAL",
+     "link": "https://vagaempregomz.com/vaga-para-especialista-de-saude-digital/"
+    },
+    {
+     "titulo": "VAGA PARA MÉDICO COORDENADOR",
+     "link": "https://vagaempregomz.com/vaga-para-medico-coordenador/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:24.811Z"
+  },
+  {
+   "nome": "LinkedIn",
+   "url": "https://www.linkedin.com/jobs/search/?location=Mozambique&sortBy=DD",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "Infromoz",
+   "url": "https://infromoz.online/",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "Careerjet",
+   "url": "https://www.careerjet.co.mz/",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "Contact",
+   "url": "https://www.contact.co.mz/pt/recrutamento/ofertas-de-emprego",
+   "vagas": [
+    {
+     "titulo": "técnico de operações júnior (m/f) - 01 vaga",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/9A74EA3C0E/tecnico-de-operacoes-junior-m-f-01-vaga"
+    },
+    {
+     "titulo": "analista de prevenção de branqueamento de capitais (m/f) - 01 vaga",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/4FABA3CD2F/analista-de-prevencao-de-branqueamento-de-capitais-m-f-01-vaga"
+    },
+    {
+     "titulo": "operador de empilhadora (m/f) - 2 vagas",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/C4A77366B6/operador-de-empilhadora-m-f-2-vagas"
+    },
+    {
+     "titulo": "cost administrator (m/f) - 1 job",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/FB40BF74CF/cost-administrator-m-f-1-job"
+    },
+    {
+     "titulo": "QA/QC coordinator (m/f) - 1 job",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/D2E5D66CA2/qa-qc-coordinator-m-f-1-job"
+    },
+    {
+     "titulo": "alternative livelihoods coordinator (m/f) - 1 job",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/B94ED00C25/alternative-livelihoods-coordinator-m-f-1-job"
+    },
+    {
+     "titulo": "fisheries livelihoods officer (m/f) - 1 job",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/1E1BD0E9D7/fisheries-livelihoods-officer-m-f-1-job"
+    },
+    {
+     "titulo": "motorista de distribuição (m/f) - 3 vagas",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/E8A876B4CD/motorista-de-distribuicao-m-f-3-vagas"
+    },
+    {
+     "titulo": "Candidatura Espontânea",
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/9BFB754424/candidatura-espontanea"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:47.368Z"
+  },
+  {
+   "nome": "CBE",
+   "url": "https://www.cbe.co.mz/index.php/pt/recrutamento",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "Aldelia",
+   "url": "https://www.aldelia.com/pt-br/mo%C3%A7ambique",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "SDO Moçambique",
+   "url": "https://sdo.co.mz/",
+   "vagas": [
+    {
+     "titulo": "A Relevância do Manual de Carreiras e Remunerações para as Organizações",
+     "link": "https://sdo.co.mz/manual-carreiras-remuneracoes-organizacoes/"
+    },
+    {
+     "titulo": "O Dilema Metodológico em Recursos Humanos em Moçambique",
+     "link": "https://sdo.co.mz/recursos-humanos-mocambique-dilema-metodologico/"
+    },
+    {
+     "titulo": "Empregabilidade por Género em Moçambique: evidências, tendências e cautelas analíticas",
+     "link": "https://sdo.co.mz/empregabilidade-genero-mocambique/"
+    },
+    {
+     "titulo": "Porque é que a criação de uma Ordem dos Profissionais de Recursos Humanos de Moçambique, não é uma ideia tola?",
+     "link": "https://sdo.co.mz/porque-e-que-a-criacao-de-uma-ordem-dos-profissionais-de-recursos-humanos-de-mocambique-nao-e-uma-ideia-tola/"
+    },
+    {
+     "titulo": "People Light: Uma Solução Estratégica",
+     "link": "https://sdo.co.mz/people-light-uma-solucao-estrategica/"
+    },
+    {
+     "titulo": "Tempos Médios de Atendimento",
+     "link": "https://sdo.co.mz/tempos-medios-de-atendimento/"
+    },
+    {
+     "titulo": "Diferença entre Direcção de Recursos Humanos e Direcção de Pessoas",
+     "link": "https://sdo.co.mz/diferenca-entre-direccao-de-recursos-humanos-e-direccao-de-pessoas/"
+    },
+    {
+     "titulo": "Provável Iniquidade de Género na actual Lei do Trabalho",
+     "link": "https://sdo.co.mz/provavel-iniquidade-de-genero-na-actual-lei-do-trabalho-vicente-sitoe/"
+    },
+    {
+     "titulo": "7º Evento SDO Talks – “Responsabilidade Social Corporativa”",
+     "link": "https://sdo.co.mz/7o-evento-sdo-talks-responsabilidade-social-corporativa/"
+    },
+    {
+     "titulo": "Certified Elite Employer Mozambique 2023",
+     "link": "https://sdo.co.mz/certified-elite-employer-mozambique-2023/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:51.078Z"
+  },
+  {
+   "nome": "Empower",
+   "url": "https://www.empower.co.mz/",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "ReliefWeb",
+   "url": "https://reliefweb.int/jobs?search=country%3AMozambique",
+   "vagas": [
+    {
+     "titulo": "Mozambique - Head of Human Resources - 2 months capacity building - PEMBA",
+     "link": "https://reliefweb.int/job/4244095/mozambique-head-human-resources-2-months-capacity-building-pemba"
+    },
+    {
+     "titulo": "Técnico/A Administrativo/A",
+     "link": "https://reliefweb.int/job/4243753/tecnicoa-administrativoa"
+    },
+    {
+     "titulo": "Gender Coordinator",
+     "link": "https://reliefweb.int/job/4242953/gender-coordinator"
+    },
+    {
+     "titulo": "Senior Peace Finance Advisor, Peace and Security Investment Hub",
+     "link": "https://reliefweb.int/job/4240304/senior-peace-finance-advisor-peace-and-security-investment-hub"
+    },
+    {
+     "titulo": "Peace and Development Expert, Peace and Security Investment Hub",
+     "link": "https://reliefweb.int/job/4240303/peace-and-development-expert-peace-and-security-investment-hub"
+    },
+    {
+     "titulo": "Mozambique - Head of Finance and Administrative department (M/F) - PEMBA",
+     "link": "https://reliefweb.int/job/4236056/mozambique-head-finance-and-administrative-department-mf-pemba"
+    },
+    {
+     "titulo": "Cash and Market Systems Specialist Mozambique Pemba",
+     "link": "https://reliefweb.int/job/4196274/cash-and-market-systems-specialist-mozambique-pemba"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:52.751Z"
+  },
+  {
+   "nome": "ProAzul",
+   "url": "https://www.proazul.gov.mz/anuncios-de-vagas/",
+   "vagas": [
+    {
+     "titulo": "ANÚNCIO DE RESULTADOS DO CADASTRO DE FORNECEDORES DE MATERIAIS DE PESCAS E PRESTADORES DE SERVIÇOS NA ÁREA DA PESCA ARTESANAL",
+     "link": "https://www.proazul.gov.mz/2026/11/20/anuncio-de-resultados-do-cadastro-de-fornecedores-de-materiais-de-pescas-e-prestadores-de-servicos-na-area-da-pesca-artesanal/"
+    },
+    {
+     "titulo": "VAGAS PARA A PRIMEIRA EDIÇÃO DO PROGRAMA DE ESTÁGIOS PRÉ-PROFISSIONAIS DO PROAZUL, FP",
+     "link": "https://www.proazul.gov.mz/2026/11/04/vagas-para-a-primeira-edicao-do-programa-de-estagios-pre-profissionais-do-proazul-fp/"
+    },
+    {
+     "titulo": "PEDIDO DE MANIFESTAÇÃO DE INTERESSE PARA CADASTRO DE FORNECEDORES DE MATERIAIS DE PESCAS E PRESTADORES DE SERVIÇOS NA ÁREA DA PESCA ARTESANAL",
+     "link": "https://www.proazul.gov.mz/2026/10/22/pedido-de-manifestacao-de-interesse-para-cadastro-de-fornecedores-de-materiais-de-pescas-e-prestadores-de-servicos-na-area-da-pesca-artesanal/"
+    },
+    {
+     "titulo": "Oportunidade de financiamento para o sector privado na produção de algas marinhas – Programa MaisPeixe Sustentável (Janela)",
+     "link": "https://www.proazul.gov.mz/2025/05/22/oportunidade-de-financiamento-para-o-sector-privado-na-producao-de-algas-marinhas-programa-maispeixe-sustentavel-janela/"
+    },
+    {
+     "titulo": "Anúncios de Adjudicação",
+     "link": "https://www.proazul.gov.mz/2025/04/17/anuncios-de-adjudicacao/"
+    },
+    {
+     "titulo": "Manifestação de interesse para a contratação de um Auditor Interno",
+     "link": "https://www.proazul.gov.mz/2025/04/17/manifestacao-de-interesse-para-a-contratacao-de-um-auditor-interno/"
+    },
+    {
+     "titulo": "CONCURSO PARA VAGA DE ADMINISTRADOR/A DE OPERAÇÕES",
+     "link": "https://www.proazul.gov.mz/2025/04/17/concurso-para-vaga-de-administrador-a-de-operacoes/"
+    },
+    {
+     "titulo": "Anúncio de Comunicação de Resultados",
+     "link": "https://www.proazul.gov.mz/2025/03/10/anuncio-de-comunicacao-de-resultados-3/"
+    },
+    {
+     "titulo": "Anúncio de Comunicação de Resultados",
+     "link": "https://www.proazul.gov.mz/2025/02/18/anuncio-de-comunicacao-de-resultados-2/"
+    },
+    {
+     "titulo": "Fornecimento, entrega e montagem de sistemas de frio para os Aeroportos de Maputo, Beira e Quelimane",
+     "link": "https://www.proazul.gov.mz/2025/02/10/fornecimento-entrega-e-montagem-de-sistemas-de-frio-para-os-aeroportos-de-maputo-beira-e-quelimane/"
+    },
+    {
+     "titulo": "Fornecimento e Entrega de Material de Escritório Diverso",
+     "link": "https://www.proazul.gov.mz/2025/01/31/fornecimento-e-entrega-de-material-de-escritorio-diverso/"
+    },
+    {
+     "titulo": "Prestação de Serviços de Catering",
+     "link": "https://www.proazul.gov.mz/2025/01/30/fornecimento-e-entrega-de-equipamento-informatico-diverso-copy/"
+    },
+    {
+     "titulo": "Fornecimento e Entrega de Equipamento Informático Diverso",
+     "link": "https://www.proazul.gov.mz/2025/01/29/fornecimento-e-entrega-de-equipamento-informatico-diverso/"
+    },
+    {
+     "titulo": "Solicitação de manifestação de interesse – Regime especial Contabilista",
+     "link": "https://www.proazul.gov.mz/2024/12/26/solicitacao-de-manifestacao-de-interesse-regime-especial-contabilista/"
+    },
+    {
+     "titulo": "Solicitação de manifestação de interesse – Especialista de Monitoria e Avaliação",
+     "link": "https://www.proazul.gov.mz/2024/12/26/solicitacao-de-manifestacao-de-interesse-especialista-de-monitoria-e-avaliacao/"
+    },
+    {
+     "titulo": "Solicitação de manifestação de interesse – Assistente de Contabilidade",
+     "link": "https://www.proazul.gov.mz/2024/12/26/solicitacao-de-manifestacao-de-interesse-assistente-de-contabilidade/"
+    },
+    {
+     "titulo": "Concurso público",
+     "link": "https://www.proazul.gov.mz/2024/07/23/concurso-publico/"
+    },
+    {
+     "titulo": "Solicitação de manifestação de interesse – Especialista de Procurement",
+     "link": "https://www.proazul.gov.mz/2024/06/14/solicitacao-de-manifestacao-de-interesse-especialista-de-procurement/"
+    },
+    {
+     "titulo": "Solicitação de manifestação de interesse Especialista de género e violência baseada no género (VBG)Solicitação de manifestação de interesse",
+     "link": "https://www.proazul.gov.mz/2024/06/14/solicitacao-de-manifestacao-de-interesse-especialista-de-genero-e-violencia-baseada-no-genero-vbgsolicitacao-de-manifestacao-de-interesse/"
+    },
+    {
+     "titulo": "SOLICITAÇÃO DE MANIFESTAÇÃO DE INTERESSE REGIME ESPECIAL ASSISTENTE PROVINCIAL DE GÉNERO E VBG (VIOLÊNCIA BASEADA NO GÉNERO) PARA A PROVÍNCIA DE NAMPULA",
+     "link": "https://www.proazul.gov.mz/2024/06/14/solicitacao-de-manifestacao-de-interesse-regime-especial-assistente-provincial-de-genero-e-vbg-violencia-baseada-no-genero-para-a-provincia-de-nampula/"
+    }
+   ],
+   "actualizado": "2026-12-26T16:08:57.615Z"
+  },
+  {
+   "nome": "Portal do Governo",
+   "url": "https://www.portaldogoverno.gov.mz/",
+   "vagas": [
+    {
+     "titulo": "Acordao 50 2024 Proclamacao",
+     "link": "http://localhost/portaldogoverno/wp-content/uploads/2025/09/Acordao502024Proclamacao.pdf"
+    }
+   ],
+   "actualizado": "2026-12-26T16:09:01.335Z"
+  }
+ ]
+}
