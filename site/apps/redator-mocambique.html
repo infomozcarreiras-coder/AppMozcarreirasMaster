@@ -75,11 +75,11 @@ const $=id=>document.getElementById(id);
 const BLOG="";
 const MODEL="gemini-2.5-flash",REVMODEL="gemini-2.5-pro";
 const ST1='font-weight: 800; font-size: 1.05em; color: #005944; text-transform: uppercase; margin-top: 14px; margin-bottom: 10px;';
-const ST2='background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 6px; color: #991b1b; font-weight: 700;';
-const ST3='font-style: italic; color: #64748b; font-size: 0.9em;';
+const ST2='background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 6px; color: #991b1b; font-weight: 400; text-align: justify;';
+const ST3='font-style: normal; color: #64748b; font-size: 0.9em;';
 const AL0='O portal Moz Carreiras lembra que entidades sérias nunca cobram taxas em nenhuma fase do processo de recrutamento.';
-const NOTA='*Nota: O Moz Carreiras é um portal informativo e não faz a gestão deste processo selectivo. Qualquer dúvida sobre a vaga deve ser direcionada aos canais oficiais da entidade empregadora.*';
-const AP=(ins,val,alr)=>'\n\n<h2>Como candidatar-se</h2>\n'+ins+'\n<p style="'+ST1+'">📅 DATA DE VALIDADE: '+val+'</p>\n<div style="'+ST2+'">⚠️ Alerta de Segurança: '+AL0+' '+alr+'</div>\n<p style="'+ST3+'">'+NOTA+'</p>';
+const NOTA='Nota: O Moz Carreiras é um portal informativo e não faz a gestão deste processo selectivo. Qualquer dúvida sobre a vaga deve ser direccionada aos canais oficiais da entidade empregadora.';
+const AP=(ins,val,alr)=>'\n\n<h2>Como candidatar-se</h2>\n'+ins+'\n<p style="'+ST1+'">📅 DATA DE VALIDADE: '+val+'</p>\n<div style="'+ST2+'"><p style="margin: 0; text-align: justify;">⚠️ Alerta de Segurança: '+AL0+' '+alr+'</p></div>\n<p style="'+ST3+'">'+NOTA+'</p>';
 const RULES=`Assume o papel de redactor de recrutamento em português de Moçambique (norma moçambicana, com a grafia anterior ao Acordo Ortográfico de 1990) para o portal "Moz Carreiras". Vais receber o texto de uma vaga e deves devolver SOMENTE um JSON com as chaves "titulo", "marcadores" e "html".
 
 titulo: apenas "[Cargo] na [Empresa] - [Cidade/Distrito, Província ou Remoto]".
@@ -127,7 +127,7 @@ html: apenas este HTML limpo (sem citações e sem parênteses rectos):
 <h2>Como candidatar-se</h2>
 <p>[Instruções claras e exactas de submissão, adaptadas ao canal indicado no anúncio: link oficial com target="_blank" rel="noopener noreferrer", endereço de e-mail em destaque ou local físico com horário de entrega, contactos oficiais e eventuais etapas do processo selectivo.]</p>
 <p style="${ST1}">📅 DATA DE VALIDADE: [DATA EM MAIÚSCULAS OU "NÃO ESPECIFICADA (CANDIDATURAS ABERTAS)"]</p>
-<div style="${ST2}">⚠️ Alerta de Segurança: ${AL0} [Se o anúncio mencionar alguma taxa de ficha presencial, alertar o candidato para confirmar directamente na sede oficial e nunca transferir via M-Pesa/e-Mola para números particulares. Se não houver taxa, instruir a rejeitar e denunciar qualquer pedido de pagamento.]</div>
+<div style="${ST2}"><p style="margin: 0; text-align: justify;">⚠️ Alerta de Segurança: ${AL0} [Se o anúncio mencionar alguma taxa de ficha presencial, alertar o candidato para confirmar directamente na sede oficial e nunca transferir via M-Pesa/e-Mola para números particulares. Se não houver taxa, instruir a rejeitar e denunciar qualquer pedido de pagamento.]</p></div>
 <p style="${ST3}">${NOTA}</p>
 
 Norma e correcção obrigatórias (referência: português formal de Moçambique):
@@ -195,6 +195,19 @@ const rPrompt=(t,r)=>"Actua como revisor de português de Moçambique (norma cul
 
 const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const KK="mc_hub_gemkey";$("key").value=ls.get(KK)||"";$("key").oninput=()=>ls.set(KK,$("key").value.trim());
+// depois de colada, a área da chave fica escondida; o botão volta a mostrá-la
+(()=>{
+  const campo=$("key"),linha=campo.parentElement,alterar=document.createElement("button");
+  alterar.type="button";alterar.textContent="🔑 Alterar chave da API";
+  alterar.style.cssText="font-size:.8rem;padding:6px 10px;margin:0 0 10px";
+  linha.after(alterar);
+  const esconder=sim=>{linha.style.display=sim?"none":"";alterar.hidden=!sim};
+  const guardada=()=>campo.value.trim().length>=20; // evita esconder um texto incompleto
+  esconder(guardada());
+  alterar.onclick=()=>{esconder(false);campo.focus();campo.select()};
+  campo.addEventListener("paste",()=>setTimeout(()=>{ls.set(KK,campo.value.trim());if(guardada())esconder(true)},0));
+  campo.addEventListener("change",()=>{if(guardada())esconder(true)});
+})();
 function chaveApi(){const k=$("key").value.trim();if(!k)throw new Error("Introduza a sua chave do Gemini no topo da página.");return k}
 $("bid").value=ls.get("mz_blogid")||BLOG;
 const upB=()=>{const v=$("bid").value.replace(/\D/g,"");$("bgo").href=v?"https://www.blogger.com/blog/post/create/"+v:"https://www.blogger.com/"};
@@ -627,6 +640,9 @@ document.addEventListener("click",async e=>{
       document.getElementById("lnk").value="";document.getElementById("res").hidden=true;
       s.dispatchEvent(new Event("input")); // guarda o rascunho
       s.scrollTop=0;s.scrollIntoView({block:"start"});
+      // realça o campo quando a cortina sai
+      if(s.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)
+        s.animate([{boxShadow:"0 0 0 0 transparent"},{boxShadow:"0 0 0 4px #10b981",offset:.3},{boxShadow:"0 0 0 0 transparent"}],{duration:1100,delay:600});
       return;
     }
     const c=document.getElementById("lnk");c.value=u;
