@@ -1,0 +1,55 @@
+MOZ CARREIRAS · SITE
+
+Estrutura
+  index.html                 página inicial (Hub), cerca de 57 KB
+  apps/                      um ficheiro por ferramenta, descarregado só ao abrir
+  fonts/                     letras do site (Plus Jakarta Sans e Bricolage Grotesque), sem Google Fonts
+  vendor/                    bibliotecas (html2canvas, qrcode-generator, pdf.js), sem CDN
+  sw.js                      modo offline e cache
+  manifest.webmanifest       instalação como aplicação
+  icon-*.png, apple-touch-icon.png
+  _headers                   regras de cache (Netlify e Cloudflare Pages)
+
+Como publicar
+  1. Envie TODA a pasta para o alojamento (Cloudflare Pages, Netlify, GitHub Pages ou outro com HTTPS).
+  2. Mantenha o mesmo endereço do site anterior para conservar os CVs, flyers e histórico guardados no navegador.
+  3. Abra o site uma vez com internet. A partir daí funciona também offline.
+
+Como atualizar
+  1. Substitua os ficheiros alterados.
+  2. Em sw.js, mude VERSION (por exemplo, de 'v1' para 'v2').
+  3. Quem já usa o app recebe a versão nova na visita seguinte (abrir, fechar e abrir de novo).
+
+Publicar na Cloudflare Pages (envio directo, sem GitHub)
+  1. Em dash.cloudflare.com, abra Workers e Pages > Criar aplicação > Pages > Usar envio directo (Direct Upload).
+  2. Dê um nome ao projecto (será nome.pages.dev) e escolha Criar projecto.
+  3. Envie o Moz_Carreiras_Site.zip (ou a pasta já descompactada) e escolha Implementar (Deploy site).
+  4. Para actualizar: no mesmo projecto, crie uma nova implementação com o zip novo (e mude VERSION em sw.js).
+  Limites: 25 MiB por ficheiro e 1000 ficheiros no envio por arrastar; este site cabe com folga.
+  A Cloudflare dá HTTPS sozinha e comprime o texto (HTML, CSS, JS) por defeito.
+
+Depois de publicar, confirme
+  - o endereço abre em https:// e mostra o cadeado;
+  - abre o Hub e as cinco ferramentas;
+  - corta a internet (modo avião), recarrega e continua a abrir;
+  - o botão Instalar aparece (ou "Adicionar ao ecrã principal" no menu do navegador);
+  - nas ferramentas de programador (separador Rede), sw.js e index.html mostram cache-control: no-cache
+    e as respostas de texto trazem content-encoding (br, gzip ou zstd).
+  Nota: a Cloudflare redirecciona /apps/cv.html para /apps/cv. É normal, e o sw.js já trata disso.
+
+Lista de vagas automática
+  Com envio directo (Direct Upload) a lista NÃO se actualiza. Para actualizar sozinha:
+  1. Crie um repositório no GitHub com todo o conteúdo deste zip (incluindo a pasta .github), no ramo main.
+  2. No repositório: Settings > Pages > Source > GitHub Actions.
+  3. No separador Actions, abra "Actualizar vagas" e escolha Run workflow. Depois repete de 4 em 4 horas.
+  4. O site fica no endereço do GitHub Pages. Para continuar na Cloudflare, crie um projecto Pages ligado
+     a esse repositório, com a pasta de saída "site".
+  Atenção: mudar de endereço não leva os CVs e flyers guardados no navegador; exporte uma cópia antes.
+
+Atenção
+  O site funciona na raiz do endereço ou numa subpasta, porque todos os caminhos são relativos.
+  Não funciona abrindo index.html com duplo clique (file://). É preciso um servidor ou alojamento.
+
+Chave do Gemini
+  Não vai no código. Introduza-a no topo de um dos redatores; fica guardada só nesse navegador,
+  serve para os dois e não entra na cópia de segurança.
