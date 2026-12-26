@@ -70,6 +70,12 @@ function copiaManual(botaoCopiar,texto){
 function botao(texto,accao){
   const x=document.createElement("button");x.type="button";x.textContent=texto;x.onclick=accao;return x;
 }
+// passa a vaga ao Redator Moçambique e muda de ecrã
+function abrirRedator(chave,valor){
+  try{localStorage.setItem(chave,valor)}catch(_){return false}
+  if(parent!==window)parent.location.hash="redatormz";else location.href="redator-mocambique.html";
+  return true;
+}
 function cartao(v){
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
   dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
@@ -78,21 +84,20 @@ function cartao(v){
   const caixa=document.createElement("div");caixa.hidden=true;
   // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
   const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+"\n\nVálida até: "+fmt(v.val);
-  const rotulo=v.conteudo?"Copiar conteúdo":"Copiar título e link";
+  const rotulo=v.conteudo?"Copiar e reescrever":"Copiar link e abrir no Redator";
   const b=botao(rotulo,async()=>{
-      if(await copiar(tudo)){
-        b.textContent="Conteúdo copiado";
-        setTimeout(()=>b.textContent=rotulo,2500);
-      }else{
-        b.textContent="Toque e segure no texto para copiar";
-        copiaManual(b,tudo);
-      }
+      const ok=await copiar(tudo);
+    // com texto, preenche o campo do Redator; sem texto, o Redator extrai a partir do link
+    if(v.conteudo?abrirRedator("mz_abrir_texto",tudo):abrirRedator("mz_abrir_link",v.link)){
+      b.textContent=ok?"Conteúdo copiado":rotulo;
+      setTimeout(()=>b.textContent=rotulo,2500);
+    }else if(!ok){
+      b.textContent="Toque e segure no texto para copiar";
+      copiaManual(b,tudo);
+    }
   });
   caixa.append(b,v.conteudo?el("pre",v.conteudo):el("p","O texto completo desta vaga não foi recolhido. Abra a página original."));
-  caixa.append(botao("Abrir no Redator",()=>{
-    try{localStorage.setItem("mz_abrir_link",v.link)}catch(_){return}
-    if(parent!==window)parent.location.hash="redatormz";else location.href="redator-mocambique.html";
-  }),el("a","Ver a página original",v.link));
+  caixa.append(el("a","Ver a página original",v.link));
   // tocar no título abre ou fecha o conteúdo
   a.onclick=e=>{e.preventDefault();caixa.hidden=!caixa.hidden};
   c.append(caixa);
