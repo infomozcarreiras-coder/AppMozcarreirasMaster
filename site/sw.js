@@ -1,12 +1,12 @@
 /* Moz Carreiras · service worker
    Para publicar uma versão nova, mude VERSION (ex.: 'v2'). */
-const VERSION = 'v47';
+const VERSION = 'v49';
 const STATIC = 'moz-static-' + VERSION;
 const RUNTIME = 'moz-runtime-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'fonts/fonts.css', 'fonts/plus-jakarta-sans-latin.woff2', 'fonts/bricolage-grotesque-latin.woff2'];
 const APPS = ['apps/cv.html', 'apps/flyers.html', 'apps/redator-brasil.html', 'apps/redator-mocambique.html', 'apps/vagas.html'];
-const NEVER = ['generativelanguage.googleapis.com', 'api.languagetool.org', 'api.allorigins.win'];
+const NEVER = ['www.googleapis.com', 'accounts.google.com', 'generativelanguage.googleapis.com', 'api.languagetool.org', 'api.allorigins.win'];
 /* Ficheiros locais com versão no nome: ficam guardados e não mudam. */
 const LOCAL_FIXED = ['fonts/', 'vendor/'];
 /* Guardados já na instalação, para funcionarem offline mesmo sem nunca terem sido usados.
