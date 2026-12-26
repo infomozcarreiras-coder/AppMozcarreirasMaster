@@ -65,14 +65,17 @@ a.btn{text-decoration:none;display:inline-block;border-radius:10px;border:1px so
   </div>
   <div class="card"><h2>Publicar no Blogger</h2>
     <input type="text" id="bid" inputmode="numeric" placeholder="ID do blogue">
-    <div class="row"><a id="bgo" class="btn main" href="https://www.blogger.com/" target="_blank" rel="noopener">Abrir nova publicação no Blogger</a></div>
+    <label class="opt"><input type="checkbox" id="pbd" checked> Publicar como rascunho</label>
+    <div class="row"><button type="button" class="main" id="pbl">Publicar directamente</button></div>
+    <div class="cnt" id="pbm" role="status"></div>
+    <div class="row"><a id="bgo" class="btn" href="https://www.blogger.com/" target="_blank" rel="noopener">Abrir nova publicação no Blogger</a></div>
   </div>
 </div>
 <div class="card" id="hc"><h2>Histórico (últimos 50) <button type="button" id="hcl">Limpar</button></h2><div id="hl"></div><div class="row"><button type="button" id="hbk">Descarregar cópia</button><button type="button" id="hrb">Restaurar cópia</button><input type="file" id="hrs" accept=".json,application/json" hidden></div></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const BLOG="";
+const BLOG="34252526645972758";
 const MODEL="gemini-2.5-flash",REVMODEL="gemini-2.5-pro";
 const ST1='font-weight: 800; font-size: 1.05em; color: #005944; text-transform: uppercase; margin-top: 14px; margin-bottom: 10px;';
 const ST2='background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; margin: 16px 0; border-radius: 6px; color: #991b1b; font-weight: 400; text-align: justify;';
@@ -655,6 +658,48 @@ document.addEventListener("click",async e=>{
   document.getElementById("src").before(voltar);
   addEventListener("storage",e=>{if((e.key==="mz_abrir_link"||e.key==="mz_abrir_texto")&&e.newValue)receber()});
   receber();
+})();
+</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>
+/* publica directamente no Blogger com a conta Google (API v3) */
+(()=>{
+  const CLIENTE="117346227306-8ctsuc7omojs00es6u08vbsitp5a0ve5.apps.googleusercontent.com";
+  const el=i=>document.getElementById(i),b=el("pbl"),m=el("pbm");
+  let cliente=null,chave="",expira=0,ultimo="";
+  // o pedido de acesso tem de partir directamente do toque, senão o navegador bloqueia a janela
+  function entrar(){return new Promise((ok,no)=>{
+    if(chave&&Date.now()<expira)return ok(chave);
+    if(!window.google||!google.accounts)return no(new Error("O Google ainda não carregou. Verifique a internet e tente de novo."));
+    cliente=cliente||google.accounts.oauth2.initTokenClient({client_id:CLIENTE,scope:"https://www.googleapis.com/auth/blogger",callback:()=>{}});
+    cliente.callback=r=>{if(r.error)return no(new Error("Acesso não autorizado ("+r.error+")."));chave=r.access_token;expira=Date.now()+(r.expires_in-60)*1000;ok(chave)};
+    cliente.error_callback=e=>no(new Error(e.type==="popup_failed_to_open"?"O navegador bloqueou a janela do Google. Permita janelas pop-up.":"A janela do Google foi fechada."));
+    cliente.requestAccessToken();
+  })}
+  b.onclick=async()=>{
+    const titulo=el("t").value.trim(),html=el("h").value.trim(),blogue=el("bid").value.replace(/\D/g,""),rascunho=el("pbd").checked;
+    if(!titulo||!html){m.textContent="Gere uma publicação primeiro.";return}
+    if(!blogue){m.textContent="Preencha o ID do blogue.";return}
+    const marca=blogue+rascunho+titulo+html;
+    if(marca===ultimo&&!confirm("Esta publicação já foi enviada. Enviar outra vez?"))return;
+    if(!rascunho&&!confirm("Publicar agora, visível para todos?"))return;
+    b.disabled=true;m.textContent="A ligar ao Google…";
+    try{
+      const t=await entrar();
+      m.textContent="A enviar…";
+      const r=await fetch("https://www.googleapis.com/blogger/v3/blogs/"+blogue+"/posts/?isDraft="+rascunho,{method:"POST",
+        headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},
+        body:JSON.stringify({kind:"blogger#post",title:titulo,content:html,labels:el("l").value.split(",").map(x=>x.trim()).filter(Boolean)})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){if(r.status===401)chave="";throw new Error("O Blogger recusou ("+r.status+"): "+((d.error&&d.error.message)||"erro desconhecido"))}
+      ultimo=marca;
+      m.textContent=rascunho?"Guardado como rascunho no Blogger. ":"Publicado. ";
+      const a=document.createElement("a");a.target="_blank";a.rel="noopener";
+      a.href=rascunho?"https://www.blogger.com/blog/posts/"+blogue:d.url;a.textContent=rascunho?"Abrir os rascunhos":"Ver a publicação";
+      m.append(a);
+    }catch(e){m.textContent=e.message||"Falhou a ligação. Tente de novo."}
+    b.disabled=false;
+  };
 })();
 </script>
 </body>
