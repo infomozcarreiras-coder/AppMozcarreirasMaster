@@ -86,6 +86,74 @@ def email_cf(codigo):
     except (ValueError, IndexError):
         return ""
 
+# blocos que não são o anúncio, reconhecidos pelo nome da classe ou do id
+BLOCO_LIXO = re.compile(r"(^|[\s_-])(share\w*|sharing|sharedaddy|related\w*|comments?|respond|sidebar|widgets?|breadcrumbs?|newsletter|subscribe|popup|cookies?|adsbygoogle|ads?|advert\w*|author|post-navigation|menu)($|[\s_-])", re.I)
+VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+LINHA_LIXO = re.compile(r"^\W*(partilh\w*( isto| este| esta| no| na|$)|compartilh\w*|share\b|siga[- ]nos|segue[- ]nos|junte[- ]se|entre no (nosso )?(grupo|canal)|clique para partilhar|publicidade\W*$|an[uú]ncios?\W*$|advertisement|subscrev\w*|inscreva-se na|receba (as )?vagas|facebook\W*$|twitter\W*$|whatsapp\W*$|linkedin\W*$|telegram\W*$|in[ií]cio\W*$|home\W*$|ver (mais|todas) (as )?vagas|leia tamb[eé]m|veja tamb[eé]m|publicado (por|em)\b|posted (by|on)\b|imprimir\W*$|guardar vaga)|chat\.whatsapp\.com|whatsapp\.com/channel|t\.me/", re.I)
+FIM = re.compile(r"\n\W*(vagas (semelhantes|relacionadas|recentes)|outras vagas|artigos relacionados|posts? relacionados?|related (jobs|posts)|deixe um coment[aá]rio|deixe uma resposta|leave a (reply|comment)|recent posts|coment[aá]rios)\b", re.I)
+REDES = re.compile(r"facebook\.com|twitter\.com|//x\.com|instagram\.com|youtube\.com|wa\.me/\?|api\.whatsapp\.com/send\?text|chat\.whatsapp|whatsapp\.com/channel|t\.me/|linkedin\.com/(shar|company)|addtoany|pinterest\.|play\.google|email-protection|wp-login|/category/|/tag/", re.I)
+CANDIDATURA = re.compile(r"candidat|apply|submeter|concorrer|inscrev(a|er)-se|clique aqui|aqui\W*$", re.I)
+PLATAFORMAS = re.compile(r"forms\.gle|docs\.google\.com/forms|forms\.office|workday|oraclecloud|successfactors|smartrecruiters|greenhouse\.io|lever\.co|bamboohr|breezy\.hr|taleo|zohorecruit|kobotoolbox", re.I)
+
+class Links(html.parser.HTMLParser):
+    """Procura o link de candidatura, mesmo escondido em botões ou atributos."""
+    def __init__(self, base):
+        super().__init__()
+        self.base, self.achados, self.actual = base, [], None
+
+    def juntar(self, url, texto=""):
+        url = (url or "").strip()
+        if not url or url.startswith(("#", "javascript:", "tel:")) or REDES.search(url):
+            return
+        if url.startswith("mailto:"):
+            url = urllib.parse.unquote(url[7:].split("?")[0])
+            if not url:
+                return
+        elif "@" not in url.split("/")[0]:
+            url = urllib.parse.urljoin(self.base, url)
+        externo = "@" in url or urllib.parse.urlparse(url).netloc != urllib.parse.urlparse(self.base).netloc
+        directo = re.search(r"candidat|apply", urllib.parse.urlparse(url).path, re.I)
+        if PLATAFORMAS.search(url) or (url != self.base and (directo or (externo and CANDIDATURA.search(texto)))):
+            if url not in self.achados:
+                self.achados.append(url)
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or "" for k, v in attrs}
+        nome = " ".join(a.get(k, "") for k in ("class", "id", "title", "aria-label", "value"))
+        urls = [a[k] for k in ("href", "data-href", "data-url", "data-link", "data-apply-url") if a.get(k) and tag != "link"]
+        urls += re.findall(r"""(?:window\.open\(|location(?:\.href)?\s*=)\s*['"]([^'"]+)""", a.get("onclick", ""))
+        if a.get("data-cfemail"):
+            email = email_cf(a["data-cfemail"])
+            if email and email not in self.achados:
+                self.achados.append(email)
+        if tag == "form" and CANDIDATURA.search(nome):
+            self.juntar(a.get("action"), nome)
+        if tag in ("a", "button"):  # espera pelo texto do botão antes de decidir
+            self.actual = [tag, urls, nome]
+        else:
+            for url in urls:
+                self.juntar(url, nome)
+
+    def handle_data(self, dados):
+        if self.actual:
+            self.actual[2] += " " + dados.strip()
+
+    def handle_endtag(self, tag):
+        if self.actual and tag == self.actual[0]:
+            for url in self.actual[1]:
+                self.juntar(url, self.actual[2])
+            self.actual = None
+
+def candidatura(pagina, base, texto):
+    l = Links(base)
+    l.feed(pagina)
+    achados = l.achados
+    # e-mails e plataformas escritos no próprio anúncio
+    for x in re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", texto) + [u.rstrip(".,;)") for u in re.findall(r"https?://[^\s<>()]+", texto) if PLATAFORMAS.search(u)]:
+        if x not in achados:
+            achados.append(x)
+    return achados
+
 class Texto(html.parser.HTMLParser):
     """Converte a página em texto. Só ignora o que nunca faz parte do anúncio."""
     IGNORAR = {"script", "style", "nav", "footer", "aside", "noscript", "svg", "select", "iframe", "template", "title"}
@@ -99,7 +167,9 @@ class Texto(html.parser.HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag in self.IGNORAR:
+        lixo = tag not in ("html", "body", "main", "article") and BLOCO_LIXO.search(f'{a.get("class") or ""} {a.get("id") or ""}')
+        # dentro de um bloco ignorado conta as etiquetas iguais, para fechar no sítio certo
+        if tag not in VAZIOS and (tag in self.IGNORAR or lixo or (self.ignorar and tag == self.ignorar[-1])):
             self.ignorar.append(tag)
         if self.ignorar:
             return
@@ -141,17 +211,21 @@ def limpar(t):
     t = "\n".join(linha.strip() for linha in t.split("\n"))
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
-def para_texto(pagina):
+def para_texto(pagina, do_titulo=True):
     p = Texto()
     p.feed(pagina)
     # começa no título do anúncio e corta só o que vem depois dele
-    t = limpar("".join(p.partes[p.titulo or 0:]))
-    fim = re.search(r"\n(vagas (semelhantes|relacionadas)|deixe um coment[aá]rio|leave a reply|recent posts)\b", t[300:], re.I)
-    return t[:300 + fim.start()].strip() if fim else t
+    t = limpar("".join(p.partes[(p.titulo or 0) if do_titulo else 0:]))
+    fim = FIM.search(t, 300)
+    if fim:
+        t = t[:fim.start()]
+    return limpar("\n".join(x for x in t.split("\n") if not (LINHA_LIXO.search(x) and "@" not in x)))
 
-def conteudo(pagina):
+def conteudo(pagina, link=""):
     """Texto completo do anúncio; na dúvida, prefere texto a mais a texto em falta."""
     melhor = para_texto(pagina)
+    if len(melhor) < 400:  # título no fim ou fora do anúncio: usa a página toda
+        melhor = para_texto(pagina, False)
     for bloco in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', pagina, re.S | re.I):
         try:
             fila = [json.loads(bloco, strict=False)]
@@ -168,7 +242,12 @@ def conteudo(pagina):
                         melhor = descricao
                 fila += x.values()
     # um texto muito curto indica anúncio em imagem, PDF ou página que não carregou
-    return melhor if len(melhor) >= 400 else ""
+    if len(melhor) < 400:
+        return ""
+    links = candidatura(pagina, link, melhor)
+    if links:
+        melhor += "\n\nCandidatura:\n" + "\n".join(links)
+    return melhor
 
 def processar(v):
     # alguns sites (ex.: MMO) já trazem o prazo no título recolhido
@@ -187,7 +266,7 @@ def processar(v):
     if val: v["validade"] = val
     # o texto só é guardado nas vagas ainda abertas, para o ficheiro não crescer demais
     if v.get("validade", "") >= dt.date.today().isoformat():
-        v["conteudo"] = conteudo(pagina)
+        v["conteudo"] = conteudo(pagina, v["link"])
 
 EXCLUIR = {"ProAzul"}  # sites que não devem aparecer na lista
 
