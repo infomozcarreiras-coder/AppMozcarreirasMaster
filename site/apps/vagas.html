@@ -17,6 +17,8 @@ article a:first-child{font-weight:700}
 dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;font-size:14px}
 dt{opacity:.7}dd{margin:0}
 details>a{padding:10px 0}
+button{font:inherit;font-weight:700;padding:10px 14px;margin:4px 8px 4px 0;border-radius:8px;border:1px solid var(--a);background:var(--c);color:var(--a)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
 p{font-size:14px}
 </style></head><body><main>
 <header><input id="q" type="search" placeholder="Procurar vaga" aria-label="Procurar vaga">
@@ -37,20 +39,66 @@ function data(t){
   const d=new Date(+a,me-1,+di);return d.getDate()===+di&&d.getMonth()===me-1?d:null;
 }
 const fmt=d=>d?d.toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",year:"numeric"}):"Não indicada";
+// 1) cópia imediata, ainda dentro do toque; 2) API da área de transferência
+function copiarJa(texto){
+  const t=document.createElement("textarea");
+  t.value=texto;t.readOnly=true;t.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  let escrito=false;
+  const aoCopiar=e=>{if(e.clipboardData){e.clipboardData.setData("text/plain",texto);e.preventDefault();escrito=true}};
+  document.body.append(t);
+  try{
+    t.focus({preventScroll:true});t.select();t.setSelectionRange(0,texto.length);
+    document.addEventListener("copy",aoCopiar);
+    return document.execCommand("copy")&&escrito;
+  }catch(_){return false}
+  finally{document.removeEventListener("copy",aoCopiar);t.remove()}
+}
+async function copiar(texto){
+  if(copiarJa(texto))return true;
+  try{await navigator.clipboard.writeText(texto);return true}catch(_){return false}
+}
+// se o telemóvel bloquear as duas formas, mostra o texto já seleccionado para copiar à mão
+function copiaManual(botaoCopiar,texto){
+  let t=botaoCopiar.parentNode.querySelector("textarea");
+  if(!t){
+    t=document.createElement("textarea");t.readOnly=true;t.value=texto;t.rows=12;
+    t.style.cssText="box-sizing:border-box;width:100%;font:inherit;font-size:16px";
+    botaoCopiar.after(t);
+  }
+  t.focus();t.select();t.setSelectionRange(0,texto.length);
+}
+function botao(texto,accao){
+  const x=document.createElement("button");x.type="button";x.textContent=texto;x.onclick=accao;return x;
+}
 function cartao(v){
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
-  const hoje=new Date();hoje.setHours(0,0,0,0);
   dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
   c.append(a,dl);
   if(!a.href)return c;
-  a.onclick=e=>{
+  const caixa=document.createElement("div");caixa.hidden=true;
+  const tudo=[v.titulo,v.conteudo,"Válida até: "+fmt(v.val),"Fonte: "+v.link].join("\n\n");
+  if(v.conteudo){
+    const b=botao("Copiar conteúdo",async()=>{
+      if(await copiar(tudo)){
+        b.textContent="Conteúdo copiado";
+        setTimeout(()=>b.textContent="Copiar conteúdo",2500);
+      }else{
+        b.textContent="Toque e segure no texto para copiar";
+        copiaManual(b,tudo);
+      }
+    });
+    caixa.append(b,el("pre",v.conteudo));
+  }else caixa.append(el("p","Não foi possível recolher o texto completo. Abra a página original."));
+  caixa.append(botao("Abrir no Redator",()=>{
     try{localStorage.setItem("mz_abrir_link",v.link)}catch(_){return}
-    e.preventDefault();
     if(parent!==window)parent.location.hash="redatormz";else location.href="redator-mocambique.html";
-  };
-  const o=el("a","Ver a página original",v.link);o.style.fontSize="13px";c.append(o);
+  }),el("a","Ver a página original",v.link));
+  // tocar no título abre ou fecha o conteúdo
+  a.onclick=e=>{e.preventDefault();caixa.hidden=!caixa.hidden};
+  c.append(caixa);
   return c;
 }
+const DIAS_RECENTES=7; // só vagas publicadas neste intervalo
 function mostrar(){
   const q=limpa($("q").value),p=limpa($("p").value),filtro=q||p,nos=[];
   const hoje=new Date();hoje.setHours(0,0,0,0);
@@ -59,7 +107,7 @@ function mostrar(){
     const vagas=s.vagas.filter(v=>limpa(v.titulo).includes(q)&&limpa(v.titulo).includes(p))
       .map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
       // só prazos ainda válidos (o próprio dia conta); sem data de validade não aparece
-      .filter(v=>v.val&&v.val>=hoje)
+      .filter(v=>v.val&&v.val>=hoje&&v.pub&&v.pub>=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-DIAS_RECENTES))
       // a mais recente no topo
       .sort((x,y)=>(y.pub||0)-(x.pub||0));
     if(!vagas.length)continue;
@@ -70,7 +118,7 @@ function mostrar(){
     nos.push(d);
   }
   $("l").replaceChildren(...nos);
-  if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
+  if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga recente com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
 }
 fetch("../vagas.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   sites=d.sites;for(const s of sites)$("s").add(new Option(s.nome));
