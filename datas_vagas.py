@@ -89,10 +89,10 @@ def email_cf(codigo):
 # blocos que não são o anúncio, reconhecidos pelo nome da classe ou do id
 BLOCO_LIXO = re.compile(r"(^|[\s_-])(share\w*|sharing|sharedaddy|related\w*|comments?|respond|sidebar|widgets?|breadcrumbs?|newsletter|subscribe|popup|cookies?|adsbygoogle|ads?|advert\w*|author|post-navigation|menu)($|[\s_-])", re.I)
 VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
-LINHA_LIXO = re.compile(r"^\W*(partilh\w*( isto| este| esta| no| na|$)|compartilh\w*|share\b|siga[- ]nos|segue[- ]nos|junte[- ]se|entre no (nosso )?(grupo|canal)|clique para partilhar|publicidade\W*$|an[uú]ncios?\W*$|advertisement|subscrev\w*|inscreva-se na|receba (as )?vagas|facebook\W*$|twitter\W*$|whatsapp\W*$|linkedin\W*$|telegram\W*$|in[ií]cio\W*$|home\W*$|ver (mais|todas) (as )?vagas|leia tamb[eé]m|veja tamb[eé]m|publicado (por|em)\b|posted (by|on)\b|imprimir\W*$|guardar vaga)|chat\.whatsapp\.com|whatsapp\.com/channel|t\.me/", re.I)
-FIM = re.compile(r"\n\W*(vagas (semelhantes|relacionadas|recentes)|outras vagas|artigos relacionados|posts? relacionados?|related (jobs|posts)|deixe um coment[aá]rio|deixe uma resposta|leave a (reply|comment)|recent posts|coment[aá]rios)\b", re.I)
-REDES = re.compile(r"facebook\.com|twitter\.com|//x\.com|instagram\.com|youtube\.com|wa\.me/\?|api\.whatsapp\.com/send\?text|chat\.whatsapp|whatsapp\.com/channel|t\.me/|linkedin\.com/(shar|company)|addtoany|pinterest\.|play\.google|email-protection|wp-login|/category/|/tag/", re.I)
-CANDIDATURA = re.compile(r"candidat|apply|submeter|concorrer|inscrev(a|er)-se|clique aqui|aqui\W*$", re.I)
+LINHA_LIXO = re.compile(r"^\W*(ver no |data de expira|emprego\W*$|receba novas vagas|publicado h[aá] |h[aá] \d+ (horas?|dias?|minutos?)\W*$|a oportunidade\W*$|conhe[cç]a a fun[cç][aã]o e prepare|partilh\w*( isto| este| esta| no| na|$)|compartilh\w*|share\b|siga[- ]nos|segue[- ]nos|junte[- ]se|entre no (nosso )?(grupo|canal)|clique para partilhar|publicidade\W*$|an[uú]ncios?\W*$|advertisement|subscrev\w*|inscreva-se na|receba (as )?vagas|facebook\W*$|twitter\W*$|whatsapp\W*$|linkedin\W*$|telegram\W*$|in[ií]cio\W*$|home\W*$|ver (mais|todas) (as )?vagas|leia tamb[eé]m|veja tamb[eé]m|publicado (por|em)\b|posted (by|on)\b|imprimir\W*$|guardar vaga)|chat\.whatsapp\.com|whatsapp\.com/channel|t\.me/", re.I)
+FIM = re.compile(r"\n\W*(detalhes da vaga|clique aqui e subscreva|reclama[cç][oõ]es e sugest[oõ]es|interessado nesta vaga|detalhes\s*\n\W*entidade|partilhar vaga|reportar erro|perguntas frequentes|voltar acima|candidatar-se a esta vaga|n[aã]o foi poss[ií]vel enviar a candidatura|j[aá] tem conta|crie a sua conta|uma mensagem por dia com vagas|vagas (semelhantes|relacionadas|recentes)|outras vagas|artigos relacionados|posts? relacionados?|related (jobs|posts)|deixe um coment[aá]rio|deixe uma resposta|leave a (reply|comment)|recent posts|coment[aá]rios)\b", re.I)
+REDES = re.compile(r"^sms:|/registar|/painel|/candidatos?(/|$)|/recrutador|/faq/|/empregador/|log-?in|log-?out|sign-?up|/candidaturas/?$|facebook\.com|twitter\.com|//x\.com|instagram\.com|youtube\.com|wa\.me/\?|api\.whatsapp\.com/send\?text|chat\.whatsapp|whatsapp\.com/channel|t\.me/|linkedin\.com/(shar|company)|addtoany|pinterest\.|play\.google|email-protection|wp-login|/category/|/tag/", re.I)
+CANDIDATURA = re.compile(r"\bver n[oa] |candidat|apply|submeter|concorrer|inscrev(a|er)-se|clique aqui|aqui\W*$", re.I)
 PLATAFORMAS = re.compile(r"forms\.gle|docs\.google\.com/forms|forms\.office|workday|oraclecloud|successfactors|smartrecruiters|greenhouse\.io|lever\.co|bamboohr|breezy\.hr|taleo|zohorecruit|kobotoolbox", re.I)
 
 class Links(html.parser.HTMLParser):
@@ -221,6 +221,33 @@ def para_texto(pagina, do_titulo=True):
         t = t[:fim.start()]
     return limpar("\n".join(x for x in t.split("\n") if not (LINHA_LIXO.search(x) and "@" not in x)))
 
+def emails_escondidos(url, site):
+    """Abre a página do botão de candidatura e devolve os e-mails que lá estiverem."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=NAVEGADOR), timeout=25) as r:
+            p = r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print("Falhou:", url, e)
+        return []
+    achados = [email_cf(c) for c in re.findall(r"""(?:data-cfemail=["']|email-protection#)([0-9a-f]+)""", p)]
+    texto = urllib.parse.unquote(html.unescape(re.sub(r"<(script|style)\b.*?</\1>", " ", p, flags=re.S | re.I)))
+    achados += re.findall(r"[\w.+-]+@[\w-]+(?:\.[a-z][\w-]*)+", texto, re.I)
+    proprio = site.removeprefix("www.")
+    return list(dict.fromkeys(e for e in achados if "@" in e and not e.endswith(proprio) and not re.search(r"\.(png|jpe?g|webp|svg)$", e)))
+
+def sem_blog(t, site):
+    """Retira publicidade, links internos e conversa de blog."""
+    t = re.sub(r"(?m)^\s*←.*$", "", t)
+    # linhas só com um endereço são imagens publicitárias
+    t = re.sub(r"(?m)^\s*\(https?://[^)\s]*\)\s*$", "", t)
+    if site:
+        t = re.sub(r" ?\(https?://(?:www\.)?" + re.escape(site.removeprefix("www.")) + r"[^)\s]*\)", "", t)
+    # secções de enchimento: vão até à linha em branco a seguir ao seu parágrafo
+    t = re.sub(r"(?mi)^(dicas para a sua candidatura|conclus[aã]o)[ \t]*\n+[^\n]+", "", t)
+    t = re.sub(r"(?i)[ \t]*(O nosso (blog|site)|Neste artigo,)[^.\n]*\.", "", t)
+    t = re.split(r"(?mi)^(?:etiquetas|tags)(?=\W|[A-Z]|$)", t)[0]
+    return limpar(t)
+
 def conteudo(pagina, link=""):
     """Texto completo do anúncio; na dúvida, prefere texto a mais a texto em falta."""
     melhor = para_texto(pagina)
@@ -244,7 +271,35 @@ def conteudo(pagina, link=""):
     # um texto muito curto indica anúncio em imagem, PDF ou página que não carregou
     if len(melhor) < 400:
         return ""
-    links = candidatura(pagina, link, melhor)
+    titulo = re.search(r"<h1[^>]*>(.*?)</h1>", pagina, re.S | re.I)
+    titulo = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", titulo[1])).split()) if titulo else ""
+    if titulo and titulo not in " ".join(melhor[:400].split()):
+        melhor = titulo + "\n\n" + melhor
+    # 1.º o que o próprio anúncio indica (e-mail ou plataforma); só depois os botões da página
+    links = re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", melhor)
+    links += [u.rstrip(".,;)") for u in re.findall(r"https?://[^\s<>()]+", melhor) if PLATAFORMAS.search(u)]
+    if not re.search(r"""<input[^>]+type=["']?file""", pagina, re.I):
+        site = urllib.parse.urlparse(link).netloc
+        # havendo contacto no anúncio, dos botões só interessam os que levam para fora do site
+        links += [x for x in candidatura(pagina, link, melhor) if not links or urllib.parse.urlparse(x).netloc not in ("", site)]
+    site = urllib.parse.urlparse(link).netloc
+    finais = []
+    for x in links:
+        u = urllib.parse.urlparse(x)
+        escondido = x != link and u.netloc == site and site and "candidatura" in u.path
+        # anúncio repetido de outro site: vai buscar o contacto à fonte original
+        fonte = u.netloc not in ("", site) and u.path.startswith("/vaga/")
+        finais += (emails_escondidos(x, u.netloc) if escondido or fonte else []) or [x]
+    links = finais or [link]  # candidatura na própria página da vaga
+    # retira a ficha do site (datas, categoria) e os endereços internos entre parênteses
+    melhor = re.sub(r"\n(?:Publicado\n+(?:Há [^\n]+\n+)?)?Prazo\n+[^\n]+\n+Categoria\n+[^\n]+\n+Localização\n+([^\n]+)", r"\nLocalização: \1", melhor)
+    if links != [link]:  # o "aceda ao link" fica substituído pela secção Candidatura
+        melhor = re.sub(r"\n+Como se Candidata\w*\s*\n+Para candidatar-se, aceda ao link:\s*\n+[^\n]*", "", melhor)
+    melhor = re.sub(r"\n+Como Candidatar-se(?=\n+[^\n]*(\n|$))(?=\n+A |\n+O )", "", melhor)
+    if site:
+        melhor = re.sub(r" \(https?://" + re.escape(site) + r"[^)\s]*\)", "", melhor)
+    links = list(dict.fromkeys(links))
+    melhor = sem_blog(melhor, urllib.parse.urlparse(link).netloc)
     if links:
         melhor += "\n\nCandidatura:\n" + "\n".join(links)
     return melhor
