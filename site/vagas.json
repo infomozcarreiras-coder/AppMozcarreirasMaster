@@ -125,7 +125,7 @@
      "validade": "2027-01-08"
     }
    ],
-   "actualizado": "2026-12-26T19:27:12.438Z"
+   "actualizado": "2026-12-26T19:28:54.323Z"
   },
   {
    "nome": "MMO Emprego",
@@ -204,7 +204,7 @@
      "publicado": "2026-12-20"
     }
    ],
-   "actualizado": "2026-12-26T19:27:13.059Z"
+   "actualizado": "2026-12-26T19:28:54.695Z"
   },
   {
    "nome": "Só Vagas",
@@ -280,7 +280,7 @@
      "validade": "2026-06-22"
     }
    ],
-   "actualizado": "2026-12-26T19:27:14.004Z"
+   "actualizado": "2026-12-26T19:28:55.406Z"
   },
   {
    "nome": "Vagas Moz",
@@ -337,7 +337,7 @@
      "publicado": "2026-12-23"
     }
    ],
-   "actualizado": "2026-12-26T19:27:14.310Z"
+   "actualizado": "2026-12-26T19:28:55.692Z"
   },
   {
    "nome": "Njobs",
@@ -413,7 +413,7 @@
      "publicado": "2026-12-23"
     }
    ],
-   "actualizado": "2026-12-26T19:27:16.338Z"
+   "actualizado": "2026-12-26T19:28:57.127Z"
   },
   {
    "nome": "Trovagas",
@@ -540,7 +540,7 @@
      "validade": "2026-12-13"
     }
    ],
-   "actualizado": "2026-12-26T19:27:16.561Z"
+   "actualizado": "2026-12-26T19:28:57.310Z"
   },
   {
    "nome": "Vaga Emprego MZ",
@@ -587,7 +587,7 @@
      "publicado": "2026-12-22"
     }
    ],
-   "actualizado": "2026-12-26T19:27:17.370Z"
+   "actualizado": "2026-12-26T19:28:58.095Z"
   },
   {
    "nome": "LinkedIn",
@@ -631,23 +631,29 @@
     },
     {
      "titulo": "cost administrator (m/f) - 1 job",
-     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/FB40BF74CF/cost-administrator-m-f-1-job"
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/FB40BF74CF/cost-administrator-m-f-1-job",
+     "publicado": "2026-12-18"
     },
     {
      "titulo": "QA/QC coordinator (m/f) - 1 job",
-     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/D2E5D66CA2/qa-qc-coordinator-m-f-1-job"
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/D2E5D66CA2/qa-qc-coordinator-m-f-1-job",
+     "publicado": "2026-12-17"
     },
     {
      "titulo": "alternative livelihoods coordinator (m/f) - 1 job",
-     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/B94ED00C25/alternative-livelihoods-coordinator-m-f-1-job"
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/B94ED00C25/alternative-livelihoods-coordinator-m-f-1-job",
+     "publicado": "2026-12-17"
     },
     {
      "titulo": "fisheries livelihoods officer (m/f) - 1 job",
-     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/1E1BD0E9D7/fisheries-livelihoods-officer-m-f-1-job"
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/1E1BD0E9D7/fisheries-livelihoods-officer-m-f-1-job",
+     "publicado": "2026-12-17"
     },
     {
      "titulo": "motorista de distribuição (m/f) - 3 vagas",
-     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/E8A876B4CD/motorista-de-distribuicao-m-f-3-vagas"
+     "link": "https://www.contact.co.mz/pt/recrutamento/oferta-de-emprego/E8A876B4CD/motorista-de-distribuicao-m-f-3-vagas",
+     "publicado": "2026-12-17",
+     "validade": "2026-12-21"
     },
     {
      "titulo": "Candidatura Espontânea",
@@ -723,7 +729,7 @@
      "publicado": "2023-06-15"
     }
    ],
-   "actualizado": "2026-12-26T19:27:42.777Z"
+   "actualizado": "2026-12-26T19:29:23.535Z"
   },
   {
    "nome": "Empower",
@@ -778,7 +784,7 @@
      "validade": "2027-01-17"
     }
    ],
-   "actualizado": "2026-12-26T19:27:44.494Z"
+   "actualizado": "2026-12-26T19:29:25.043Z"
   },
   {
    "nome": "ProAzul",
@@ -885,7 +891,7 @@
      "publicado": "2024-06-14"
     }
    ],
-   "actualizado": "2026-12-26T19:27:50.424Z"
+   "actualizado": "2026-12-26T19:29:29.707Z"
   },
   {
    "nome": "Portal do Governo",
@@ -896,7 +902,7 @@
      "link": "http://localhost/portaldogoverno/wp-content/uploads/2025/09/Acordao502024Proclamacao.pdf"
     }
    ],
-   "actualizado": "2026-12-26T19:27:54.402Z"
+   "actualizado": "2026-12-26T19:29:33.379Z"
   }
  ]
 }
