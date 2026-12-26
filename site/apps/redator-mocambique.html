@@ -619,13 +619,25 @@ document.addEventListener("click",async e=>{
 /* abre aqui a vaga escolhida em «Vagas recentes» */
 (function(){
   function receber(){
-    let u="";try{u=localStorage.getItem("mz_abrir_link")||"";localStorage.removeItem("mz_abrir_link")}catch(_){}
-    if(!u)return;
+    let u="",t="";try{u=localStorage.getItem("mz_abrir_link")||"";t=localStorage.getItem("mz_abrir_texto")||"";localStorage.removeItem("mz_abrir_link");localStorage.removeItem("mz_abrir_texto")}catch(_){}
+    if(!u&&!t)return;
+    voltar.hidden=false;
+    if(t){
+      const s=document.getElementById("src");s.value=t;
+      document.getElementById("lnk").value="";document.getElementById("res").hidden=true;
+      s.dispatchEvent(new Event("input")); // guarda o rascunho
+      s.scrollTop=0;s.scrollIntoView({block:"start"});
+      return;
+    }
     const c=document.getElementById("lnk");c.value=u;
     document.getElementById("src").value="";document.getElementById("res").hidden=true;
     document.getElementById("lkb").click();c.scrollIntoView({block:"center"});
   }
-  addEventListener("storage",e=>{if(e.key==="mz_abrir_link"&&e.newValue)receber()});
+  const voltar=document.createElement("button");
+  voltar.type="button";voltar.textContent="← Voltar às vagas";voltar.hidden=true;voltar.style.marginBottom="10px";
+  voltar.onclick=()=>{if(parent!==window)parent.location.hash="vagas";else location.href="vagas.html"};
+  document.getElementById("src").before(voltar);
+  addEventListener("storage",e=>{if((e.key==="mz_abrir_link"||e.key==="mz_abrir_texto")&&e.newValue)receber()});
   receber();
 })();
 </script>
