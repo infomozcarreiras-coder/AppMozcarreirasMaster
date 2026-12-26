@@ -73,7 +73,10 @@ function botao(texto,accao){
 // passa a vaga ao Redator Moçambique e muda de ecrã
 function abrirRedator(chave,valor){
   try{localStorage.setItem(chave,valor)}catch(_){return false}
-  if(parent!==window)parent.location.hash="redatormz";else location.href="redator-mocambique.html";
+  let botaoApp=null;
+  try{if(parent!==window)botaoApp=parent.document.querySelector('[data-go="redatormz"]')}catch(_){}
+  if(botaoApp)botaoApp.click();            // usa a navegação da própria app
+  else location.href="redator-mocambique.html"; // página aberta sozinha
   return true;
 }
 function cartao(v){
