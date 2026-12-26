@@ -76,19 +76,19 @@ function cartao(v){
   c.append(a,dl);
   if(!a.href)return c;
   const caixa=document.createElement("div");caixa.hidden=true;
-  const tudo=[v.titulo,v.conteudo,"Válida até: "+fmt(v.val),"Fonte: "+v.link].join("\n\n");
-  if(v.conteudo){
-    const b=botao("Copiar conteúdo",async()=>{
+  // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
+  const tudo=(!v.conteudo?v.titulo+"\n\n"+v.link:limpa(v.conteudo.slice(0,300)).includes(limpa(v.titulo))?v.conteudo:v.titulo+"\n\n"+v.conteudo)+"\n\nVálida até: "+fmt(v.val);
+  const rotulo=v.conteudo?"Copiar conteúdo":"Copiar título e link";
+  const b=botao(rotulo,async()=>{
       if(await copiar(tudo)){
         b.textContent="Conteúdo copiado";
-        setTimeout(()=>b.textContent="Copiar conteúdo",2500);
+        setTimeout(()=>b.textContent=rotulo,2500);
       }else{
         b.textContent="Toque e segure no texto para copiar";
         copiaManual(b,tudo);
       }
-    });
-    caixa.append(b,el("pre",v.conteudo));
-  }else caixa.append(el("p","Não foi possível recolher o texto completo. Abra a página original."));
+  });
+  caixa.append(b,v.conteudo?el("pre",v.conteudo):el("p","O texto completo desta vaga não foi recolhido. Abra a página original."));
   caixa.append(botao("Abrir no Redator",()=>{
     try{localStorage.setItem("mz_abrir_link",v.link)}catch(_){return}
     if(parent!==window)parent.location.hash="redatormz";else location.href="redator-mocambique.html";
