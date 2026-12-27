@@ -1,7 +1,7 @@
 name: Actualizar vagas
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,6 +24,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save cheerio@1.0.0
       - run: node coletar.mjs
+      - run: python3 recolher.py site/vagas.json
       - run: python3 datas_vagas.py site/vagas.json
       - run: |
           git config user.name "github-actions"
