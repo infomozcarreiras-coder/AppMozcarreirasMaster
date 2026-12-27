@@ -1752,5 +1752,83 @@ document.querySelectorAll('input,textarea,select').forEach(i=>{
 })();
 document.fonts.ready.then(render);render();
 </script>
+<script>
+/* ---------- extra: logótipo online e ficheiro com o nome da empresa ---------- */
+(()=>{
+const campo=$('logo').closest('label'),box=document.createElement('div');
+box.innerHTML=`<button type="button" class="sec" id="lgProcurar">Procurar logótipo no site oficial</button>
+<label>Endereço (link) da imagem do logótipo<input id="lgUrl" type="url" inputmode="url" autocomplete="off" placeholder="Cole o link ou a imagem copiada"></label>
+<button type="button" class="sec" id="lgCarregar">Carregar logótipo do link</button>
+<button type="button" class="sec" id="lgBaixar">Descarregar logótipo com o nome da empresa</button>
+<p id="lgEstado" role="status" style="margin:4px 0;font-size:13px"></p>`;
+campo.after(box);
+new MutationObserver(()=>box.hidden=campo.hidden).observe(campo,{attributes:true,attributeFilter:['hidden']});
+const diz=t=>$('lgEstado').textContent=t,nome=()=>$('cargo').value.trim();
+const valido=n=>{const k=slugEmp(n);return !!k&&k!=='empresa-exemplo'};
+let pendente=false;
+/* logótipo carregado antes do nome: guarda-o quando o nome chegar */
+const autoOriginal=logoAuto;
+logoAuto=function(n,antes){
+  if(pendente&&logoURL&&valido(n)){guardarLogo(n);registarEntidade(n,logoURL);pendente=false}
+  return autoOriginal(n,antes)};
+$('logo').addEventListener('change',()=>{pendente=!valido(nome())});
+function usar(src){return new Promise((ok,falha)=>{const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{const bg=edgeColor(im),u=compor(im,bg);if(!u){falha();return}
+    logoBg=bg;logoURL=u;semLogo=false;$('semLogo').checked=false;$('logo').value='';pedidoLogo++;render();save();
+    pendente=!valido(nome());
+    if(pendente)diz('Logótipo carregado. Escreva o nome da empresa para o guardar.');
+    else{guardarLogo(nome());registarEntidade(nome(),logoURL);diz('Logótipo guardado como «'+slugEmp(nome())+'».')}
+    ok()};
+  im.onerror=falha;im.src=src})}
+$('lgProcurar').onclick=()=>{if(!valido(nome())){diz('Escreva primeiro o nome da empresa.');return}
+  window.open('https://www.google.com/search?q='+encodeURIComponent(nome()+' site oficial logótipo'),'_blank','noopener')};
+$('lgCarregar').onclick=async()=>{const u=$('lgUrl').value.trim();
+  if(!/^(https?:\/\/|data:image\/)/i.test(u)){diz('Cole o link completo da imagem (começa por https://).');return}
+  diz('A carregar…');
+  try{await usar(u)}catch(e){
+    /* muitos sites bloqueiam a cópia directa: usa o serviço de imagens wsrv.nl */
+    try{await usar('https://wsrv.nl/?output=png&url='+encodeURIComponent(u))}
+    catch(e2){diz('Não foi possível carregar. Confirme que o link é de uma imagem, ou guarde-a e anexe o ficheiro.')}}};
+$('lgUrl').addEventListener('paste',e=>{const f=[...(e.clipboardData||{}).files||[]].find(x=>x.type.startsWith('image/'));
+  if(!f)return;e.preventDefault();const r=new FileReader();r.onload=()=>usar(r.result).catch(()=>diz('Imagem não reconhecida.'));r.readAsDataURL(f)});
+$('lgBaixar').onclick=()=>{if(!logoURL||!valido(nome())){diz('Precisa de um logótipo e do nome da empresa.');return}
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+    c.getContext('2d').drawImage(im,0,0);const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=slugEmp(nome())+'.png';
+    document.body.append(a);a.click();a.remove();diz('Ficheiro '+a.download+' descarregado.')};im.src=logoURL};
+})();
+</script>
+<script>
+/* ---------- extra: logótipos no Google Drive (Apps Script) ---------- */
+(()=>{
+const d=document.createElement('details');
+d.innerHTML=`<summary>Ligação ao Google Drive</summary>
+<label>Endereço do script (termina em /exec)<input id="drU" type="url" autocapitalize="none" autocomplete="off"></label>
+<label>Chave<input id="drK" type="password" autocomplete="off"></label>
+<button type="button" class="sec" id="drOk">Guardar ligação</button>
+<p id="drE" role="status" style="margin:4px 0;font-size:13px"></p>`;
+$('lgEstado').after(d);
+let c={};try{c=JSON.parse(localStorage.getItem('flyer-drive'))||{}}catch(e){}
+$('drU').value=c.u||'';$('drK').value=c.k||'';
+const diz=t=>$('drE').textContent=$('lgEstado').textContent=t;
+/* sem cabeçalhos próprios, para o Google aceitar o pedido */
+const pedir=o=>fetch(c.u,{method:'POST',body:JSON.stringify({...o,chave:c.k})}).then(r=>r.json());
+$('drOk').onclick=async()=>{c={u:$('drU').value.trim(),k:$('drK').value.trim()};
+  try{localStorage.setItem('flyer-drive',JSON.stringify(c));const r=await pedir({accao:'testar'});
+    diz(r.ok?'Ligado ao Google Drive.':'O script recusou: '+r.erro)}
+  catch(e){diz('Não ligou. Confirme o endereço e o acesso «Qualquer pessoa».')}};
+async function enviar(k,src){
+  const im=new Image();im.src=src;await im.decode();
+  const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);
+  const r=await pedir({accao:'guardar',nome:k,dados:cv.toDataURL('image/png').split(',')[1]});
+  diz(r.ok?'Guardado no Drive: logos/'+k+'.png':'O script recusou: '+r.erro)}
+const guardarOriginal=guardarLogo;
+guardarLogo=function(n){guardarOriginal(n);const k=slugEmp(n);
+  if(c.u&&logoURL&&k&&k!=='empresa-exemplo')enviar(k,logoURL).catch(()=>diz('Não foi possível guardar no Drive.'))};
+const bibOriginal=logoBiblioteca;
+logoBiblioteca=async function(k){
+  if(c.u)try{const r=await pedir({accao:'ler',nome:k});if(r.ok)return 'data:image/png;base64,'+r.dados}catch(e){}
+  return bibOriginal(k)};
+})();
+</script>
 </body>
 </html>
