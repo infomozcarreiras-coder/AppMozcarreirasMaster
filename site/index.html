@@ -375,6 +375,10 @@ dialog[open]::backdrop{animation:fade .3s ease}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/></svg>
         <span>Vagas</span>
       </button>
+      <button data-go="logos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+        <span>Logos</span>
+      </button>
     </nav>
     <div class="sp"></div>
     <div class="ext">
@@ -432,6 +436,13 @@ dialog[open]::backdrop{animation:fade .3s ease}
 <span class="txt">
               <h2>Vagas recentes</h2>
               <p>Os anúncios publicados há pouco em cada site.</p>
+              </span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="tool rd" data-go="logos" data-k="logo logos logotipo logotipos empresas entidades">
+            <span class="tic" style="background:#5b3a8c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span>
+<span class="txt">
+              <h2>Logótipos</h2>
+              <p>Os logótipos das entidades, para usar nos flyers.</p>
               </span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
@@ -523,7 +534,8 @@ dialog[open]::backdrop{animation:fade .3s ease}
     flyers:{title:'Gerador de Flyers',file:'apps/flyers.html'},
     redatormz:{title:'Redator Moçambique',file:'apps/redator-mocambique.html'},
     redatorbr:{title:'Redator Brasil',file:'apps/redator-brasil.html'},
-    vagas:{title:'Vagas recentes',file:'apps/vagas.html'}
+    vagas:{title:'Vagas recentes',file:'apps/vagas.html'},
+    logos:{title:'Logótipos',file:'apps/logos.html'}
   };
   var urls={}, frames={}, current='home', started=false;
   var $=function(id){return document.getElementById(id)};
@@ -681,7 +693,7 @@ dialog[open]::backdrop{animation:fade .3s ease}
   var lastKey=null;
   function bump(k){ if(lastKey===k) return; lastKey=k; var g=k.indexOf('redator')===0?'redator':k; var u=getUsage(); u[g]=(u[g]||0)+1; store('mc_hub_usage',JSON.stringify(u)); }
   function orderCards(){
-    var u=getUsage(), box=document.querySelector('#home .tools'), base={cv:0,flyers:1,redator:2,vagas:3};
+    var u=getUsage(), box=document.querySelector('#home .tools'), base={cv:0,flyers:1,redator:2,vagas:3,logos:4};
     var cards=[].slice.call(box.children);
     cards.sort(function(a,b){ var d=(u[b.dataset.go]||0)-(u[a.dataset.go]||0); return d||base[a.dataset.go]-base[b.dataset.go]; });
     cards.forEach(function(c){ c.removeAttribute('data-top'); box.appendChild(c); });
