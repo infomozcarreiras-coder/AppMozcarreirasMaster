@@ -6,8 +6,10 @@
 <meta name="claude:search" content="Gerador de flyers de vagas de emprego: preencha cargo, requisitos, vagas, local, validade e contactos e veja o flyer actualizar ao vivo. Guarda o último flyer, tem vários formatos (quadrado, vertical, A4), modelos de cor, QR code, pré-visualização, partilha e cópia do texto da vaga. Parecido com um editor de cartazes de recrutamento.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="../fonts/fonts.css" rel="stylesheet">
-<script src="../vendor/html2canvas-1.4.1.min.js"></script>
-<script src="../vendor/qrcode-generator-1.4.4.js"></script>
+<script>/* sem a pasta vendor: vai buscar à internet e volta a desenhar o flyer */
+function reserva(u){const s=document.createElement('script');s.src=u;s.onload=()=>{try{for(const k in qrMemo)delete qrMemo[k];render()}catch(e){}};document.head.appendChild(s)}</script>
+<script src="../vendor/html2canvas-1.4.1.min.js" onerror="reserva('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js')"></script>
+<script src="../vendor/qrcode-generator-1.4.4.js" onerror="reserva('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js')"></script>
 <style>
 :root{--bg:#F4F5F8;--panel:#fff;--ink:#0F1B33;--muted:#5B6577;--line:#D9DEE7;--accent:#04554F;--warn-bg:#FFF4D6;--warn-ink:#6B4A00;--warn-line:#F0D58A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151d;--panel:#1a202b;--ink:#E8ECF3;--muted:#9AA4B5;--line:#2c3443;--warn-bg:#3a2f12;--warn-ink:#F3D98B;--warn-line:#6b5a22;color-scheme:dark}}
@@ -131,6 +133,9 @@ button,input,textarea,select{border-radius:10px}
     <label>Logótipo da empresa<input type="file" id="logo" accept="image/*"></label>
     <label style="flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="semLogo" style="width:auto;margin:0"> Sem logótipo (remover do flyer)</label>
     <label>Link da vaga<input id="link" type="url" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do anúncio"></label>
+    <label id="recBox">Ou escolha um post do blog<select id="recentes" style="width:100%"></select></label>
+    <p id="recEstado" role="status" style="margin:4px 0;font-size:13px"></p>
+    <button type="button" class="sec" id="recActualizar">Actualizar posts</button>
     <button id="linkBtn">Preencher a partir do link</button>
     <details class="card" id="colarBox">
       <summary>Ou colar o texto do anúncio</summary>
@@ -308,7 +313,9 @@ function list(P,T,F,ncOv,porOv){
     const li=el('div'),t=el('div');
     li.style.cssText='display:flex;gap:'+P(20)+'px;align-items:flex-start;padding:'+P(5)+'px 0';
     t.style.cssText='font-size:'+P(34)+'px;line-height:'+P(46)+'px;font-weight:500;color:'+T.ink;
-    let d;const nm=l.match(/^(\d+)\s*[.)\-:–]?\s+(.+)$/);
+    let d;/* todos os itens levam número: sem número escrito, é 1 vaga (ou o que disser «(N vagas)» no fim) */
+    const q=l.match(/^(.+?)\s*\((\d+)\s*vagas?\)\s*$/i);
+    const nm=l.match(/^(\d+)\s*[.)\-:–]?\s+(.+)$/)||[l,(q?q[2]:'1').padStart(2,'0'),q?q[1]:l];
     if(nm){d=el('div',null,nm[1]);d.style.cssText='width:'+P(46)+'px;height:'+P(46)+'px;border-radius:50%;border:2px solid '+T.tint+';background:'+T.tint+';color:'+T.accent+';display:flex;align-items:center;justify-content:center;font-size:'+P(23)+'px;font-weight:800;flex:none';l=nm[2]}
     else{d=el('div');d.style.cssText='width:'+P(8)+'px;height:'+P(8)+'px;margin-top:'+P(19)+'px;flex:none;background:'+T.accent}
     const m=l.match(/^(.*?)\s*(\([^()]*\))$/);
@@ -339,30 +346,30 @@ function build(k,F,T,cor,qrSrc){
 
   /* cabeçalho */
   const L=P(130);
-  const h=el('div');h.style.cssText='position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;min-height:'+L+'px;margin-top:'+P(22)+'px;margin-bottom:'+P(F===FORMATS.quad?24:46)+'px';
+  const h=el('div');h.style.cssText='position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;min-height:'+L+'px;margin-top:'+P(22)+'px;margin-bottom:'+P(F===FORMATS.quad?56:80)+'px';
   const lg=el('div','fl-logo');lg.dataset.size=L;
   lg.style.cssText='position:relative;margin-right:-'+L+'px;left:0;top:0;width:'+L+'px;height:'+L+'px;border-radius:50%;overflow:hidden;padding:'+(logoURL?0:P(16))+'px;text-align:center;line-height:1.2;border:0;background:'+(logoURL?logoBg:T.logoFallbackBg)+';display:flex;align-items:center;justify-content:center;font-size:'+P(18)+'px;font-weight:500;color:'+T.logoFallbackInk+';flex:none';
   if(logoURL){const i=el('img');i.src=logoURL;lg.append(i)}else lg.textContent='Logo da empresa';
   const t=el('div'),h2=el('h2',null,comArtigo($('cargo').value.trim()));
   t.style.cssText='display:flex;flex-direction:column;align-items:center;align-self:center;justify-content:center;gap:'+P(18)+'px;padding:0 '+P(semLogo?24:150)+'px;flex:1;text-align:center;position:relative;top:'+(semLogo?0:P(14))+'px';
-  h2.style.cssText='margin:0;font-size:'+P(54)+'px;line-height:1.1;font-weight:800;letter-spacing:-.035em;color:'+T.ink;
+  h2.style.cssText='margin:0;font-size:'+P(44)+'px;line-height:1.1;font-weight:800;letter-spacing:-.035em;color:'+T.ink;
   t.append(h2);
-  if($('selo').value.trim()){const b=el('div',null,$('selo').value);
-    b.style.cssText='margin-top:'+P(6)+'px;padding:'+P(8)+'px '+P(26)+'px '+P(8)+'px calc('+P(26)+'px + .24em);border-radius:999px;background:'+T.tint+';color:'+T.accent+';font-size:'+P(20)+'px;line-height:'+P(24)+'px;font-weight:700;letter-spacing:.24em;text-transform:uppercase';t.append(b)}
+  if($('selo').value.trim()){const b=el('div',null,$('selo').value.replace(/[\s:：]+$/,''));/* sem dois pontos na etiqueta */
+    b.style.cssText='margin-top:'+P(6)+'px;padding:'+P(8)+'px '+P(26)+'px '+P(8)+'px calc('+P(26)+'px + .24em);border-radius:999px;background:'+T.tint+';color:'+T.accent+';font-size:'+P(20)+'px;line-height:'+P(24)+'px;font-weight:800;letter-spacing:.24em;text-transform:uppercase';t.append(b)}
   if(semLogo)h.style.minHeight=P(84)+'px';
   h.append(...(semLogo?[t]:[lg,t]));
 
   /* centro: lista + cartões */
   const main=el('div');
-  main.style.cssText='position:relative;z-index:1;display:flex;flex-direction:column;'+(F.h?'flex:1;justify-content:'+(F===FORMATS.quad?'flex-start':'flex-end'):'flex:none');
+  main.style.cssText='position:relative;z-index:1;display:flex;flex-direction:column;'+(F.h?'flex:1;justify-content:center':'flex:none');
   main.append(list(P,T,F));
 
   /* rodapé */
   const hasQR=!!qrSrc;
   const ft=el('div');
-  ft.style.cssText='position:relative;z-index:1;flex:none;margin-top:'+PF(8)+'px;padding-top:'+PF(26)+'px;border-top:1px solid '+T.line+';display:flex;flex-direction:column;gap:'+PF(22)+'px';
+  ft.style.cssText='position:relative;z-index:1;flex:none;margin-top:0;padding-top:'+PF(16)+'px;border-top:1px solid '+T.line+';display:flex;flex-direction:column;gap:'+PF(22)+'px';
   /* linha 1: validade + vagas + local */
-  const r1=el('div');r1.style.cssText='display:flex;align-items:center;justify-content:flex-start;gap:'+PF(12)+'px';
+  const r1=el('div');r1.style.cssText='display:flex;align-items:flex-end;justify-content:flex-start;gap:'+PF(12)+'px';
   const vb=el('div');vb.style.cssText='display:flex;align-items:flex-end;gap:'+PF(14)+'px;flex:none';
   const ic=el('div');ic.style.cssText='display:flex;flex:none';ic.innerHTML=cal(PF(44),T.date);
   const vt=el('div');vt.style.cssText='display:flex;flex-direction:column;gap:'+PF(6)+'px';
@@ -371,7 +378,7 @@ function build(k,F,T,cor,qrSrc){
   dt.style.cssText='font-size:'+PF(38)+'px;line-height:1;font-weight:800;letter-spacing:-.02em;color:'+T.date;
   vt.append(cap('Válido até',PF(18)),dt);vb.append(ic,vt);
   const nv=$('nv').value.trim()||String(totalVagas()),soNum=/^\d+$/.test(nv),n=soNum?Math.max(1,+nv):2;
-  const sep='border-left:1px solid '+T.line+';',cardCss='display:flex;align-items:center;gap:'+PF(12)+'px;padding:'+PF(9)+'px 0 '+PF(9)+'px '+PF(22)+'px;min-width:0';
+  const sep='border-left:1px solid '+T.line+';',cardCss='display:flex;align-items:flex-end;gap:'+PF(12)+'px;padding:'+PF(9)+'px 0 0 '+PF(22)+'px;min-width:0';
   const c1=el('div'),num=el('div',null,soNum?String(n):nv);c1.style.cssText=cardCss+';flex:none'+($('val').value?';'+sep:';padding-left:0');
   num.style.cssText='max-width:'+PF(260)+'px;overflow-wrap:anywhere;font-size:'+PF(soNum?42:24)+'px;line-height:1;font-weight:800;letter-spacing:-.03em;color:'+T.accent;
   const lb=el('div');lb.style.cssText='font-size:'+PF(16)+'px;line-height:'+PF(19)+'px;font-weight:700';
@@ -382,13 +389,14 @@ function build(k,F,T,cor,qrSrc){
   const ln=el('div',null,$('local').value);ln.style.cssText='font-size:'+PF(24)+'px;line-height:1.1;font-weight:800;overflow-wrap:break-word';
   lc.append(cap('Local',PF(18)),ln);c2.append(pi,lc);
   if($('val').value)r1.append(vb);r1.append(c1);if($('local').value.trim())r1.append(c2);ft.append(r1);
-  /* QR na linha do local, encostado à direita */
+  /* QR: vai na linha do link do rodapé, encostado à direita */
+  let qb=null;
   if(hasQR){
-    const qb=el('div');qb.style.cssText='display:flex;flex-direction:column;align-items:center;gap:'+PF(8)+'px;flex:none;margin-left:auto';
+    qb=el('div');qb.style.cssText='display:flex;flex-direction:column;align-items:center;gap:'+PF(8)+'px;flex:none;margin-left:auto';
     const box=el('div');box.style.cssText='background:#fff;padding:'+PF(4)+'px;border:1px solid '+T.line;
     const qd=qrDraw(qrSrc,Math.max(4,Math.round(PF(190)/(qrSrc.n+8))));window.__qr=qd;
     const qi=el('img','fl-qr');qi.src=qd.url;qi.style.cssText='display:block;width:'+qd.size+'px;height:'+qd.size+'px;image-rendering:pixelated';box.append(qi);
-    qb.append(box,cap('Candidate-se',PF(18)));r1.append(qb)}
+    qb.append(box,cap('Candidate-se',PF(18)))}
   /* linha 2: informações */
   const site=$('site').value.trim();
   let ib=null;
@@ -397,8 +405,13 @@ function build(k,F,T,cor,qrSrc){
     ib.append(cap('Mais informações',PF(18)));
     if(site){const x=el('div',null,site);x.style.cssText='font-size:'+PF(26)+'px;line-height:1.2;font-weight:800;color:'+T.accent+';max-width:100%;overflow-wrap:anywhere';ib.append(x)}
   }
-  if(ib){
-    const dv=el('div');dv.style.cssText='height:1px;background:'+T.line;ft.append(dv,ib);ib.style.flex='none'}
+  /* uma só faixa: data, vagas, local e link à esquerda; o QR ao lado, à altura de todos */
+  if(ib||qb){
+    const band=el('div');band.style.cssText='display:flex;align-items:center;gap:'+PF(24)+'px';
+    const esq=el('div');esq.style.cssText='display:flex;flex-direction:column;gap:'+PF(18)+'px;flex:1;min-width:0';
+    r1.style.flexWrap='wrap';esq.append(r1);
+    if(ib){const dv=el('div');dv.style.cssText='height:1px;background:'+T.line;esq.append(dv,ib)}
+    band.append(esq);if(qb)band.append(qb);ft.append(band)}
 
   f.append(h,main,ft);
   $('stage').replaceChildren(f);
@@ -434,7 +447,7 @@ function build(k,F,T,cor,qrSrc){
   alocar();
   /* título: reduzir se ocupar mais de 1,5 linhas */
   /* cargo longo: o logótipo e a reserva lateral do título não se movem; só a fonte encolhe e o título quebra em linhas dentro da mesma área */
-  for(let fs=P(50);fs>=P(30)&&h2.offsetHeight>fs*1.6;fs-=2)h2.style.fontSize=fs+'px';
+  for(let fs=P(42);fs>=P(28)&&h2.offsetHeight>fs*1.6;fs-=2)h2.style.fontSize=fs+'px';
   return {f,over:!!F.h&&f.scrollHeight>F.h+2,q:quebras(main.firstChild)}}
 
 
@@ -550,6 +563,8 @@ function comArtigo(nome){
   return (masc.test(nome)?'O ':'A ')+nome}
 
 function render(){
+  /* link do rodapé: fixo em todos os flyers Moz Carreiras, mesmo que o anúncio traga outro site */
+  const sf=$('site');sf.readOnly=designMode!=='novo';if(sf.readOnly)sf.value='Mozcarreiras.blogspot.com';
   const nvEl=$('nv'),auto=totalVagas();
   if(nvEl.dataset.man==='1'&&nvEl.value.trim())$('nvHint').textContent='Editado à mão (a lista soma '+auto+'). Aceita números ou letras. Apague para voltar ao automático.';
   else{nvEl.dataset.man='0';if(document.activeElement!==nvEl||nvEl.value.trim())nvEl.value=String(auto);$('nvHint').textContent='Automático. Pode editar (números ou letras); apague para voltar ao automático.'}
@@ -621,7 +636,29 @@ function edgeColor(im){try{const w=Math.min(im.naturalWidth,200),h=Math.max(1,Ma
   let b=null;for(const k in m)if(!b||m[k].n>b.n)b=m[k];
   if(!b||n<(2*(w+h))*.3)return'#fff';return'rgb('+b.s.map(v=>Math.round(v/b.n)).join(',')+')'}catch(e){return'#fff'}}
 $('logo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
-  r.onload=()=>{const u=r.result,im=new Image();im.onload=()=>{logoBg=edgeColor(im);logoURL=compor(im,logoBg)||u;semLogo=false;$('semLogo').checked=false;render();save()};im.src=u};r.readAsDataURL(file)});
+  r.onload=()=>{const u=r.result,im=new Image();im.onload=()=>{logoBg=edgeColor(im);logoURL=compor(im,logoBg)||u;semLogo=false;$('semLogo').checked=false;render();save();pedidoLogo++;guardarLogo($('cargo').value.trim())};im.src=u};r.readAsDataURL(file)});
+/* ---------- repositório de logótipos: os já usados (neste aparelho) e a pasta ../logos ---------- */
+const LKEY='flyer-logos';
+const slugEmp=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/^\s*(?:o|a|os|as)\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+function repoLogos(){try{return JSON.parse(localStorage.getItem(LKEY)||'{}')||{}}catch(e){return{}}}
+function guardarLogo(nome){const k=slugEmp(nome);if(!k||!logoURL||/^empresa-exemplo$/.test(k))return;
+  const r=repoLogos();r[k]={u:logoURL,bg:logoBg};
+  try{localStorage.setItem(LKEY,JSON.stringify(r))}catch(e){msg('Sem espaço para guardar mais logótipos neste aparelho.')}}
+let pedidoLogo=0;
+function logoAuto(nome,antes){
+  const k=slugEmp(nome),n=++pedidoLogo;if(!k||designMode==='novo')return;
+  const por=(u,bg)=>{logoURL=u;logoBg=bg||'#fff';semLogo=false;$('semLogo').checked=false;$('logo').value='';render();save()};
+  const d=repoLogos()[k];if(d){por(d.u,d.bg);return}
+  if(k===slugEmp(antes))return;
+  logoURL=null;logoBg='#fff';render();save();
+  const ext=['png','jpg','jpeg','webp','svg'];
+  (function tentar(i){if(i>=ext.length){msg('Sem logótipo guardado para «'+nome+'». Carregue-o uma vez e fica memorizado.');return}
+    const u='../logos/'+k+'.'+ext[i],im=new Image();
+    im.onload=()=>{if(n!==pedidoLogo)return;const bg=edgeColor(im);por(compor(im,bg)||u,bg)};
+    im.onerror=()=>{if(n===pedidoLogo)tentar(i+1)};im.src=u})(0)}
+let nomeAnterior='';
+$('cargo').addEventListener('focus',()=>{nomeAnterior=$('cargo').value});
+$('cargo').addEventListener('change',()=>{logoAuto($('cargo').value.trim(),nomeAnterior);nomeAnterior=$('cargo').value});
 $('reset').onclick=()=>{logoURL=null;logoBg='#fff';semLogo=true;$('semLogo').checked=true;$('logo').value='';render();save()};
 $('semLogo').addEventListener('change',()=>{semLogo=$('semLogo').checked;render();save()});
 /* foto da marca de água */
@@ -645,6 +682,19 @@ function textoVaga(){
   const link=qrTexto();
   if(link)L.push('','🔗 Candidatura e detalhes: '+link);
   return L.join('\n')}
+/* texto curto para partilha, sem a lista de vagas */
+function textoPartilha(){
+  const nome=$('cargo').value.trim()||'entidade empregadora';
+  const L=[comArtigo(nome)+' está a recrutar!'];
+  if(dataPT())L.push('📅 Até '+dataPT());
+  const link=qrTexto();
+  if(link)L.push('🔗 '+link);
+  return L.join('\n')}
+/* cópia de reserva: algumas aplicações descartam o texto partilhado */
+function copiarPartilha(){
+  try{return navigator.clipboard.writeText(textoPartilha()).then(()=>true,()=>false)}
+  catch(e){return Promise.resolve(false)}}
+const AVISO='Texto copiado: se não aparecer na publicação, mantenha o dedo no campo e escolha «Colar».';
 $('copy').onclick=async()=>{
   const t=textoVaga();let ok=false;const box=$('txtbox');
   try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
@@ -951,7 +1001,7 @@ function ehVaga(n){
   if(/^(?:experi[eê]ncia|conhecimentos?|capacidade|habilidades?|dom[ií]nio|disponibilidade|idade|nacionalidade|licenciatura|mestrado|n[ií]vel|ensino|boa?s?|m[ií]nimo|pelo menos|prazo|validade|data|local|contactos?|sal[aá]rio|hor[aá]rio|benef[ií]cios?|requisitos?|total|vagas? (?:recentes|em destaque|expiradas))(?![\p{L}])/iu.test(n))return false;
   return !/\b(?:anos? de (?:experi|idade)|classe conclu|decreto|candidaturas?|candidatos?)\b/i.test(n)}
 /* singular e plural do cargo conforme o número de vagas (áreas como «Informática» ficam iguais) */
-const PARES=('motorista:motoristas,docente:docentes,professor:professores,professora:professoras,formador:formadores,formadora:formadoras,animador:animadores,animadora:animadoras,enfermeiro:enfermeiros,enfermeira:enfermeiras,técnico:técnicos,técnica:técnicas,engenheiro:engenheiros,engenheira:engenheiras,contabilista:contabilistas,assistente:assistentes,gestor:gestores,gestora:gestoras,analista:analistas,operador:operadores,vendedor:vendedores,segurança:seguranças,guarda:guardas,médico:médicos,médica:médicas,mecânico:mecânicos,electricista:electricistas,eletricista:eletricistas,secretário:secretários,secretária:secretárias,auxiliar:auxiliares,supervisor:supervisores,coordenador:coordenadores,director:directores,diretor:diretores,oficial:oficiais,jurista:juristas,advogado:advogados,cozinheiro:cozinheiros,caixa:caixas,recepcionista:recepcionistas,programador:programadores,agrónomo:agrónomos,pedreiro:pedreiros,canalizador:canalizadores,soldador:soldadores,carpinteiro:carpinteiros,pintor:pintores,jardineiro:jardineiros,empregado:empregados,estagiário:estagiários,consultor:consultores,promotor:promotores,chefe:chefes,gerente:gerentes,ajudante:ajudantes,servente:serventes,porteiro:porteiros,trabalhador:trabalhadores,fiscal:fiscais,inspector:inspectores,facilitador:facilitadores,inquiridor:inquiridores,agente:agentes,monitor:monitores,activista:activistas,psicólogo:psicólogos,economista:economistas,representante:representantes,'+
+const PARES=('especialista:especialistas,transcritor:transcritores,desenhador:desenhadores,epidemiologista:epidemiologistas,estatístico:estatísticos,motorista:motoristas,docente:docentes,professor:professores,professora:professoras,formador:formadores,formadora:formadoras,animador:animadores,animadora:animadoras,enfermeiro:enfermeiros,enfermeira:enfermeiras,técnico:técnicos,técnica:técnicas,engenheiro:engenheiros,engenheira:engenheiras,contabilista:contabilistas,assistente:assistentes,gestor:gestores,gestora:gestoras,analista:analistas,operador:operadores,vendedor:vendedores,segurança:seguranças,guarda:guardas,médico:médicos,médica:médicas,mecânico:mecânicos,electricista:electricistas,eletricista:eletricistas,secretário:secretários,secretária:secretárias,auxiliar:auxiliares,supervisor:supervisores,coordenador:coordenadores,director:directores,diretor:diretores,oficial:oficiais,jurista:juristas,advogado:advogados,cozinheiro:cozinheiros,caixa:caixas,recepcionista:recepcionistas,programador:programadores,agrónomo:agrónomos,pedreiro:pedreiros,canalizador:canalizadores,soldador:soldadores,carpinteiro:carpinteiros,pintor:pintores,jardineiro:jardineiros,empregado:empregados,estagiário:estagiários,consultor:consultores,promotor:promotores,chefe:chefes,gerente:gerentes,ajudante:ajudantes,servente:serventes,porteiro:porteiros,trabalhador:trabalhadores,fiscal:fiscais,inspector:inspectores,facilitador:facilitadores,inquiridor:inquiridores,agente:agentes,monitor:monitores,activista:activistas,psicólogo:psicólogos,economista:economistas,representante:representantes,'+
  'comunitário:comunitários,comunitária:comunitárias,administrativo:administrativos,administrativa:administrativas,financeiro:financeiros,financeira:financeiras,provincial:provinciais,distrital:distritais,sénior:seniores,júnior:juniores,social:sociais,comercial:comerciais,geral:gerais,ambiental:ambientais,pedagógico:pedagógicos,primário:primários,secundário:secundários,estagiária:estagiárias,adjunto:adjuntos,auxiliares:auxiliares').split(',').map(x=>x.split(':'));
 const PLURAL=new Map(PARES),SINGULAR=new Map(PARES.map(([a,b])=>[b,a]));
 /* anúncios de ensino que listam só as disciplinas: acrescentar «Formador de», «Docente de»… conforme o texto */
@@ -973,12 +1023,19 @@ function concordar(linha){
     if(novo)partes[i]=w[0]===min[0]?novo:novo.charAt(0).toUpperCase()+novo.slice(1);
     else if(!PLURAL.has(min)&&!SINGULAR.has(min))break}
   return m[1]+' '+partes.join(' ')}
+/* editais numerados: «4. Especialista em … (02 vagas — até 12 meses): requisitos» */
+function vagasNumeradas(txt){
+  const r=[],re=/^\s*\d{1,3}\s*[.)\-]\s*(.{3,110}?)\s*\(\s*(\d{1,3})\s*(?:vagas?|postos?)(?![\p{L}])[^)]*\)/gimu;
+  let m;while((m=re.exec(txt)))r.push(m[2].padStart(2,'0')+' '+m[1].trim());
+  return r.length>1?r:[]}
 function acharEmpresaBruta(txt,mk){
   mk=mk||{};const site=mk.SITE||'';
   const lim=x=>x.replace(/\s+/g,' ').replace(/^(?:a|o|à|ao|da|do)\s+(?=[A-ZÀ-Ú])/,'').replace(/^(?:empresa|entidade(?: empregadora)?|institui[cç][aã]o|organiza[cç][aã]o|anunciante|contratante|empregador|promotor)\s*[:\-–]\s*/i,'').replace(/[.,;:!\-–|\s]+$/,'').trim();
   const bom=x=>x&&x.length>=2&&x.length<=70&&/\p{L}/u.test(x)&&!/^(?:vagas?|recrut\w*|concurso|oportunidade|an[uú]ncio|emprego|carreiras?|home|in[ií]cio|facebook|linkedin|instagram|twitter|x|youtube|whatsapp)$/iu.test(x);
   const L=txt.replace(/\r/g,'').split('\n').map(o=>o.replace(/[\p{Extended_Pictographic}\uFE0F\u200d]/gu,'').replace(/[*~`_]/g,'').replace(/^\s*(?:[-–—•·▪■●○◦➤➢→]\s*)/,'').replace(/\s+/g,' ').trim()).filter(Boolean);
   let m;
+  /* 0) etiqueta do blog «Empresa-Casa-das-Loiças»: é o nome escrito por nós, vale mais que tudo */
+  if((m=txt.match(/(?:^|[,\s])Empresa-([^,\n]+)/))){const n=lim(m[1].replace(/-/g,' '));if(bom(n))return n}
   /* 1) rótulo explícito */
   for(const l of L){if((m=l.match(/^(?:empresa|entidade(?: empregadora)?|institui[cç][aã]o|organiza[cç][aã]o|anunciante|contratante|empregador|promotor|publicado por)\s*[:\-–]\s*(.+)$/i))&&bom(lim(m[1])))return lim(m[1])}
   /* 1b) dados estruturados da página (hiringOrganization) */
@@ -991,14 +1048,14 @@ function acharEmpresaBruta(txt,mk){
   /* 3) «A X recruta», «X está a recrutar», «vagas na X» */
   for(const l of L){
     if((m=l.match(/^(.{2,50}?)\s+(?:is hiring|hiring|est[aá] a recrutar)\b/i))&&/^[A-ZÀ-Ú]/.test(m[1])&&bom(lim(m[1])))return lim(m[1]);
-    if((m=l.match(/^(?:[Aa]|[Oo])?\s*([A-ZÀ-Ú][\p{L}0-9&.'’-]*(?: (?:[A-ZÀ-Ú][\p{L}0-9&.'’-]*|de|da|do|e|dos|das)){0,5})\s+(?:est[aá] a recrutar|recruta|abre (?:concurso|vagas|inscri[cç][oõ]es)|contrata|admite|procura)\b/u))&&bom(lim(m[1])))return lim(m[1]);
+    if((m=l.match(/^(?:[Aa]|[Oo])?\s*([A-ZÀ-Ú][\p{L}0-9&.'’-]*(?: (?:[A-ZÀ-Ú][\p{L}0-9&.'’-]*|dos|das|dos|das|de|da|do|e)){0,5})\s+(?:est[aá] a recrutar|recruta|abre (?:concurso|vagas|inscri[cç][oõ]es)|contrata|admite|procura)\b/u))&&bom(lim(m[1])))return lim(m[1]);
     /* «Vaga de Motorista na Movitel» (cidades não são empresas) */
     if((m=l.match(/^\W*(?:[Vv]agas?|VAGAS?|[Cc]arreiras?|CARREIRAS?)\s+(?:de|para)\s+[^.:|]{2,40}?\s(?:na|no)\s+([A-ZÀ-Ú][\p{L}0-9&'’-]*(?:\s+[A-ZÀ-Ú][\p{L}0-9&'’-]*){0,3})\s*(?:$|[.|!–—(])/u))&&!/^(?:Cidade|Província|Distrito|Maputo|Matola|Gaza|Xai|Chókwè|Inhambane|Maxixe|Vilankulo|Sofala|Beira|Dondo|Manica|Chimoio|Tete|Moatize|Changara|Zambézia|Quelimane|Mocuba|Gurué|Nampula|Nacala|Angoche|Cabo|Pemba|Montepuez|Palma|Niassa|Lichinga|Cuamba|Zona|Área)/.test(m[1])&&bom(lim(m[1])))return lim(m[1]);
     /* «Oportunidades de emprego de Cornelder», mas não «... de Motorista» */
     if((m=l.match(/(?:[Oo]portunidades?|[Vv]agas?)\s+de\s+[Ee]mprego\s+de\s+([A-ZÀ-Ú][\p{L}0-9&'’ -]{1,40}?)\s*(?:$|[.|!(])/u))&&!/^(?:Motorista|Guarda|Contabilista|Gestor|Técnic|Assistente|Professor|Enfermeir|Médic|Vendedor|Recepcionista|Operador|Auxiliar|Engenheir|Oficial|Coordenador|Director|Estagiári|Caixa|Cozinheir|Servente|Agente|Supervisor|Analista)/i.test(m[1])&&bom(lim(m[1])))return lim(m[1]);
     /* «Vaga de Recepcionista no Hotel Polana»: a instituição vem depois de «no/na» */
-    if(/^\W*(?:vagas?|oportunidades?|emprego|carreiras?)\b/i.test(l)&&(m=l.match(/\s(?:no|na)\s+((?:Hotel|Hospital|Clínica|Banco|Escola|Colégio|Universidade|Instituto|Restaurante|Supermercado|Lodge|Resort|Fundação|Associação|Grupo)(?:\s+(?:(?:de|da|do|e)\s+)?[A-ZÀ-Ú][\p{L}0-9&'’-]*){0,5})/u))&&bom(lim(m[1])))return lim(m[1]);
-    if((m=l.match(/\b(?:[Vv]agas?|[Oo]portunidades?|[Ee]mprego|[Tt]rabalhe|[Cc]arreira)s?\s+(?:na|no|em|da|do)\s+([A-ZÀ-Ú][\p{L}0-9&.'’-]*(?: (?:[A-ZÀ-Ú][\p{L}0-9&.'’-]*|de|da|do|e)){0,5})/u))&&bom(lim(m[1])))return lim(m[1])}
+    if(/^\W*(?:vagas?|oportunidades?|emprego|carreiras?)\b/i.test(l)&&(m=l.match(/\s(?:no|na)\s+((?:Hotel|Hospital|Clínica|Banco|Escola|Colégio|Universidade|Instituto|Restaurante|Supermercado|Lodge|Resort|Fundação|Associação|Grupo)(?:\s+(?:(?:dos|das|de|da|do|e)\s+)?[A-ZÀ-Ú][\p{L}0-9&'’-]*){0,5})/u))&&bom(lim(m[1])))return lim(m[1]);
+    if((m=l.match(/\b(?:[Vv]agas?|[Oo]portunidades?|[Ee]mprego|[Tt]rabalhe|[Cc]arreira)s?\s+(?:na|no|em|da|do)\s+([A-ZÀ-Ú][\p{L}0-9&.'’-]*(?: (?:[A-ZÀ-Ú][\p{L}0-9&.'’-]*|dos|das|de|da|do|e)){0,5})/u))&&bom(lim(m[1])))return lim(m[1])}
   /* 4) domínio do e-mail de contacto (ignora e-mails genéricos) */
   const em=txt.match(/[\w.+-]+@([\w-]+)(?:\.[\w-]+)+/g)||[];
   for(const e of em){const d=e.split('@')[1].split('.')[0];
@@ -1159,6 +1216,7 @@ function aplicar(txt,origem){
   const R=parseVaga(txt),ok=[],falta=[];prev=snap();
   const put=(id,v,nome)=>{if(v!=null&&v!==''){$(id).value=v;ok.push(nome)}else falta.push(nome)};
   const emp=acharEmpresa(txt,mk);
+  const antes=$('cargo').value.trim();
   put('cargo',emp,'título (empresa)');
   if(R.selo)$('selo').value=R.selo;
   let tabs=[];try{tabs=JSON.parse(mk.TAB||'[]')}catch(e){}
@@ -1178,6 +1236,8 @@ function aplicar(txt,origem){
     if(!lv.length&&c&&ehVaga(c[1]))lv=['01 '+c[1].trim()]}
   const decM=txt.match(/total(?:\s+(?:de\s+)?vagas)?\s*[|:\-–]\s*(\d{1,4})\b/i)||txt.match(/recrutar\b[^.\n]{0,60}?\((\d{1,4})\)/i)||txt.match(/(?:^|[,\s])vagas-(\d{1,4})\b/i)||(mk.TIT||'').match(/^\W*(\d{1,4})\s+vagas?\b/i);
   lv=limparLista(lv,[mk.TIT,mk.OGT,mk.JOB,txt.split('\n').find(l=>l.trim().length>3)],emp,decM&&+decM[1]);
+  /* «Vagas abertas no…» é o título do post, não é um cargo */
+  lv=lv.filter(x=>!/^(?:\d+\s+)?(?:vagas?\s+)?(?:abertas?|dispon[ií]ve(?:l|is))(?![\p{L}])/iu.test(x));
   if(lv.length===1)lv[0]=lv[0].replace(/^0*1\s+/,'');
   if(lv.length===1&&R.nv>1&&!/^\d/.test(lv[0]))lv[0]=String(R.nv).padStart(2,'0')+' '+lv[0];
   /* se a maioria das linhas já é um cargo (Auxiliares, Guardas, Cozinheiras…), não acrescentar «Professores de» */
@@ -1187,13 +1247,14 @@ function aplicar(txt,origem){
   lv=lv.map(x=>/^\d/.test(x)?concordar(x):concordar('01 '+x).slice(3));
   lv=lv.map(corrigirCargo);
   lv=anexarDetalhes(lv,txt);
+  const num=vagasNumeradas(txt);if(num.length)lv=num.map(concordar);
   if(lv.length)put('req',lv.join('\n'),'lista de vagas');
   else{$('req').value='';falta.push('lista de vagas (escreva-a manualmente)')}
   if(designMode==='novo'&&lv.length){const nE=lv.filter(x=>x.includes(' | ')).length;
     if(nE)ok.push('etiquetas das vagas ('+nE+' de '+lv.length+')');else falta.push('etiquetas (salário, contrato, formato, benefícios não encontrados no anúncio)')}
   const titulo=mk.TIT||txt.split('\n').find(l=>l.trim().length>3)||'';
   $('local').value='';$('val').value='';
-  put('local',acharLocal(titulo,txt)||R.local,'local');put('val',acharValidade(txt)||R.val,'validade');
+  put('local',acharLocal(titulo,txt)||R.local,'local');$('local').value=$('local').value.replace(/\s*\(.*$/,'').trim();put('val',acharValidade(txt)||R.val,'validade');
   let site=R.site;
   if(!site&&origem){try{const h=new URL(origem).hostname.replace(/^www\./,'');if(!/moz-?carreiras/i.test(h))site=h}catch(e){}}
   if(site&&/moz\s*-?\s*carreiras/i.test(site))site='';
@@ -1204,7 +1265,8 @@ function aplicar(txt,origem){
   const dec=decM;
   const conf=!dec||!lv.length?'':+dec[1]===totalVagas()?' ✔ A soma confere com o total do post ('+dec[1]+').':' ⚠️ ATENÇÃO: o post anuncia '+dec[1]+' vagas, mas a lista soma '+totalVagas()+'. Corrija os números antes de publicar.';
   $('undo').textContent='Desfazer preenchimento';$('undo').hidden=!ok.length;
-  msg((ok.length?'Preenchido: '+ok.join(', ')+'. ':'Não encontrei dados reconhecíveis. ')+(falta.length?'Não encontrado (preencha à mão): '+falta.join(', ')+'. ':'')+'Confira o flyer.'+conf)}
+  msg((ok.length?'Preenchido: '+ok.join(', ')+'. ':'Não encontrei dados reconhecíveis. ')+(falta.length?'Não encontrado (preencha à mão): '+falta.join(', ')+'. ':'')+'Confira o flyer.'+conf)
+  if(emp)logoAuto(emp,antes);}
 let coladoHTML='';
 $('colar').addEventListener('paste',e=>{coladoHTML=(e.clipboardData&&e.clipboardData.getData('text/html'))||''});
 $('colar').addEventListener('input',()=>{if(!$('colar').value.trim())coladoHTML=''});
@@ -1429,6 +1491,26 @@ async function lerLink(){
     msg('Não consegui ler esse link (alguns sites bloqueiam a leitura ou só mostram o anúncio depois de iniciar sessão). Copie o texto do anúncio, cole na caixa «Ou colar o texto» e carregue em «Preencher a partir do texto».')}
   finally{aLer=false;$('linkBtn').disabled=false}}
 $('linkBtn').onclick=lerLink;
+/* links recolhidos dos posts do blog Moz Carreiras (só vagas activas, sem as expiradas) */
+async function carregarRecentes(){
+  const sel=$('recentes'),est=$('recEstado'),mz=designMode!=='novo';
+  $('recBox').hidden=est.hidden=$('recActualizar').hidden=!mz;
+  if(!mz)return;
+  sel.disabled=true;est.textContent='A recolher os posts do blog…';
+  const f='https://mozcarreiras.blogspot.com/feeds/posts/default?alt=json&orderby=published&max-results=100';
+  let j=null;try{j=await feedJSON(f+'&fields='+encodeURIComponent('entry(title,category,published,link)'),f)}catch(e){}
+  if(!j){est.textContent='Não foi possível ler o blog. Verifique a internet e toque em «Actualizar posts».';return}
+  const hoje=+new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Maputo'}).format(new Date()).replace(/-/g,'');
+  sel.length=0;sel.add(new Option('Escolha uma vaga…',''));
+  ((j.feed&&j.feed.entry)||[]).forEach(en=>{
+    const l=(en.link||[]).find(x=>x.rel==='alternate');
+    if(!l||!etiquetasVaga((en.category||[]).map(c=>c.term),hoje).ativa)return;
+    const d=String((en.published&&en.published.$t)||'').slice(0,10).split('-');
+    sel.add(new Option((d[2]?d[2]+'/'+d[1]+' · ':'')+((en.title&&en.title.$t)||l.href),l.href.replace(/^http:/,'https:')))});
+  sel.disabled=sel.length<2;
+  est.textContent=sel.length>1?(sel.length-1)+' vagas activas recolhidas.':'Nenhuma vaga activa encontrada no blog.'}
+$('recentes').addEventListener('change',()=>{const v=$('recentes').value;if(!v)return;$('link').value=v;$('link').dispatchEvent(new Event('input',{bubbles:true}));lerLink()});
+$('recActualizar').onclick=carregarRecentes;
 $('link').addEventListener('paste',()=>setTimeout(lerLink,80));
 $('link').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lerLink()}});
 /* o link do anúncio é sempre o link do QR code, mesmo que a leitura falhe */
@@ -1512,18 +1594,20 @@ $('mdl').onclick=async()=>{
   guardar(blob,nome);$('mmsg').textContent='Flyer guardado.'};
 $('mshare').onclick=async()=>{
   if(!blob)return;
-  try{await navigator.share({files:[new File([blob],nome,{type:'image/png'})],title:$('cargo').value||'Vaga',text:textoVaga()})}
+  const copia=copiarPartilha();
+  try{await navigator.share({files:[new File([blob],nome,{type:'image/png'})],title:$('cargo').value||'Vaga',text:textoPartilha()});if(await copia)$('mmsg').textContent=AVISO}
   catch(e){if(!e||e.name!=='AbortError')$('mmsg').textContent='A partilha não está disponível aqui. Use «Baixar PNG».'}};
 
 /* ---------- partilhar flyer ---------- */
 let pronto=null;
 $('zap').onclick=async()=>{
   if(!confirmarSemLink()){msg('Cole o link da vaga para o QR code abrir a vaga certa.');return}
+  const copia=copiarPartilha();
   try{const chave=$('stage').innerHTML;
     if(!pronto||pronto.chave!==chave){msg('A gerar imagem…');pronto={chave,b:await gerar()}}
     const file=new File([pronto.b],nomeFicheiro(),{type:'image/png'});
     if(!navigator.canShare||!navigator.canShare({files:[file]})){msg('Este navegador não permite partilhar. Use «Baixar flyer» e envie a imagem pela aplicação que quiser.');return}
-    await navigator.share({files:[file],text:textoVaga()});msg('')}
+    await navigator.share({files:[file],text:textoPartilha()});msg(await copia?AVISO:'')}
   catch(e){if(e&&e.name==='AbortError')msg('');
     else if(e&&e.name==='NotAllowedError')msg('Imagem pronta. Toque outra vez em «Partilhar flyer».');
     else msg('Não foi possível partilhar: '+(e&&e.message||e))}};
@@ -1554,6 +1638,7 @@ function trocarDados(mode){
 function abrirGerador(mode){
   trocarDados(mode);
   designMode=mode;
+  carregarRecentes();
   $('launcher').hidden=true;
   $('editorApp').hidden=false;
   $('backFloat').hidden=false;
