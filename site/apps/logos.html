@@ -63,6 +63,8 @@ const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/
 let dados=new Map(),db=null,alvo=null;
 const aviso=t=>$("msg").textContent=t;
 cats.forEach(c=>BASE[c].split("|").filter(Boolean).forEach(n=>dados.set(norm(n),{n,c,img:""})));
+/* actualiza a lista quando o editor de flyers grava uma entidade */
+try{new BroadcastChannel("mz_logos").onmessage=()=>{if(!db)return;const r=db.transaction("l").objectStore("l").getAll();r.onsuccess=()=>{r.result.forEach(x=>{for(const [k,a] of dados)if(k===norm(x.n)&&a.img&&!x.img)return;dados.set(norm(x.n),x)});ver()}}}catch(_){}
 function abrir(){return new Promise((ok,no)=>{const r=indexedDB.open("mz_logos",1);r.onupgradeneeded=()=>r.result.createObjectStore("l");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function guardar(x){dados.set(norm(x.n),x);if(!db)return;const t=db.transaction("l","readwrite");t.objectStore("l").put(x,norm(x.n));t.onerror=t.onabort=()=>aviso("Não foi possível guardar. Verifique o espaço livre.")}
 function apagar(k){dados.delete(k);if(db)db.transaction("l","readwrite").objectStore("l").delete(k)}

@@ -636,7 +636,7 @@ function edgeColor(im){try{const w=Math.min(im.naturalWidth,200),h=Math.max(1,Ma
   let b=null;for(const k in m)if(!b||m[k].n>b.n)b=m[k];
   if(!b||n<(2*(w+h))*.3)return'#fff';return'rgb('+b.s.map(v=>Math.round(v/b.n)).join(',')+')'}catch(e){return'#fff'}}
 $('logo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();
-  r.onload=()=>{const u=r.result,im=new Image();im.onload=()=>{logoBg=edgeColor(im);logoURL=compor(im,logoBg)||u;semLogo=false;$('semLogo').checked=false;render();save();pedidoLogo++;guardarLogo($('cargo').value.trim())};im.src=u};r.readAsDataURL(file)});
+  r.onload=()=>{const u=r.result,im=new Image();im.onload=()=>{logoBg=edgeColor(im);logoURL=compor(im,logoBg)||u;semLogo=false;$('semLogo').checked=false;render();save();pedidoLogo++;guardarLogo($('cargo').value.trim());registarEntidade($('cargo').value,logoURL)};im.src=u};r.readAsDataURL(file)});
 /* ---------- repositório de logótipos: os já usados (neste aparelho) e a pasta ../logos ---------- */
 const LKEY='flyer-logos';
 const slugEmp=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/^\s*(?:o|a|os|as)\s+/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -645,6 +645,48 @@ function guardarLogo(nome){const k=slugEmp(nome);if(!k||!logoURL||/^empresa-exem
   const r=repoLogos();r[k]={u:logoURL,bg:logoBg};
   try{localStorage.setItem(LKEY,JSON.stringify(r))}catch(e){msg('Sem espaço para guardar mais logótipos neste aparelho.')}}
 let pedidoLogo=0;
+/* biblioteca da página «Logótipos»: base local mz_logos e logos.json; só logótipos confirmados */
+function lerBiblioteca(){return new Promise(ok=>{try{
+  const r=indexedDB.open('mz_logos',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('l');
+  r.onerror=()=>ok([]);
+  r.onsuccess=()=>{const db=r.result;try{const q=db.transaction('l').objectStore('l').getAll();
+    q.onsuccess=()=>{db.close();ok(q.result)};q.onerror=()=>{db.close();ok([])}}catch(e){db.close();ok([])}}
+}catch(e){ok([])}})}
+async function logoBiblioteca(k){
+  const curto=x=>x.replace(/-mocambique$/,'');
+  const achar=l=>{const v=(Array.isArray(l)?l:[]).filter(x=>x&&!x.v&&typeof x.img==='string'&&x.img.startsWith('data:image/'));
+    return v.find(x=>slugEmp(x.n)===k)||v.find(x=>curto(slugEmp(x.n))===curto(k))
+      ||v.filter(x=>curto(slugEmp(x.n)).length>=5&&('-'+k+'-').includes('-'+curto(slugEmp(x.n))+'-')).sort((a,b)=>b.n.length-a.n.length)[0]};
+  let x=achar(await lerBiblioteca());
+  if(!x){try{const r=await fetch('logos.json',{cache:'no-cache'});if(r.ok)x=achar(await r.json())}catch(e){}}
+  return x?x.img:null}
+/* grava a entidade na página «Logótipos»; com imagem, grava também o logótipo */
+function registarEntidade(nome,img){
+  nome=String(nome||'').trim();const k=slugEmp(nome);
+  if(nome.length<2||!k||k==='empresa-exemplo')return;
+  try{const r=indexedDB.open('mz_logos',1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('l');
+    r.onsuccess=()=>{const db=r.result;try{
+      const t=db.transaction('l','readwrite'),st=t.objectStore('l'),q=st.getAll();
+      q.onsuccess=()=>{const a=q.result.find(x=>slugEmp(x.n)===k),foto=img&&img.startsWith('data:image/')?img:'';
+        if(a&&!foto)return;
+        const x=a?{...a,img:foto,v:0}:{n:nome,c:'Outras',img:foto};
+        st.put(x,x.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim())};
+      t.oncomplete=()=>{db.close();try{const c=new BroadcastChannel('mz_logos');c.postMessage(1);c.close()}catch(e){}};
+      t.onabort=()=>db.close()}catch(e){db.close()}}}catch(e){}}
+/* procura no texto do anúncio uma entidade já conhecida na biblioteca */
+async function reconhecerEntidade(txt){
+  let l=await lerBiblioteca();
+  try{const r=await fetch('logos.json',{cache:'no-cache'});if(r.ok)l=l.concat(await r.json())}catch(e){}
+  const limpo=x=>' '+String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim()+' ';
+  const orig=limpo(txt),baixo=orig.toLowerCase();let melhor=null;
+  for(const x of l){if(!x||typeof x.n!=='string')continue;
+    const n=limpo(x.n),curto=n.trim().length<=4;if(n.trim().length<2||/moz ?carreiras/i.test(n))continue;
+    /* siglas curtas (CARE, LAM) só contam em maiúsculas */
+    const i=curto?orig.indexOf(n.toUpperCase()):baixo.indexOf(n.toLowerCase());
+    if(i>=0&&(!melhor||i<melhor.i||(i===melhor.i&&x.n.length>melhor.n.length)))melhor={i,n:x.n}}
+  return melhor&&melhor.n}
 function logoAuto(nome,antes){
   const k=slugEmp(nome),n=++pedidoLogo;if(!k||designMode==='novo')return;
   const por=(u,bg)=>{logoURL=u;logoBg=bg||'#fff';semLogo=false;$('semLogo').checked=false;$('logo').value='';render();save()};
@@ -652,13 +694,16 @@ function logoAuto(nome,antes){
   if(k===slugEmp(antes))return;
   logoURL=null;logoBg='#fff';render();save();
   const ext=['png','jpg','jpeg','webp','svg'];
-  (function tentar(i){if(i>=ext.length){msg('Sem logótipo guardado para «'+nome+'». Carregue-o uma vez e fica memorizado.');return}
+  function tentar(i){if(i>=ext.length){msg('Sem logótipo guardado para «'+nome+'». Carregue-o uma vez e fica memorizado.');return}
     const u='../logos/'+k+'.'+ext[i],im=new Image();
     im.onload=()=>{if(n!==pedidoLogo)return;const bg=edgeColor(im);por(compor(im,bg)||u,bg)};
-    im.onerror=()=>{if(n===pedidoLogo)tentar(i+1)};im.src=u})(0)}
+    im.onerror=()=>{if(n===pedidoLogo)tentar(i+1)};im.src=u}
+  logoBiblioteca(k).then(u=>{if(n!==pedidoLogo)return;if(!u){tentar(0);return}
+    const im=new Image();im.onload=()=>{if(n!==pedidoLogo)return;const bg=edgeColor(im);por(compor(im,bg)||u,bg);msg('')};
+    im.onerror=()=>{if(n===pedidoLogo)tentar(0)};im.src=u})}
 let nomeAnterior='';
 $('cargo').addEventListener('focus',()=>{nomeAnterior=$('cargo').value});
-$('cargo').addEventListener('change',()=>{logoAuto($('cargo').value.trim(),nomeAnterior);nomeAnterior=$('cargo').value});
+$('cargo').addEventListener('change',()=>{registarEntidade($('cargo').value);logoAuto($('cargo').value.trim(),nomeAnterior);nomeAnterior=$('cargo').value});
 $('reset').onclick=()=>{logoURL=null;logoBg='#fff';semLogo=true;$('semLogo').checked=true;$('logo').value='';render();save()};
 $('semLogo').addEventListener('change',()=>{semLogo=$('semLogo').checked;render();save()});
 /* foto da marca de água */
@@ -1266,7 +1311,10 @@ function aplicar(txt,origem){
   const conf=!dec||!lv.length?'':+dec[1]===totalVagas()?' ✔ A soma confere com o total do post ('+dec[1]+').':' ⚠️ ATENÇÃO: o post anuncia '+dec[1]+' vagas, mas a lista soma '+totalVagas()+'. Corrija os números antes de publicar.';
   $('undo').textContent='Desfazer preenchimento';$('undo').hidden=!ok.length;
   msg((ok.length?'Preenchido: '+ok.join(', ')+'. ':'Não encontrei dados reconhecíveis. ')+(falta.length?'Não encontrado (preencha à mão): '+falta.join(', ')+'. ':'')+'Confira o flyer.'+conf)
-  if(emp)logoAuto(emp,antes);}
+  if(emp){registarEntidade(emp);logoAuto(emp,antes)}
+  else reconhecerEntidade(txt).then(n=>{const actual=$('cargo').value.trim();
+    if(!n||(actual&&actual!==String(antes||'').trim()))return;
+    $('cargo').value=n;render();save();logoAuto(n,antes);$('msg').textContent+=' Entidade reconhecida: '+n+'. Confirme.'})}
 let coladoHTML='';
 $('colar').addEventListener('paste',e=>{coladoHTML=(e.clipboardData&&e.clipboardData.getData('text/html'))||''});
 $('colar').addEventListener('input',()=>{if(!$('colar').value.trim())coladoHTML=''});
