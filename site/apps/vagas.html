@@ -25,6 +25,11 @@ p{font-size:14px}
 <select id="s" aria-label="Site"><option value="">Todos os sites</option></select>
 <select id="p" aria-label="Local"><option value="">Todos os locais</option></select></header>
 <div id="l">A carregar…</div>
+<details><summary>Procurar noutros sites</summary>
+<a href="https://oemprego.co.mz/" target="_blank" rel="noopener">oEmprego</a>
+<a href="https://empregomocambique.com/" target="_blank" rel="noopener">Emprego Moçambique</a>
+<p>Nunca pague para se candidatar a uma vaga.</p>
+</details>
 <script>
 (function(){
 let sites=[];
@@ -106,6 +111,10 @@ function cartao(v){
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
   dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
   c.append(a,dl);
+  const of=v.candidatura;
+  if(of&&of.includes("@")&&!/^https?:/.test(of))c.append(el("p","Candidatura por e-mail: "+of));
+  else if(of)c.append(el("a","Candidatura oficial",of));
+  else if(v.conteudo&&v.conteudo.includes("link oficial de candidatura não encontrado"))c.append(el("p","Link oficial não encontrado. Confirme no site da entidade."));
   if(!a.href)return c;
   const caixa=document.createElement("div");caixa.hidden=true;
   // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
@@ -130,7 +139,6 @@ function cartao(v){
   c.append(caixa);
   return c;
 }
-const DIAS_RECENTES=7; // só vagas publicadas neste intervalo
 function mostrar(){
   const q=limpa($("q").value),p=limpa($("p").value),filtro=q||p,nos=[];
   const hoje=new Date();hoje.setHours(0,0,0,0);
@@ -139,7 +147,7 @@ function mostrar(){
     const vagas=s.vagas.filter(v=>limpa(v.titulo).includes(q)&&limpa(v.titulo).includes(p))
       .map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
       // só prazos ainda válidos (o próprio dia conta); sem data de validade não aparece
-      .filter(v=>v.val&&v.val>=hoje&&v.pub&&v.pub>=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()-DIAS_RECENTES))
+      .filter(v=>v.val&&v.val>=hoje)
       // a mais recente no topo
       .sort((x,y)=>(y.pub||0)-(x.pub||0));
     if(!vagas.length)continue;
@@ -150,11 +158,22 @@ function mostrar(){
     nos.push(d);
   }
   $("l").replaceChildren(...nos);
-  if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga recente com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
+  if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
 }
-fetch("../vagas.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  sites=d.sites;for(const s of sites)$("s").add(new Option(s.nome));
-  for(const i of ["q","s","p"])$(i).oninput=mostrar;mostrar();
-}).catch(()=>$("l").textContent="Ainda não há vagas. Corra a actualização no separador Actions do GitHub.");
+let anterior="";
+function carregar(){
+  fetch("../vagas.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    // não redesenha sem novidades, nem enquanto se lê uma vaga
+    if(t===anterior||document.querySelector("article>div:not([hidden])"))return;
+    sites=JSON.parse(t).sites;anterior=t;
+    const escolhido=$("s").value;
+    $("s").length=1;for(const s of sites)$("s").add(new Option(s.nome));
+    $("s").value=escolhido;mostrar();
+  }).catch(()=>{if(!anterior)$("l").textContent="Não foi possível carregar as vagas. Verifique a ligação e a actualização no GitHub."});
+}
+for(const i of ["q","s","p"])$(i).oninput=mostrar;
+carregar();
+setInterval(carregar,5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregar()});
 })();
 </script></main></body></html>
