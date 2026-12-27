@@ -1833,5 +1833,46 @@ logoBiblioteca=async function(k){
   return bibOriginal(k)};
 })();
 </script>
+<script>
+/* ---------- extra: uma cidade ou província nunca é o nome da empresa ---------- */
+(()=>{
+const original=acharEmpresa;
+const lugar=n=>/^(?:a\s+)?(?:cidade|prov[ií]ncia|distrito)\b|^(?:maputo|matola|gaza|inhambane|sofala|manica|tete|zamb[eé]zia|nampula|niassa|cabo delgado|beira|quelimane|pemba|lichinga|chimoio|xai-xai)$/i.test(String(n||'').trim());
+acharEmpresa=function(txt,mk){
+  const r=original(txt,mk);if(r&&!lugar(r))return r;
+  let m=String(txt).match(/(?:^|[,\s])Empresa-([^,\n]+)/);
+  if(m)return m[1].replace(/-/g,' ').trim();
+  m=(String((mk&&mk.TIT)||'')+'\n'+txt).match(/\b(?:vaga|técnico|assistente|gestor|oficial)\b[^\n]*?\s(?:na|no)\s+([^\n]+?)\s+[-–]\s/i);
+  if(m&&!lugar(m[1]))return m[1].trim();
+  m=$('link').value.match(/-(?:na|no)-([a-z0-9-]+?)(?:_\d+)?\.html/i);
+  if(m&&!lugar(m[1].replace(/-/g,' ')))return m[1].split('-').map(x=>x.length<=5?x.toUpperCase():x[0].toUpperCase()+x.slice(1)).join(' ');
+  return ''};
+const reconhecer=reconhecerEntidade;
+reconhecerEntidade=txt=>reconhecer(txt).then(n=>lugar(n)?null:n);
+})();
+</script>
+<script>
+/* ---------- extra: não repetir o nome da empresa em cada vaga ---------- */
+(()=>{
+const original=logoAuto;
+logoAuto=function(nome,antes){
+  const n=String(nome||'').trim().replace(/^(?:a|o)\s+/i,'');
+  if(n.length>1){
+    const re=new RegExp('[ \\t]+(?:na|no|da|do)[ \\t]+'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=[ \\t]*(?:\\||[-–(]|$))','gim');
+    const novo=$('req').value.replace(re,'');
+    if(novo!==$('req').value){$('req').value=novo;render();save()}}
+  return original(nome,antes)};
+})();
+</script>
+<script>
+/* ---------- extra: o número do círculo é a quantidade de vagas ---------- */
+(()=>{
+const original=logoAuto;
+logoAuto=function(nome,antes){
+  const novo=$('req').value.replace(/^(?:\d+[ \t]+)?(.+?)[ \t]*\((\d+)[ \t]*vagas?\)(?=[ \t]*(?:\||$))/gim,(t,cargo,q)=>q.padStart(2,'0')+' '+cargo);
+  if(novo!==$('req').value){$('req').value=novo;render();save()}
+  return original(nome,antes)};
+})();
+</script>
 </body>
 </html>
