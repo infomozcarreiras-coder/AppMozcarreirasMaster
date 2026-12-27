@@ -298,11 +298,53 @@ def conteudo(pagina, link=""):
     melhor = re.sub(r"\n+Como Candidatar-se(?=\n+[^\n]*(\n|$))(?=\n+A |\n+O )", "", melhor)
     if site:
         melhor = re.sub(r" \(https?://" + re.escape(site) + r"[^)\s]*\)", "", melhor)
-    links = list(dict.fromkeys(links))
+    links = oficiais(links, melhor, link)
+    if agregador(link):  # a página do próprio agregador nunca serve de candidatura
+        links = [x for x in links if x != link]
     melhor = sem_blog(melhor, urllib.parse.urlparse(link).netloc)
     if links:
         melhor += "\n\nCandidatura:\n" + "\n".join(links)
+    else:
+        melhor += ("\n\nAVISO: link oficial de candidatura não encontrado. Não usar contactos do agregador; "
+                   "confirmar no site da entidade.\nFonte do anúncio: " + link)
     return melhor
+
+# sites que repetem anúncios de outros: o link ou e-mail deles não é a candidatura oficial
+AGREGADORES = ("sovagas.co.mz", "mmo.co.mz", "vagademprego.com", "mozcarreiras.blogspot.com")
+SITE_ESCRITO = re.compile(r"(?i)\b(?:visite|aceda(?: a| ao)?|atrav[eé]s d[eo]|site|portal|website)\b[^\n.]{0,30}?(?<![@\w.-])"
+                          r"((?:[a-z0-9-]+\.)+(?:org|com|net|int|jobs|mz)(?![\w@-]|\.\w)(?:/[^\s,;()]*)?)")
+
+def dominio(x):
+    d = x.split("@")[-1] if "@" in x.split("/")[0] else urllib.parse.urlparse(x).netloc
+    return d.lower().removeprefix("www.")
+
+def agregador(x):
+    d = dominio(x)
+    return any(d == a or d.endswith("." + a) for a in AGREGADORES)
+
+def oficiais(links, texto, origem, vistos=None, nivel=0):
+    """Só devolve contactos fora dos agregadores; segue os links entre agregadores até à fonte."""
+    vistos = {origem} if vistos is None else vistos
+    escritos = ["https://" + s.rstrip(".") for s in SITE_ESCRITO.findall(texto)]
+    bons, seguir = [], []
+    for x in links + escritos:
+        if not agregador(x):
+            bons.append(x)
+        elif x.startswith("http") and x not in vistos:
+            seguir.append(x)
+    if not bons and nivel < 2:
+        for x in seguir[:3]:
+            vistos.add(x)
+            try:
+                pagina = abrir(x)
+            except Exception as e:
+                print("Falhou:", x, e)
+                continue
+            t = para_texto(pagina)
+            bons += oficiais(candidatura(pagina, x, t), t, x, vistos, nivel + 1)
+            if bons:
+                break
+    return list(dict.fromkeys(bons))
 
 def processar(v):
     # alguns sites (ex.: MMO) já trazem o prazo no título recolhido
@@ -322,6 +364,11 @@ def processar(v):
     # o texto só é guardado nas vagas ainda abertas, para o ficheiro não crescer demais
     if v.get("validade", "") >= dt.date.today().isoformat():
         v["conteudo"] = conteudo(pagina, v["link"])
+        _, marca, fim = v["conteudo"].rpartition("\n\nCandidatura:\n")
+        if marca:
+            v["candidatura"] = fim.split("\n")[0]
+        else:
+            v.pop("candidatura", None)
 
 EXCLUIR = {"ProAzul"}  # sites que não devem aparecer na lista
 
@@ -332,9 +379,13 @@ def main(ficheiro):
     vagas = [v for site in d["sites"] for v in site["vagas"]]
     with cf.ThreadPoolExecutor(8) as ex:
         list(ex.map(processar, vagas))
+    # só ficam as vagas com prazo em dia (sem data de validade também saem)
+    hoje = dt.date.today().isoformat()
+    for site in d["sites"]:
+        site["vagas"] = [v for v in site["vagas"] if v.get("validade", "") >= hoje]
     for site in d["sites"]:
         n = sum(1 for v in site["vagas"] if v.get("validade"))
-        print(f'{site["nome"]}: {n} de {len(site["vagas"])} com data de validade')
+        print(f'{site["nome"]}: {n} vagas com prazo em dia')
     with open(ficheiro, "w", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
 
