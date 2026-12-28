@@ -263,6 +263,26 @@ async function viaProxy(u){
   return (tit?"TÍTULO ORIGINAL: "+tit+"\n":"")+(el.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
 }
 async function extrairLink(u){
+  const t=await lerLink(u);
+  return /[\w.+-]+@[\w-]+\.\w|Candidatura:/.test(t)?t:t+"\n\nCandidatura:\n"+u;
+}
+/* nenhum post sai sem link ou e-mail de candidatura */
+function garantirCandidatura(r,src,temFoto,pagina){
+  const limpo=x=>x.replace(/&amp;/g,"&").replace(/^mailto:/i,"").replace(/[?#].*$|\/+$/g,"").toLowerCase();
+  const S=String(src||"").toLowerCase(),html=String(r.html||"");
+  const valido=u=>/^(mailto:[^@\s]+@[^@\s]+\.\w+|https?:\/\/[^\s]+\.[^\s]+)/i.test(u)&&(temFoto||S.includes(limpo(u)));
+  if([...html.matchAll(/<a\s[^>]*href="([^"]+)"/gi)].some(x=>valido(x[1])))return r;
+  const bloco=(String(src||"").split(/Candidatura:\s*\n/)[1]||"").trim().split(/\s/)[0];
+  const email=/[\w.+-]+@[\w-]+(\.[\w-]+)+/,url=/https?:\/\/[^\s<>"')]+/;
+  const c=[bloco,(String(src||"").match(email)||[])[0],(String(src||"").match(url)||[])[0]].find(x=>x&&(email.test(x)||url.test(x)));
+  // sem link nem e-mail no texto, vale a página do anúncio
+  const alvo=c||(/^https?:\/\/\S+$/i.test(pagina||"")?pagina:"");
+  if(!alvo)throw new Error("A vaga não tem link nem e-mail de candidatura. Acrescente-o ao texto e gere de novo.");
+  const u=alvo.replace(/[.,;]+$/,""),href=/^https?:/i.test(u)?u:"mailto:"+u.replace(/^mailto:/i,"");
+  r.html=html.replace(/<p>\s*<a\s[^>]*>[\s\S]*?<\/a>\s*<\/p>/gi,"").trim()+'\n<p><a href="'+href.replace(/"/g,"%22")+'" target="_blank" rel="noopener">Clique aqui e candidate-se à vaga</a></p>';
+  return r;
+}
+async function lerLink(u){
   u=String(u||"").trim();
   if(!/^https?:\/\/\S+$/i.test(u))throw new Error("Cole um link completo, começando com http:// ou https://");
   let t="";
@@ -491,7 +511,7 @@ $("go").onclick=async()=>{
       b.textContent="Revisando...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Você está vendo a primeira versão."}}
     }
-    show(tituloOriginal(txt,r),extra);
+    show(tituloOriginal(txt,garantirCandidatura(r,txt,imgs.length>0,L)),extra);
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
   b.disabled=false;b.textContent="Gerar post";
 };
@@ -508,7 +528,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      tituloOriginal(txt,r);const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      tituloOriginal(txt,garantirCandidatura(r,txt));const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }

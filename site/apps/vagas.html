@@ -39,20 +39,7 @@ header>[hidden],#br[hidden],#mz[hidden]{display:none}
 </div>
 <section id="br" hidden aria-label="Vagas no Brasil">
 <div id="lbr">A carregar…</div>
-<details><summary>Procurar noutros sites</summary>
-<a href="https://vagas.solides.com.br/" target="_blank" rel="noopener">Sólides Vagas</a>
-<a href="https://www.catho.com.br/" target="_blank" rel="noopener">Catho</a>
-<a href="https://www.infojobs.com.br/" target="_blank" rel="noopener">InfoJobs</a>
-<a href="https://www.vagas.com.br/" target="_blank" rel="noopener">Vagas.com</a>
-<a href="https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine" target="_blank" rel="noopener">Emprega Brasil (SINE, oficial)</a>
-<a href="https://portal.gupy.io/" target="_blank" rel="noopener">Gupy</a>
-<a href="https://br.indeed.com/" target="_blank" rel="noopener">Indeed</a>
-<a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://www.trabalhabrasil.com.br/" target="_blank" rel="noopener">Trabalha Brasil</a>
-<a href="https://www.empregos.com.br/" target="_blank" rel="noopener">Empregos.com.br</a>
-<a href="https://portal.ciee.org.br/" target="_blank" rel="noopener">CIEE (estágios e aprendizes)</a>
 <p>Nunca pague para se candidatar a uma vaga. Alguns sites têm planos pagos opcionais.</p>
-</details>
 </section>
 <script>
 (function(){
@@ -134,7 +121,8 @@ function abrirRedator(chave,valor,mensagem,pais="mz"){
 function cartao(v,pais){
   const br=pais==="br";
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
-  dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)));
+  const vista=!v.pub&&data(v.recolhida);
+  dl.append(el("dt",vista?"Recolhida em":"Publicada em"),el("dd",fmt(vista||v.pub)));
   if(!br||v.val)dl.append(el("dt","Válida até"),el("dd",fmt(v.val)));
   c.append(a,dl);
   const of=v.candidatura;
@@ -144,7 +132,8 @@ function cartao(v,pais){
   if(!a.href)return c;
   const caixa=document.createElement("div");caixa.hidden=true;
   // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
-  const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+(br&&!v.val?"":"\n\nVálida até: "+fmt(v.val));
+  const semCand=v.conteudo&&!v.conteudo.includes("Candidatura:")?"\n\nCandidatura:\n"+(v.candidatura||v.link):"";
+  const tudo=(v.conteudo?v.conteudo+semCand:v.titulo+"\n\n"+v.link)+(br&&!v.val?"":"\n\nVálida até: "+fmt(v.val));
   const rotulo=v.conteudo?"Copiar e reescrever":"Copiar link e abrir no Redator";
   const b=botao(rotulo,async()=>{
       const ok=await copiar(tudo);
@@ -187,24 +176,53 @@ function mostrar(){
   $("l").replaceChildren(...nos);
   if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
 }
+// sites que aparecem sempre na lista, com ou sem vagas recolhidas
+const SITES_BR=[
+  ["Sólides Vagas","https://vagas.solides.com.br/vagas/todas"],
+  ["Catho","https://www.catho.com.br/vagas/"],
+  ["InfoJobs","https://www.infojobs.com.br/"],
+  ["Vagas.com","https://www.vagas.com.br/"],
+  ["Emprega Brasil (SINE, oficial)","https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine"],
+  ["Gupy","https://portal.gupy.io/"],
+  ["Indeed","https://br.indeed.com/"],
+  ["LinkedIn","https://www.linkedin.com/jobs/"],
+  ["Trabalha Brasil","https://www.trabalhabrasil.com.br/"],
+  ["Empregos.com.br","https://www.empregos.com.br/"],
+  ["CIEE (estágios e aprendizes)","https://portal.ciee.org.br/","CIEE"]
+];
+function todos(recolhidos){
+  const lista=SITES_BR.map(([nome,url,alias])=>{
+    const r=recolhidos.find(x=>x.nome===nome||x.nome===alias);
+    return {nome,url,vagas:r?r.vagas:[]};
+  });
+  // outros sites que o script recolha (BNE, RioVagas, PCI) ficam no fim
+  return lista.concat(recolhidos.filter(x=>!SITES_BR.some(([n,,a])=>x.nome===n||x.nome===a)));
+}
 function carregarBrasil(){
   fetch("../vagas-brasil.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     const hoje=new Date();hoje.setHours(0,0,0,0);
     const limite=new Date(hoje);limite.setDate(limite.getDate()-7);
     const nos=[];
+    d.sites=todos(d.sites);
     for(const site of d.sites){
       const vagas=site.vagas.map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
         // últimos 7 dias e prazo aberto; sem data conhecida, mantém-se no fim
         .filter(v=>(!v.pub||v.pub>=limite)&&(!v.val||v.val>=hoje))
         .sort((x,y)=>(y.pub||0)-(x.pub||0));
-      if(!vagas.length)continue;
       const g=document.createElement("details");
       g.append(el("summary",`${site.nome} (${vagas.length})`),...vagas.map(v=>cartao(v,"br")));
+      if(!vagas.length)g.append(el("p","Sem vagas recolhidas dos últimos 7 dias."));
+      g.append(el("a","Abrir o site",site.url));
       nos.push(g);
     }
     $("lbr").replaceChildren(...nos);
-    if(!nos.length)$("lbr").textContent="Nenhuma vaga recente do Brasil.";
-  }).catch(()=>{$("lbr").textContent="Ainda não há vagas do Brasil. Corra a actualização no separador Actions do GitHub."});
+  }).catch(()=>{
+    $("lbr").replaceChildren(el("p","Não foi possível carregar as vagas. Pode abrir cada site:"),...todos([]).map(site=>{
+      const g=document.createElement("details");
+      g.append(el("summary",site.nome),el("a","Abrir o site",site.url));
+      return g;
+    }));
+  });
 }
 carregarBrasil();
 let anterior="";
