@@ -1,0 +1,410 @@
+{
+ "sites": [
+  {
+   "nome": "Vagas.com",
+   "url": "https://www.vagas.com.br/vagas-de-brasil",
+   "vagas": [
+    {
+     "titulo": "Copeiro Hospitalar - Brasília DF",
+     "link": "https://www.vagas.com.br/vagas/v2845785/copeiro-hospitalar-brasilia-df"
+    },
+    {
+     "titulo": "Técnico em Nutrição - Brasília, DF",
+     "link": "https://www.vagas.com.br/vagas/v2845786/tecnico-em-nutricao-brasilia-df"
+    },
+    {
+     "titulo": "Técnico de Segurança (Administrativo) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2846001/tecnico-de-seguranca-administrativo-brasil"
+    },
+    {
+     "titulo": "Técnico de Segurança (Campo) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2846000/tecnico-de-seguranca-campo-brasil"
+    },
+    {
+     "titulo": "Analista de Sitesense (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845991/analista-de-sitesense-ato-brasil"
+    },
+    {
+     "titulo": "Controle de Documentos (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845993/controle-de-documentos-ato-brasil"
+    },
+    {
+     "titulo": "Técnico de Geomecânica Sênior (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845995/tecnico-de-geomecanica-senior-ato-brasil"
+    },
+    {
+     "titulo": "Gerente de Projeto (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845996/gerente-de-projeto-ato-brasil"
+    },
+    {
+     "titulo": "Opener (Sales Development Representative) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2847314/opener-sales-development-representative-brasil"
+    },
+    {
+     "titulo": "Técnico de Enfermagem | Fleury Braz Leme",
+     "link": "https://www.vagas.com.br/vagas/v2845378/tecnico-de-enfermagem-fleury-braz-leme"
+    },
+    {
+     "titulo": "Cordenador de QA/Qc (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845999/cordenador-de-qa-qc-ato-brasil"
+    },
+    {
+     "titulo": "Coordenador de Medição Contratual (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845998/coordenador-de-medicao-contratual-ato-brasil"
+    },
+    {
+     "titulo": "Analista de Integração Digital (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845990/analista-de-integracao-digital-ato-brasil"
+    },
+    {
+     "titulo": "Analista de Gestão de Contratos Sênior (Ato) - Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2845997/analista-de-gestao-de-contratos-senior-ato-brasil"
+    },
+    {
+     "titulo": "Programa de Estágio Técnico 2027 - Hyundai Motor Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2843268/programa-de-estagio-tecnico-2027-hyundai-motor-brasil"
+    },
+    {
+     "titulo": "Analista de Report (Preparação de Reports Executivos) - Ato/Brasil",
+     "link": "https://www.vagas.com.br/vagas/v2846002/analista-de-report-preparacao-de-reports-executivos-ato-brasil"
+    },
+    {
+     "titulo": "Auxiliar Comercial",
+     "link": "https://www.vagas.com.br/vagas/v2841675/auxiliar-comercial"
+    },
+    {
+     "titulo": "Estágio Administrativo - Cotia/SP",
+     "link": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp"
+    },
+    {
+     "titulo": "Estagio Administrativo - Maringá",
+     "link": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa"
+    },
+    {
+     "titulo": "Auxiliar de Logística - Cajamar",
+     "link": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:24.814Z"
+  },
+  {
+   "nome": "InfoJobs",
+   "url": "https://www.infojobs.com.br/empregos.aspx",
+   "vagas": [
+    {
+     "titulo": "Recrutadores",
+     "link": "https://www.infojobs.com.br/anunciar-vaga-de-emprego-gratis.aspx"
+    },
+    {
+     "titulo": "Costureira - Guarulhos",
+     "link": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12274781.aspx"
+    },
+    {
+     "titulo": "Instalador Automotivo - Freelance",
+     "link": "https://www.infojobs.com.br/vaga-de-instalador-automotivo-freelance-em-sao-paulo__12268567.aspx"
+    },
+    {
+     "titulo": "Meio Oficial De Cozinha",
+     "link": "https://www.infojobs.com.br/vaga-de-meio-oficial-cozinha-em-sao-paulo__12047042.aspx"
+    },
+    {
+     "titulo": "Assistente De Vendas",
+     "link": "https://www.infojobs.com.br/vaga-de-assistente-vendas-em-sao-paulo__12317157.aspx"
+    },
+    {
+     "titulo": "OPERADOR DE LOJA TR -REPOSIÇÃO",
+     "link": "https://www.infojobs.com.br/vaga-de-operador-loja-tr-reposicao-em-sao-paulo__12333740.aspx"
+    },
+    {
+     "titulo": "OPERADOR(A) DE CALL CENTER RECEPTIVO",
+     "link": "https://www.infojobs.com.br/vaga-de-operadora-call-center-receptivo-em-sao-paulo__12333744.aspx"
+    },
+    {
+     "titulo": "Operador De Atendimento Receptivo",
+     "link": "https://www.infojobs.com.br/vaga-de-operador-atendimento-receptivo-em-sao-paulo__12333745.aspx"
+    },
+    {
+     "titulo": "Operador(A) De Empilhadeira- CD Guarulhos",
+     "link": "https://www.infojobs.com.br/vaga-de-operadora-empilhadeira-cd-guarulhos-em-sao-paulo__12333746.aspx"
+    },
+    {
+     "titulo": "Professor(A) De Musculação - Vila Olímpia/ SP",
+     "link": "https://www.infojobs.com.br/vaga-de-professora-musculacao-vila-olimpia-sp-em-sao-paulo__12333732.aspx"
+    },
+    {
+     "titulo": "Ajudante De Carga E Descarga",
+     "link": "https://www.infojobs.com.br/vaga-de-ajudante-carga-descarga-em-sao-paulo__12333733.aspx"
+    },
+    {
+     "titulo": "Coordenador Fiscal",
+     "link": "https://www.infojobs.com.br/vaga-de-coordenador-fiscal-em-sao-paulo__12333736.aspx"
+    },
+    {
+     "titulo": "Enfermeiro Pleno Para Atuar No Hospital Cidade Tiradentes",
+     "link": "https://www.infojobs.com.br/vaga-de-enfermeiro-pleno-atuar-no-hospital-cidade-tiradentes-em-sao-paulo__12333737.aspx"
+    },
+    {
+     "titulo": "Auxiliar De Produção III - Masculino",
+     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-producao-iii-masculino-em-sao-paulo__12333739.aspx"
+    },
+    {
+     "titulo": "Agente De Sac Receptivo PJ - SEG À SEX",
+     "link": "https://www.infojobs.com.br/vaga-de-agente-sac-receptivo-pj-seg-sex-em-sao-paulo__12333728.aspx"
+    },
+    {
+     "titulo": "Assistente Financeiro Hortolândia #1056",
+     "link": "https://www.infojobs.com.br/vaga-de-assistente-financeiro-hortolandia-1056-em-sao-paulo__12333730.aspx"
+    },
+    {
+     "titulo": "Técnico Eletrônica Volante- Sorocaba",
+     "link": "https://www.infojobs.com.br/vaga-de-tecnico-eletronica-volante-sorocaba-em-sao-paulo__12333717.aspx"
+    },
+    {
+     "titulo": "Porteiro/Fiscal De Piso",
+     "link": "https://www.infojobs.com.br/vaga-de-porteirofiscal-piso-em-sao-paulo__12333718.aspx"
+    },
+    {
+     "titulo": "OPERADOR DE BMS MORUMBI",
+     "link": "https://www.infojobs.com.br/vaga-de-operador-bms-morumbi-em-sao-paulo__12333720.aspx"
+    },
+    {
+     "titulo": "Analista De Governança E Gestão De Riscos Pleno",
+     "link": "https://www.infojobs.com.br/vaga-de-analista-governanca-gestao-riscos-pleno-em-sao-paulo__12333716.aspx"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:25.095Z"
+  },
+  {
+   "nome": "Empregos.com.br",
+   "url": "https://www.empregos.com.br/vagas",
+   "vagas": [
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/11674786/estagio-em-saude-bucal-asb-em-fortaleza-ce"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119716/operador-de-telemarketing-em-aracaju-se"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119715/assistente-de-faturamento-em-sao-jose-do-rio-preto-sp"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119713/atendente-em-sao-paulo-sp"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119711/chefe-de-confeitaria-em-brasilia-df"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119710/vigilante-em--rs"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119708/auxiliar-de-cozinha-pia-em-brasilia-df"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119707/analista-de-servicos-corporativos-em-belo-horizonte-mg"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119705/oper-equipamentos-iii-em-recife-pe"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119704/analista-de-comunicacao-junior-em-cafelandia-rj"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119703/atendente-comercial-em-fortaleza-ce"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119702/vigilante-em-nova-santa-rita-rs"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119701/auxiliar-de-cozinha-em-brasilia-df"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119700/auxiliar-servicos-patrimoniais-em-porto-alegre-rs"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119699/cozinheiro-em-brasilia-df"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119698/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119697/analista-de-marketing-em-sao-jose-dos-campos-sp"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119696/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119695/vendedor-em-sao-paulo-sp"
+    },
+    {
+     "titulo": "Mais detalhes",
+     "link": "https://www.empregos.com.br/vaga/12119694/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:27.104Z"
+  },
+  {
+   "nome": "Trabalha Brasil",
+   "url": "https://www.trabalhabrasil.com.br/",
+   "vagas": [
+    {
+     "titulo": "Trabalhe conosco",
+     "link": "https://www.bne.com.br/jobs/trabalha-brasil"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:28.282Z"
+  },
+  {
+   "nome": "BNE",
+   "url": "https://www.bne.com.br/vagas-de-emprego",
+   "vagas": [],
+   "actualizado": ""
+  },
+  {
+   "nome": "RioVagas",
+   "url": "https://riovagas.com.br/",
+   "vagas": [
+    {
+     "titulo": "Ceia sem carne: aprenda a preparar um seitan grelhado e suculento",
+     "link": "https://riovagas.com.br/noticias/ceia-sem-carne-aprenda-a-preparar-um-seitan-grelhado-e-suculento/"
+    },
+    {
+     "titulo": "Desidratação disfarçada de emagrecimento: veja os riscos de “secar”...",
+     "link": "https://riovagas.com.br/noticias/desidratacao-disfarcada-de-emagrecimento-veja-os-riscos-de-secar-rapido-para-o-verao/"
+    },
+    {
+     "titulo": "Da perda de memória ao ganho de peso: entenda as mudanças que...",
+     "link": "https://riovagas.com.br/noticias/da-perda-de-memoria-ao-ganho-de-peso-entenda-as-mudancas-que-acompanham-a-menopausa/"
+    },
+    {
+     "titulo": "Seu gato precisa emagrecer? Veja cuidados que podem ajudar",
+     "link": "https://riovagas.com.br/noticias/seu-gato-precisa-emagrecer-veja-cuidados-que-podem-ajudar/"
+    },
+    {
+     "titulo": "Quiche de salmão: aprenda a preparar essa receita saborosa para as...",
+     "link": "https://riovagas.com.br/noticias/quiche-de-salmao-aprenda-a-preparar-essa-receita-saborosa-para-as-festas-de-fim-de-ano/"
+    },
+    {
+     "titulo": "Baralho cigano: veja as previsões para os 12 signos de 28/12/2026 a...",
+     "link": "https://riovagas.com.br/noticias/baralho-cigano-veja-as-previsoes-para-os-12-signos-de-28-12-2026-a-03-01-2027/"
+    },
+    {
+     "titulo": "Tarot do dia: previsão para os 12 signos em 28/12/2026",
+     "link": "https://riovagas.com.br/noticias/tarot-do-dia-previsao-para-os-12-signos-em-28-12-2026/"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:29.688Z"
+  },
+  {
+   "nome": "PCI Concursos",
+   "url": "https://www.pciconcursos.com.br/noticias/",
+   "vagas": [
+    {
+     "titulo": "Centro-Oeste",
+     "link": "https://www.pciconcursos.com.br/noticias/centrooeste/"
+    },
+    {
+     "titulo": "Receita Federal do Brasil - Concurso abre 146 vagas para Auditor e Analista com salários de até R$ 22.921,71",
+     "link": "https://www.pciconcursos.com.br/noticias/receita-federal-do-brasil-concurso-abre-146-vagas-para-auditor-e-analista-com-salarios-de-ate-22921"
+    },
+    {
+     "titulo": "Prefeitura de Itu - SP abre concurso com 94 vagas e salários de até R$ 18.847,36",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-itu-sp-abre-concurso-com-94-vagas-e-salarios-de-ate-18847"
+    },
+    {
+     "titulo": "Coren - SP abre concurso com 76 vagas e salários de até R$ 10.692,00",
+     "link": "https://www.pciconcursos.com.br/noticias/coren-sp-abre-concurso-com-76-vagas-e-salarios-de-ate-10692"
+    },
+    {
+     "titulo": "Prefeitura de Osasco - SP abre concurso com 107 vagas e salários de até R$ 8.856,70",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-osasco-sp-abre-concurso-com-107-vagas-e-salarios-de-ate-8856"
+    },
+    {
+     "titulo": "Seduc-SP - Concurso Público oferece 5.000 vagas para professores de Ensino Fundamental e Médio",
+     "link": "https://www.pciconcursos.com.br/noticias/seduc-sp-concurso-publico-oferece-5000-vagas-para-professores-de-ensino-fundamental-e-medio"
+    },
+    {
+     "titulo": "Prefeitura de Campinas - SP abre 100 vagas para Guarda Municipal de 3ª Classe",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-campinas-sp-abre-100-vagas-para-guarda-municipal-de-3-classe"
+    },
+    {
+     "titulo": "Prefeitura de Jandira - SP abre quatro concursos com 1.380 vagas e salários de até R$ 12 mil",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-jandira-sp-abre-quatro-concursos-com-1380-vagas-e-salarios-de-ate-12-mil"
+    },
+    {
+     "titulo": "PM - SP: Edital de concurso público oferece 2.000 vagas para Aluno-Soldado prorrogado",
+     "link": "https://www.pciconcursos.com.br/noticias/pm-sp-edital-de-concurso-publico-oferece-2000-vagas-para-aluno-soldado"
+    },
+    {
+     "titulo": "Prefeitura de Paraguaçu - MG abre concurso público com salários de até R$ 20.128,27",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-paraguacu-mg-abre-concurso-publico-com-salarios-de-ate-20128"
+    },
+    {
+     "titulo": "Prefeitura de Santa Luzia - MG abre concurso público com salários de até R$ 8.628,87",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-santa-luzia-mg-abre-concurso-publico-com-salarios-de-ate-8628"
+    },
+    {
+     "titulo": "Hospital Municipal Dr. Gil Alves - MG abre concurso com salários de até R$ 7.950,00",
+     "link": "https://www.pciconcursos.com.br/noticias/hospital-municipal-dr-gil-alves-mg-abre-concurso-com-salarios-de-ate-7950"
+    },
+    {
+     "titulo": "Prefeitura de Corumbaíba - GO abre concurso público com 838 vagas no total",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-corumbaiba-go-abre-concurso-publico-com-838-vagas-no-total"
+    },
+    {
+     "titulo": "Prefeitura de Barra do Garças - MT abre concurso público com vagas na educação",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-barra-do-garcas-mt-abre-concurso-publico-com-vagas-na-educacao"
+    },
+    {
+     "titulo": "Polícia Civil do Estado do Acre (PCAC) e SEAD - AC abrem concurso público com salários de até R$ 19.505,66 prorrogado",
+     "link": "https://www.pciconcursos.com.br/noticias/policia-civil-do-estado-do-acre-pcac-e-sead-ac-abrem-concurso-publico-com-salarios-de-ate-19505"
+    },
+    {
+     "titulo": "Prefeitura de Marabá - PA abre concurso público para Guarda Municipal",
+     "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-maraba-pa-abre-concurso-publico-para-guarda-municipal"
+    },
+    {
+     "titulo": "Concurso da SEAD - MA com 446 vagas é suspenso pelo TCE-MA suspenso",
+     "link": "https://www.pciconcursos.com.br/noticias/concurso-da-sead-ma-com-446-vagas-e-suspenso-pelo-tce-ma"
+    },
+    {
+     "titulo": "CRC-PE abre concurso público com vagas para níveis médio e superior em Recife",
+     "link": "https://www.pciconcursos.com.br/noticias/crc-pe-abre-concurso-publico-com-vagas-para-niveis-medio-e-superior-em-recife"
+    },
+    {
+     "titulo": "Ifes - ES abre seleção para cadastro reserva de professores regentes em diversas áreas de computação",
+     "link": "https://www.pciconcursos.com.br/noticias/ifes-es-abre-selecao-para-cadastro-reserva-de-professores-regentes-em-diversas-areas-de-computacao"
+    },
+    {
+     "titulo": "IFMG - MG abre processo seletivo para professor na área de Educação Física em Bambuí",
+     "link": "https://www.pciconcursos.com.br/noticias/ifmg-mg-abre-processo-seletivo-para-professor-na-area-de-educacao-fisica-em-bambui"
+    }
+   ],
+   "actualizado": "2026-12-28T19:13:29.966Z"
+  },
+  {
+   "nome": "LinkedIn",
+   "url": "https://www.linkedin.com/jobs/search/?location=Brasil&sortBy=DD",
+   "vagas": [],
+   "actualizado": ""
+  }
+ ]
+}
