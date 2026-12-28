@@ -1,0 +1,41 @@
+name: Actualizar vagas
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: vagas
+jobs:
+  vagas:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save cheerio@1.0.0
+      - run: node coletar.mjs
+      - run: python3 recolher.py site/vagas.json
+      - run: python3 datas_vagas.py site/vagas.json
+      - run: node coletar-brasil.mjs
+        continue-on-error: true
+      - run: python3 coletar_brasil.py site/vagas-brasil.json
+        continue-on-error: true
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add site/vagas*.json
+          git diff --cached --quiet || (git commit -m "Actualizar vagas" && git pull --rebase -X theirs origin main && git push origin HEAD:main)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
