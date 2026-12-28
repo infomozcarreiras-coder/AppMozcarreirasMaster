@@ -20,16 +20,40 @@ details>a{padding:10px 0}
 button{font:inherit;font-weight:700;padding:10px 14px;margin:4px 8px 4px 0;border-radius:8px;border:1px solid var(--a);background:var(--c);color:var(--a)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
 p{font-size:14px}
+.pais{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pais button{margin:0}
+.pais button[aria-pressed=true]{background:var(--a);color:var(--c)}
+header>[hidden],#br[hidden],#mz[hidden]{display:none}
+#br a{margin:0 0 8px;padding:14px 12px;background:var(--c);border:1px solid var(--l);border-radius:8px;font-weight:700}
 </style></head><body><main>
-<header><input id="q" type="search" placeholder="Procurar vaga" aria-label="Procurar vaga">
+<header><div class="pais" role="group" aria-label="País"><button type="button" data-pais="mz" aria-pressed="true">Moçambique</button><button type="button" data-pais="br" aria-pressed="false">Brasil</button></div><input id="q" type="search" placeholder="Procurar vaga" aria-label="Procurar vaga">
 <select id="s" aria-label="Site"><option value="">Todos os sites</option></select>
 <select id="p" aria-label="Local"><option value="">Todos os locais</option></select></header>
+<div id="mz">
 <div id="l">A carregar…</div>
 <details><summary>Procurar noutros sites</summary>
 <a href="https://oemprego.co.mz/" target="_blank" rel="noopener">oEmprego</a>
 <a href="https://empregomocambique.com/" target="_blank" rel="noopener">Emprego Moçambique</a>
 <p>Nunca pague para se candidatar a uma vaga.</p>
 </details>
+</div>
+<section id="br" hidden aria-label="Vagas no Brasil">
+<div id="lbr">A carregar…</div>
+<details><summary>Procurar noutros sites</summary>
+<a href="https://vagas.solides.com.br/" target="_blank" rel="noopener">Sólides Vagas</a>
+<a href="https://www.catho.com.br/" target="_blank" rel="noopener">Catho</a>
+<a href="https://www.infojobs.com.br/" target="_blank" rel="noopener">InfoJobs</a>
+<a href="https://www.vagas.com.br/" target="_blank" rel="noopener">Vagas.com</a>
+<a href="https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine" target="_blank" rel="noopener">Emprega Brasil (SINE, oficial)</a>
+<a href="https://portal.gupy.io/" target="_blank" rel="noopener">Gupy</a>
+<a href="https://br.indeed.com/" target="_blank" rel="noopener">Indeed</a>
+<a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.trabalhabrasil.com.br/" target="_blank" rel="noopener">Trabalha Brasil</a>
+<a href="https://www.empregos.com.br/" target="_blank" rel="noopener">Empregos.com.br</a>
+<a href="https://portal.ciee.org.br/" target="_blank" rel="noopener">CIEE (estágios e aprendizes)</a>
+<p>Nunca pague para se candidatar a uma vaga. Alguns sites têm planos pagos opcionais.</p>
+</details>
+</section>
 <script>
 (function(){
 let sites=[];
@@ -97,17 +121,18 @@ function transicao(mensagem,trocar){
   },800);
 }
 // passa a vaga ao Redator Moçambique e muda de ecrã
-function abrirRedator(chave,valor,mensagem){
+function abrirRedator(chave,valor,mensagem,pais="mz"){
   try{localStorage.setItem(chave,valor)}catch(_){return false}
   transicao(mensagem,()=>{
     let botaoApp=null;
-    try{if(parent!==window)botaoApp=parent.document.querySelector('[data-go="redatormz"]')}catch(_){}
+    try{if(parent!==window)botaoApp=parent.document.querySelector('[data-go="redator'+pais+'"]')}catch(_){}
     if(botaoApp)botaoApp.click();            // usa a navegação da própria app
-    else location.href="redator-mocambique.html"; // página aberta sozinha
+    else location.href=pais==="br"?"redator-brasil.html":"redator-mocambique.html"; // página aberta sozinha
   });
   return true;
 }
-function cartao(v){
+function cartao(v,pais){
+  const br=pais==="br";
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
   dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
   c.append(a,dl);
@@ -124,7 +149,7 @@ function cartao(v){
       const ok=await copiar(tudo);
     const aviso=ok?"Copiado. A abrir o Redator…":"A abrir o Redator…";
     // com texto, preenche o campo do Redator; sem texto, o Redator extrai a partir do link
-    if(v.conteudo?abrirRedator("mz_abrir_texto",tudo,aviso):abrirRedator("mz_abrir_link",v.link,"A abrir o Redator…")){
+    if(br?abrirRedator(v.conteudo?"br_abrir_texto":"br_abrir_link",v.conteudo?tudo:v.link,aviso,"br"):v.conteudo?abrirRedator("mz_abrir_texto",tudo,aviso):abrirRedator("mz_abrir_link",v.link,"A abrir o Redator…")){
       b.textContent=ok?"Conteúdo copiado":rotulo;
       setTimeout(()=>b.textContent=rotulo,2500);
     }else if(!ok){
@@ -135,7 +160,8 @@ function cartao(v){
   caixa.append(b,v.conteudo?el("pre",v.conteudo):el("p","O texto completo desta vaga não foi recolhido. Abra a página original."));
   caixa.append(el("a","Ver a página original",v.link));
   // tocar no título abre ou fecha o conteúdo
-  a.onclick=e=>{e.preventDefault();caixa.hidden=!caixa.hidden};
+  a.onclick=br?e=>{e.preventDefault();caixa.hidden=false;b.click()}
+    :e=>{e.preventDefault();caixa.hidden=!caixa.hidden};
   c.append(caixa);
   return c;
 }
@@ -154,17 +180,30 @@ function mostrar(){
     const d=document.createElement("details");d.open=!!(filtro||$("s").value);
     d.append(el("summary",`${s.nome} (${vagas.length})`));
     if(s.actualizado)d.append(el("p","Recolhido em "+new Date(s.actualizado).toLocaleString("pt-PT")));
-    d.append(...vagas.map(cartao),el("a","Abrir o site",s.url));
+    d.append(...vagas.map(v=>cartao(v,"mz")),el("a","Abrir o site",s.url));
     nos.push(d);
   }
   $("l").replaceChildren(...nos);
   if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
 }
+function carregarBrasil(){
+  fetch("../vagas-brasil.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const hoje=new Date();hoje.setHours(0,0,0,0);
+    $("lbr").replaceChildren(...d.sites.filter(s=>s.vagas.length).map(s=>{
+      const vagas=s.vagas.map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
+        .filter(v=>!v.val||v.val>=hoje).sort((x,y)=>(y.pub||0)-(x.pub||0));
+      const g=document.createElement("details");
+      g.append(el("summary",`${s.nome} (${vagas.length})`),...vagas.map(v=>cartao(v,"br")));
+      return g;
+    }));
+  }).catch(()=>{$("lbr").textContent="Ainda não há vagas do Brasil. Corra a actualização no separador Actions do GitHub."});
+}
+carregarBrasil();
 let anterior="";
 function carregar(){
   fetch("../vagas.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     // não redesenha sem novidades, nem enquanto se lê uma vaga
-    if(t===anterior||document.querySelector("article>div:not([hidden])"))return;
+    if(t===anterior||document.querySelector("#mz article>div:not([hidden])"))return;
     sites=JSON.parse(t).sites;anterior=t;
     const escolhido=$("s").value;
     $("s").length=1;for(const s of sites)$("s").add(new Option(s.nome));
@@ -172,6 +211,15 @@ function carregar(){
   }).catch(()=>{if(!anterior)$("l").textContent="Não foi possível carregar as vagas. Verifique a ligação e a actualização no GitHub."});
 }
 for(const i of ["q","s","p"])$(i).oninput=mostrar;
+const paises=document.querySelectorAll("[data-pais]");
+function escolherPais(pais){
+  const br=pais==="br";
+  for(const b of paises)b.setAttribute("aria-pressed",b.dataset.pais===pais);
+  for(const i of ["q","s","p"])$(i).hidden=br;
+  $("mz").hidden=br;$("br").hidden=!br;
+}
+for(const b of paises)b.onclick=()=>{escolherPais(b.dataset.pais);try{localStorage.setItem("vagas_pais",b.dataset.pais)}catch(_){}};
+try{if(localStorage.getItem("vagas_pais")==="br")escolherPais("br")}catch(_){}
 carregar();
 setInterval(carregar,5*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregar()});
