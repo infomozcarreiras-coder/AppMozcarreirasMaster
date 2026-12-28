@@ -134,7 +134,8 @@ function abrirRedator(chave,valor,mensagem,pais="mz"){
 function cartao(v,pais){
   const br=pais==="br";
   const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
-  dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
+  dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)));
+  if(!br||v.val)dl.append(el("dt","Válida até"),el("dd",fmt(v.val)));
   c.append(a,dl);
   const of=v.candidatura;
   if(of&&of.includes("@")&&!/^https?:/.test(of))c.append(el("p","Candidatura por e-mail: "+of));
@@ -143,7 +144,7 @@ function cartao(v,pais){
   if(!a.href)return c;
   const caixa=document.createElement("div");caixa.hidden=true;
   // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
-  const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+"\n\nVálida até: "+fmt(v.val);
+  const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+(br&&!v.val?"":"\n\nVálida até: "+fmt(v.val));
   const rotulo=v.conteudo?"Copiar e reescrever":"Copiar link e abrir no Redator";
   const b=botao(rotulo,async()=>{
       const ok=await copiar(tudo);
@@ -189,13 +190,20 @@ function mostrar(){
 function carregarBrasil(){
   fetch("../vagas-brasil.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     const hoje=new Date();hoje.setHours(0,0,0,0);
-    $("lbr").replaceChildren(...d.sites.filter(s=>s.vagas.length).map(s=>{
-      const vagas=s.vagas.map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
-        .filter(v=>!v.val||v.val>=hoje).sort((x,y)=>(y.pub||0)-(x.pub||0));
+    const limite=new Date(hoje);limite.setDate(limite.getDate()-7);
+    const nos=[];
+    for(const site of d.sites){
+      const vagas=site.vagas.map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
+        // últimos 7 dias e prazo aberto; sem data conhecida, mantém-se no fim
+        .filter(v=>(!v.pub||v.pub>=limite)&&(!v.val||v.val>=hoje))
+        .sort((x,y)=>(y.pub||0)-(x.pub||0));
+      if(!vagas.length)continue;
       const g=document.createElement("details");
-      g.append(el("summary",`${s.nome} (${vagas.length})`),...vagas.map(v=>cartao(v,"br")));
-      return g;
-    }));
+      g.append(el("summary",`${site.nome} (${vagas.length})`),...vagas.map(v=>cartao(v,"br")));
+      nos.push(g);
+    }
+    $("lbr").replaceChildren(...nos);
+    if(!nos.length)$("lbr").textContent="Nenhuma vaga recente do Brasil.";
   }).catch(()=>{$("lbr").textContent="Ainda não há vagas do Brasil. Corra a actualização no separador Actions do GitHub."});
 }
 carregarBrasil();
