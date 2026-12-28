@@ -49,14 +49,14 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,s
 <body>
 <main>
 <h1>Redator de Vagas · Carreiras Brasil</h1>
-<div class="row" style="margin:0 0 10px"><input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Chave da API do Gemini" aria-label="Chave da API do Gemini"><span class="cnt">Fica salva apenas neste navegador.</span></div>
+<div class="row" style="margin:0 0 10px;display:none" id="keyok"><span class="cnt">Chave da API guardada.</span><button type="button" id="keyed">Alterar chave</button></div>
+<div class="row" style="margin:0 0 10px" id="keyrow"><input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Chave da API do Gemini" aria-label="Chave da API do Gemini"><span class="cnt">Fica salva apenas neste navegador.</span></div>
 <div class="row" style="margin:0 0 10px"><span class="cnt" id="uso"></span><input type="number" id="lim" min="1" inputmode="numeric" placeholder="Limite diário" style="width:130px;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)"></div>
 <p class="sub">Cole o texto da vaga, um link ou anexe uma foto.</p>
 <textarea id="src" placeholder="Cole aqui o texto da vaga..."></textarea>
 <div class="row"><input type="text" id="lnk" inputmode="url" placeholder="Ou cole o link da vaga (https://...)" style="flex:1;min-width:200px"><button type="button" id="lkb">Extrair do link</button></div>
 <div class="row"><label class="btn"><button type="button" onclick="$('pic').click()">Anexar foto da vaga</button></label><input id="pic" type="file" accept="image/*" multiple hidden><span class="cnt" id="th"></span></div>
 <details class="opt"><summary>Gerar vários links de uma vez</summary><textarea id="lks" rows="4" placeholder="Um link por linha (até 10)"></textarea><div class="row"><button type="button" id="lkg">Gerar todos</button><button type="button" id="lkr" hidden>Tentar de novo os que falharam</button></div></details>
-<label class="opt"><input type="checkbox" id="ctx" checked> Incluir dicas de candidatura e perguntas frequentes</label>
 <label class="opt"><input type="checkbox" id="lmp" checked> Limpar o texto colado (emojis, divulgação, repetições)</label>
 <label class="opt"><input type="checkbox" id="rev" checked> Revisão extra de gramática (mais lenta)</label>
 <div class="row"><button class="main" id="go">Gerar post</button><button id="clr">Limpar</button></div>
@@ -87,7 +87,7 @@ const BLOG="2109662299649131991";
 const MODEL="gemini-2.5-flash",REVMODEL="gemini-2.5-pro";
 const RULES=`Atue como redator de recrutamento em português do Brasil (PT-BR) para o portal "Carreiras Brasil". Receberá o texto de uma vaga e deve devolver SOMENTE um JSON com as chaves "titulo", "marcadores" e "html".
 
-titulo: apenas "[Cargo] na [Empresa] - [Cidade/Estado ou Remoto]".
+titulo: o título ORIGINAL do anúncio, copiado exatamente como está na fonte (linha "TÍTULO ORIGINAL:", quando houver; senão, o título no topo do texto). Não acrescente empresa, cidade, "Vagas para" nem qualquer outra palavra, não reescreva e não corrija o estilo. Só se a fonte não tiver título nenhum, use o nome do cargo.
 
 marcadores: uma única linha separada por vírgulas SEM espaço antes ou depois da vírgula (ex.: Vagas,São Paulo,cidade-Campinas,CLT), pronta para o Blogger, com todos que se aplicam:
 - Obrigatório: Vagas
@@ -125,14 +125,15 @@ Regras de ouro:
 - Na abertura, siga a norma culta do português brasileiro: use o artigo e o verbo conforme o nome da empresa, trocando o "A" e o "está" do modelo quando necessário (ex.: "A Petrobras está", "O Itaú está", "As Lojas Renner estão", "Os Correios estão"). Em nomes de empresas brasileiras, prevalece o gênero e o número da palavra principal do nome (o banco, a loja, a rede, o grupo).
 - Antes de responder, revise a gramática com base na norma culta brasileira: concordância verbal e nominal, regência, crase e pontuação. Mantenha o tratamento por "você" (imperativo: clique, acesse, envie, confirme, candidate-se), use "há" no sentido de existir (nunca "haverão" nem "existe vagas") e flexione o número: "1 vaga", "2 vagas", "as inscrições estão abertas". Mantenha a mesma forma verbal nos itens de cada lista, sem misturar infinitivo e presente.
 - Vaga com vários cargos: nunca escreva "Vários" nem "Diversos" como se fosse o nome do cargo. Se a fonte listar os cargos, use a abertura no plural, com o artigo e o verbo da empresa: <p>[A/O/As/Os] <b>[Empresa]</b> [está/estão] com oportunidades abertas para os cargos de <b>[Cargo 1]</b>, <b>[Cargo 2]</b> e <b>[Cargo 3]</b>. Confira abaixo todas as informações sobre as vagas e veja como participar do processo seletivo.</p> Se a fonte não listar os cargos, escreva "com oportunidades abertas para diversos cargos" e não invente nomes. Com um único cargo, mantenha o modelo no singular.
-- Com vários cargos: título "Vagas para [Cargo 1], [Cargo 2] e [Cargo 3] na [Empresa] - [Local]" (ou "Vagas abertas na [Empresa] - [Local]" se não houver lista); um marcador cargo-[Nome] para cada cargo, desde que caiba nos 200 caracteres; quando as atividades ou os requisitos forem diferentes por cargo, coloque <h3>[Cargo]</h3> antes de cada <ul>; no link final, "Clique aqui e candidate-se às vagas na [Empresa]".
+- Com vários cargos: um marcador cargo-[Nome] para cada cargo, desde que caiba nos 200 caracteres; quando as atividades ou os requisitos forem diferentes por cargo, coloque <h3>[Cargo]</h3> antes de cada <ul>; no link final, "Clique aqui e candidate-se às vagas na [Empresa]".
 - Nunca invente dados que não estejam na fonte.
 - Inclua o bloco "Documentos necessários" apenas se a vaga exigir documentos específicos.
 - Omita o parágrafo de prazo ou de etapas se a fonte não informar.
 - Se a candidatura for por e-mail, adapte a instrução (ex.: "envie seu currículo para o e-mail abaixo") e use mailto no link.
 - Se não houver link ou e-mail de candidatura na fonte, não invente um: deixe o parágrafo do link fora.`;
 const EXTRA=`Regras adicionais:
-- No título, use a preposição com artigo conforme o nome da empresa: na, no, nas ou nos (ex.: "na Padaria Pão Dourado", "no Banco Alfa", "nos Supermercados Boa Compra"). No link final, use o mesmo critério ("às vagas na/no/nas/nos [Empresa]").
+- Número de vagas (OBRIGATÓRIO quando a fonte o informar, em algarismos ou por extenso): mencione-o no primeiro parágrafo do html (ex.: "abriu 5 vagas para o cargo de <b>...</b>"; com uma só, "abriu 1 vaga") e inclua o marcador vagas-[Número] logo depois de Vagas. Com vários cargos, informe no post a quantidade de cada cargo que a fonte indicar; o marcador leva o total, somente se a fonte der o total ou a quantidade de todos os cargos. Se a fonte não informar o número, não invente nem estime.
+- Use a preposição com artigo conforme o nome da empresa: na, no, nas ou nos. No link final, escreva "às vagas na/no/nas/nos [Empresa]".
 - Omita por completo a seção (título e lista) cujo conteúdo a fonte não traz, em vez de preencher com texto genérico.
 - Inclua também a chave "avisos": lista de frases curtas dizendo o que a fonte não informa ou o que ficou incerto (prazo, link ou e-mail de candidatura, salário, cidade, atividades, requisitos). Use lista vazia se nada faltar.
 - Originalidade: reescreva atividades, requisitos, documentos e etapas com palavras diferentes das da fonte (sinônimos, outra ordem das ideias, frases curtas e diretas), sem copiar frases inteiras nem sequências longas de palavras do texto original. Não mude o sentido e não acrescente informação.
@@ -141,38 +142,39 @@ const EXTRA=`Regras adicionais:
 - Os exemplos abaixo mostram apenas o formato e o estilo. Não copie os dados deles nem a redação deles ao pé da letra.`;
 const EX=[
 {entrada:"Auxiliar Administrativo - Padaria Pão Dourado - Campinas/SP. CLT. Salário R$ 1.800. Benefícios: VR e VT. Atividades: atender clientes; organizar estoque. Requisitos: ensino médio completo; experiência anterior desejável. Enviar currículo para rh@paodourado.com.br até 20/01/2027.",
- saida:{titulo:"Auxiliar Administrativo na Padaria Pão Dourado - Campinas/SP",
+ saida:{titulo:"Auxiliar Administrativo",
  marcadores:"Vagas,São Paulo,cidade-Campinas,empresa-Padaria Pão Dourado,cargo-Auxiliar Administrativo,CLT,salario-R$ 1.800,beneficios-VR e VT,expira-20-01-2027",
  html:'<p>A <b>Padaria Pão Dourado</b> está com oportunidade aberta para o cargo de <b>Auxiliar Administrativo</b>. Confira abaixo todas as informações sobre a vaga e veja como participar do processo seletivo.</p>\n\n<h2>Responsabilidades e atribuições</h2>\n<ul>\n  <li>Atender clientes;</li>\n  <li>Organizar o estoque;</li>\n</ul>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Ensino médio completo;</li>\n  <li>Experiência anterior desejável;</li>\n</ul>\n\n<h2>Como se candidatar</h2>\n<p><b>Inscrições até 20/01/2027</b>. Para participar, envie seu currículo para o e-mail abaixo.</p>\n<p><a href="mailto:rh@paodourado.com.br" target="_blank" rel="noopener">Clique aqui e candidate-se à vaga de Auxiliar Administrativo</a></p>',
  avisos:[]}},
 {entrada:"Supermercados Boa Compra contrata em Recife-PE: Repositor, Operador de Caixa e Açougueiro. Exigência: ensino fundamental completo. Cadastre o currículo em https://boacompra.com.br/trabalhe-conosco",
- saida:{titulo:"Vagas para Repositor, Operador de Caixa e Açougueiro nos Supermercados Boa Compra - Recife/PE",
+ saida:{titulo:"Supermercados Boa Compra contrata em Recife-PE",
  marcadores:"Vagas,Pernambuco,cidade-Recife,empresa-Supermercados Boa Compra,cargo-Repositor,cargo-Operador de Caixa,cargo-Açougueiro",
  html:'<p>Os <b>Supermercados Boa Compra</b> estão com oportunidades abertas para os cargos de <b>Repositor</b>, <b>Operador de Caixa</b> e <b>Açougueiro</b>. Confira abaixo todas as informações sobre as vagas e veja como participar do processo seletivo.</p>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Ensino fundamental completo;</li>\n</ul>\n\n<h2>Como se candidatar</h2>\n<p>Para participar, clique no link abaixo, acesse a página da vaga no site da empresa e confirme sua candidatura.</p>\n<p><a href="https://boacompra.com.br/trabalhe-conosco" target="_blank" rel="noopener">Clique aqui e candidate-se às vagas nos Supermercados Boa Compra</a></p>',
  avisos:["A fonte não informa as atividades dos cargos.","A fonte não informa o prazo de inscrição."]}},
 {entrada:"Lojas Bela Vista abre vaga de estágio em Administração em Porto Alegre-RS. Bolsa de R$ 1.200 e vale-transporte. Requisitos: cursando ensino superior em Administração ou áreas afins; conhecimento básico de Excel. Atividades: apoiar rotinas administrativas e organizar planilhas. Inscrições até 15/02/2027 em https://belavista.com.br/carreiras",
- saida:{titulo:"Estágio em Administração nas Lojas Bela Vista - Porto Alegre/RS",
+ saida:{titulo:"Lojas Bela Vista abre vaga de estágio em Administração em Porto Alegre-RS",
  marcadores:"Vagas,Rio Grande do Sul,cidade-Porto Alegre,empresa-Lojas Bela Vista,cargo-Estágio em Administração,Estágio,salario-R$ 1.200,beneficios-Vale-transporte,expira-15-02-2027",
  html:'<p>As <b>Lojas Bela Vista</b> estão com oportunidade aberta para o cargo de <b>Estágio em Administração</b>. Confira abaixo todas as informações sobre a vaga e veja como participar do processo seletivo.</p>\n\n<h2>Responsabilidades e atribuições</h2>\n<ul>\n  <li>Dar apoio às rotinas administrativas;</li>\n  <li>Organizar planilhas;</li>\n</ul>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Estar cursando ensino superior em Administração ou áreas afins;</li>\n  <li>Ter conhecimento básico de Excel;</li>\n</ul>\n\n<h2>Como se candidatar</h2>\n<p><b>Inscrições até 15/02/2027</b>. Para participar, clique no link abaixo, acesse a página da vaga no site da empresa e confirme sua candidatura.</p>\n<p><a href="https://belavista.com.br/carreiras" target="_blank" rel="noopener">Clique aqui e candidate-se à vaga de Estágio em Administração</a></p>',
  avisos:[]}},
 {entrada:"Vaga exclusiva para pessoas com deficiência (PCD). Assistente de Atendimento na Clínica Vida Plena, São José dos Campos/SP. Contratação CLT. Atividades: atendimento aos pacientes, apoio à recepção e agendamento de consultas. Exige ensino médio completo e boa comunicação. Enviar currículo para vagas@vidaplena.com.br",
- saida:{titulo:"Assistente de Atendimento na Clínica Vida Plena - São José dos Campos/SP",
+ saida:{titulo:"Assistente de Atendimento",
  marcadores:"Vagas,São Paulo,cidade-São José dos Campos,empresa-Clínica Vida Plena,cargo-Assistente de Atendimento,CLT,Elegível PCD",
  html:'<p>A <b>Clínica Vida Plena</b> está com oportunidade aberta para o cargo de <b>Assistente de Atendimento</b>. Confira abaixo todas as informações sobre a vaga e veja como participar do processo seletivo.</p>\n\n<h2>Responsabilidades e atribuições</h2>\n<ul>\n  <li>Atender os pacientes;</li>\n  <li>Dar apoio à recepção;</li>\n  <li>Agendar consultas;</li>\n</ul>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Ser pessoa com deficiência (PCD);</li>\n  <li>Ter ensino médio completo;</li>\n  <li>Ter boa comunicação;</li>\n</ul>\n\n<h2>Como se candidatar</h2>\n<p>Para participar, envie seu currículo para o e-mail abaixo.</p>\n<p><a href="mailto:vagas@vidaplena.com.br" target="_blank" rel="noopener">Clique aqui e candidate-se à vaga de Assistente de Atendimento</a></p>',
  avisos:["A fonte não informa o prazo de inscrição.","A fonte não informa o salário."]}}
 ];
-const CTX=`Blocos de contexto: no fim do html, depois do parágrafo do link de candidatura, acrescente:
-<h2>Dicas para a candidatura</h2> com <ul> de 3 dicas gerais e úteis (currículo, preparação, atenção ao prazo), itens terminados por ponto e vírgula; não afirme nada sobre a empresa que não esteja na fonte.
-<h2>Perguntas frequentes</h2> com até 2 perguntas no formato <p><b>Pergunta?</b></p><p>Resposta.</p>, respondidas SOMENTE com informações da fonte (prazo, forma de candidatura, documentos, etapas). Omita a seção inteira se a fonte não permitir responder.`;
-const ctx=()=>$("ctx").checked?"\n"+CTX:"";
 const EXTXT="Exemplos de formato:\n"+EX.map((e,i)=>"Exemplo "+(i+1)+"\nEntrada: "+e.entrada+"\nSaída: "+JSON.stringify(e.saida)).join("\n\n");
 const SCHEMA={type:"OBJECT",properties:{titulo:{type:"STRING"},marcadores:{type:"STRING"},html:{type:"STRING"},avisos:{type:"ARRAY",items:{type:"STRING"}}},required:["titulo","marcadores","html","avisos"]};
 const SRCTXT=t=>t||"(veja a imagem anexada)";
-const pPrompt=t=>RULES+"\n\n"+EXTRA+ctx()+"\n\n"+EXTXT+"\n\nAgora processe esta vaga.\nTexto da vaga:\n"+SRCTXT(t)+"\n\nResponda somente com o JSON.";
-const rPrompt=(t,r)=>"Você é revisor de português do Brasil (norma culta) do portal Carreiras Brasil. Abaixo estão as REGRAS, o TEXTO ORIGINAL da vaga e o JSON GERADO. Revise o JSON: corrija concordância verbal e nominal, regência, crase e pontuação; padronize a forma verbal nos itens das listas; confira se título, marcadores e HTML seguem as regras; remova ou corrija qualquer dado que não esteja na fonte. Confira também a originalidade: se algum trecho (atividades, requisitos, etapas) estiver copiado ou quase igual à fonte, reescreva com outras palavras, mantendo exatos nomes, cargos, valores, datas, links e e-mails. Mantenha o formato e as mesmas chaves, e não acrescente informações novas.\n\nREGRAS:\n"+RULES+"\n\n"+EXTRA+ctx()+"\n\nTEXTO ORIGINAL:\n"+SRCTXT(t)+"\n\nJSON GERADO:\n"+JSON.stringify(r);
+const pPrompt=t=>RULES+"\n\n"+EXTRA+"\n\n"+EXTXT+"\n\nAgora processe esta vaga.\nTexto da vaga:\n"+SRCTXT(t)+"\n\nResponda somente com o JSON.";
+const rPrompt=(t,r)=>"Você é revisor de português do Brasil (norma culta) do portal Carreiras Brasil. Abaixo estão as REGRAS, o TEXTO ORIGINAL da vaga e o JSON GERADO. Revise o JSON: corrija concordância verbal e nominal, regência, crase e pontuação; padronize a forma verbal nos itens das listas; confira se título, marcadores e HTML seguem as regras; remova ou corrija qualquer dado que não esteja na fonte. Confira também a originalidade: se algum trecho (atividades, requisitos, etapas) estiver copiado ou quase igual à fonte, reescreva com outras palavras, mantendo exatos nomes, cargos, valores, datas, links e e-mails. Mantenha o formato e as mesmas chaves, e não acrescente informações novas.\n\nREGRAS:\n"+RULES+"\n\n"+EXTRA+"\n\nTEXTO ORIGINAL:\n"+SRCTXT(t)+"\n\nJSON GERADO:\n"+JSON.stringify(r);
 
 const ls={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
 const KK="mc_hub_gemkey";$("key").value=ls.get(KK)||"";$("key").oninput=()=>ls.set(KK,$("key").value.trim());
+function verChave(mostrar){const o=mostrar||!$("key").value.trim();$("keyrow").style.display=o?"":"none";$("keyok").style.display=o?"none":""}
+$("key").onchange=()=>verChave(false);
+$("key").onkeydown=e=>{if(e.key==="Enter")verChave(false)};
+$("keyed").onclick=()=>{verChave(true);$("key").focus();$("key").select()};
+verChave(false);
 function chaveApi(){const k=$("key").value.trim();if(!k)throw new Error("Informe sua chave do Gemini no topo da página.");return k}
 $("bid").value=ls.get("cb_blogid")||BLOG;
 const upB=()=>{const v=$("bid").value.replace(/\D/g,"");$("bgo").href=v?"https://www.blogger.com/blog/post/create/"+v:"https://www.blogger.com/"};
@@ -197,6 +199,12 @@ function prep(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=
 $("pic").onchange=async e=>{imgs=[];for(const f of [...e.target.files].slice(0,4)){try{imgs.push(await prep(f))}catch(_){}}$("th").textContent=imgs.length?imgs.length+(imgs.length===1?" foto anexada":" fotos anexadas"):""};
 
 const PROMO=/^\s*((siga|sigam|segue|seguem)\b[^\n]{0,60}(@|instagram|facebook|tiktok|canal|grupo|redes|p[áa]gina|perfil)|compartilhe|curta (e|a|nossa|nosso)|inscreva-se (no|em|na) (nosso |nossa )?(canal|grupo)|entre (no|em) (nosso )?(grupo|canal)|participe d[oe] (nosso )?(grupo|canal)|link do grupo|(canal|grupo) (do|no) (whatsapp|telegram))|chat\.whatsapp\.com|t\.me\//i;
+/* o título do post é o original do anúncio: a IA não o pode alterar */
+function tituloOriginal(src,r){
+  const m=String(src||"").match(/^[\s*#>]*T[IÍ]TULO ORIGINAL[\s*]*:[\s*]*(.+?)[\s*]*$/mi);
+  if(m)r.titulo=m[1];
+  return r;
+}
 function limpar(t){
   t=t.replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/\p{Extended_Pictographic}|[\uFE0F\u20E3]/gu,"");
   const out=[];let prev="";
@@ -230,7 +238,7 @@ const emsg=(e,d)=>e instanceof TypeError?"Sem conexão com a internet ou conexã
 function dormir(ms){return new Promise(z=>setTimeout(z,ms))}
 async function viaGemini(u){
   const url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(MODEL)+":generateContent?key="+encodeURIComponent(chaveApi());
-  const body=JSON.stringify({contents:[{parts:[{text:"Acesse este link e copie o texto completo da vaga, sem resumir, sem comentar e sem inventar nada: título, empresa, local, atividades, requisitos, documentos, benefícios, salário, prazo, etapas e a forma de candidatura, incluindo links e e-mails de candidatura escritos por extenso. Se não conseguir ler a página, responda apenas: FALHA.\nLink: "+u}]}],tools:[{url_context:{}}],generationConfig:{temperature:0}});
+  const body=JSON.stringify({contents:[{parts:[{text:"Acesse este link e copie o texto completo da vaga, sem resumir, sem comentar e sem inventar nada. Na primeira linha escreva \"TÍTULO ORIGINAL: \" seguido do título da vaga exatamente como aparece na página. Depois: empresa, local, atividades, requisitos, documentos, benefícios, salário, prazo, etapas e a forma de candidatura, incluindo links e e-mails de candidatura escritos por extenso. Se não conseguir ler a página, responda apenas: FALHA.\nLink: "+u}]}],tools:[{url_context:{}}],generationConfig:{temperature:0}});
   for(let k=0;k<2;k++){
     uso(MODEL,true);const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body}),j=await r.json();
     if(r.ok){
@@ -248,10 +256,11 @@ async function viaProxy(u){
   const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u));
   if(!r.ok)throw new Error("proxy");
   const h=(await r.text()).replace(/<\/(p|div|li|h[1-6]|tr)>|<br\s*\/?>/gi,"$&\n"),d=new DOMParser().parseFromString(h,"text/html");
+  const og=d.querySelector('meta[property="og:title"]'),h1=d.querySelector("h1.post-title,h1"),tit=((h1&&h1.textContent)||(og&&og.content)||d.title||"").replace(/\s+/g," ").trim();
   d.querySelectorAll("script,style,nav,footer,header,noscript,svg,form").forEach(n=>n.remove());
   d.querySelectorAll("a[href]").forEach(a=>{const hr=a.getAttribute("href")||"";if(/^(https?:|mailto:)/i.test(hr)&&a.textContent.trim()!==hr)a.textContent=a.textContent.trim()+" ("+hr+")"});
   const el=d.querySelector(".post-body,article,main")||d.body;
-  return (el.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
+  return (tit?"TÍTULO ORIGINAL: "+tit+"\n":"")+(el.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
 }
 async function extrairLink(u){
   u=String(u||"").trim();
@@ -425,9 +434,9 @@ function validar(r){
   const w=[];
   let m=String(r.marcadores||"").replace(/\s*,\s*/g,",").replace(/^,+|,+$/g,"");
   m=padronizar(m,w);
-  if(m.length>200){const it=m.split(",");while(it.join(",").length>200&&it.length>5)it.pop();m=it.join(",");w.push("Os marcadores passavam de 200 caracteres e foram reduzidos. Confira o que saiu.")}
+  if(m.length>200){const it=m.split(",");while(it.join(",").length>200&&it.length>5){let i=it.length-1;while(i>0&&/^vagas-/.test(it[i]))i--;it.splice(i,1)}m=it.join(",");w.push("Os marcadores passavam de 200 caracteres e foram reduzidos. Confira o que saiu.")}
   const t=String(r.titulo||"").trim(),h=String(r.html||"").trim();
-  if(!/^.+ (na|no|nas|nos) .+ - .+$/.test(t))w.push("O título está fora do formato \"Cargo na Empresa - Local\".");
+  const nv=m.match(/(?:^|,)vagas-(\d+)/);if(nv&&!new RegExp("\\b"+nv[1]+"\\b[^.<]{0,30}(vaga|oportunidade|posiç)","i").test(String(r.html||"").replace(/<\/?b>/g,"")))w.push("O número de vagas está nos marcadores, mas não aparece no post. Confira.");
   if(!/^Vagas(,|$)/.test(m))w.push("Os marcadores não começam com \"Vagas\".");
   if(/\[[^\]]*\]/.test(t+m+h))w.push("Sobrou texto entre colchetes no resultado.");
   if(/\b(undefined|null|NaN)\b/.test(t+m+h))w.push("Apareceu \"undefined\" ou \"null\" no resultado.");
@@ -482,7 +491,7 @@ $("go").onclick=async()=>{
       b.textContent="Revisando...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Você está vendo a primeira versão."}}
     }
-    show(r,extra);
+    show(tituloOriginal(txt,r),extra);
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
   b.disabled=false;b.textContent="Gerar post";
 };
@@ -499,7 +508,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      tituloOriginal(txt,r);const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }
