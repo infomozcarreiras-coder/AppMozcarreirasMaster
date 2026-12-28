@@ -480,6 +480,7 @@ function buildNovo(k,F,T,cor,qrSrc){
   entity.style.cssText='font-size:'+P(25)+'px;line-height:1.2;font-weight:700;color:#526174;margin-bottom:'+P(12)+'px';
   const listTitle=el('div');listTitle.textContent=$('listaTitulo').value.trim()||'CARGOS DISPONÍVEIS:';
   listTitle.style.cssText='font-size:'+P(40)+'px;line-height:1.15;font-weight:800;color:#087b45;margin-bottom:'+P(16)+'px';
+  if(logoURL&&!semLogo){const lg=el('img');lg.src=logoURL;lg.alt='Logo da empresa';lg.style.cssText='display:block;margin:0 auto '+P(12)+'px;max-width:'+P(300)+'px;max-height:'+P(130)+'px';card.append(lg)}
   if(entity.textContent)card.append(entity);
   card.append(listTitle);
   const rows=itens();
@@ -688,7 +689,7 @@ async function reconhecerEntidade(txt){
     if(i>=0&&(!melhor||i<melhor.i||(i===melhor.i&&x.n.length>melhor.n.length)))melhor={i,n:x.n}}
   return melhor&&melhor.n}
 function logoAuto(nome,antes){
-  const k=slugEmp(nome),n=++pedidoLogo;if(!k||designMode==='novo')return;
+  const k=slugEmp(nome),n=++pedidoLogo;if(!k)return;
   const por=(u,bg)=>{logoURL=u;logoBg=bg||'#fff';semLogo=false;$('semLogo').checked=false;$('logo').value='';render();save()};
   const d=repoLogos()[k];if(d){por(d.u,d.bg);return}
   if(k===slugEmp(antes))return;
@@ -1701,9 +1702,9 @@ function abrirGerador(mode){
     if(/^Ensino (?:M[ée]dio completo|secundário concluído)/i.test($('req').value.trim()))$('req').value='';
     if($('site').value.trim()==='mozcarreiras.blogspot.com')$('site').value='carreirasbrasil.blogspot.com'}
   $('newFields').hidden=mode!=='novo';
-  $('logo').closest('label').hidden=mode==='novo';
-  $('semLogo').closest('label').hidden=mode==='novo';
-  $('reset').hidden=mode==='novo';
+  $('logo').closest('label').hidden=false;
+  $('semLogo').closest('label').hidden=false;
+  $('reset').hidden=false;
   $('val').closest('label').hidden=false;
   $('etqBox').hidden=mode!=='novo';
   render();

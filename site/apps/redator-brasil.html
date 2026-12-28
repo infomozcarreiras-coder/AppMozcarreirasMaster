@@ -76,7 +76,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,s
   </div>
   <div class="card"><h2>Publicar no Blogger</h2>
     <input type="text" id="bid" inputmode="numeric" placeholder="ID do blog">
-    <div class="row"><a id="bgo" class="btn" href="https://www.blogger.com/" target="_blank" rel="noopener"><button class="main" type="button">Abrir novo post no Blogger</button></a></div>
+    <div class="row"><a id="bgo" class="btn" href="https://www.blogger.com/" target="_blank" rel="noopener"><button class="main" type="button">Abrir novo post no Blogger</button></a></div><label class="opt"><input type="checkbox" id="alg" checked> Anexar o logo da empresa</label><div class="cnt" id="lgm"></div><label class="opt"><input type="checkbox" id="pbd"> Enviar como rascunho</label><div class="row"><button class="main" type="button" id="pbl">Publicar no blog</button></div><div id="pbm" role="status"></div>
   </div>
 </div>
 <div class="card" id="hc"><h2>Histórico (últimos 50) <button type="button" id="hcl">Limpar</button></h2><div id="hl"></div><div class="row"><button type="button" id="hbk">Baixar cópia</button><button type="button" id="hrb">Restaurar cópia</button><input type="file" id="hrs" accept=".json,application/json" hidden></div></div>
@@ -516,6 +516,34 @@ function salvarRasc(){ls.set(DK,JSON.stringify({s:$("src").value,l:$("lnk").valu
 ["src","lnk","lks"].forEach(i=>$(i).addEventListener("input",()=>{clearTimeout(salvarRasc.t);salvarRasc.t=setTimeout(salvarRasc,400)}));
 try{const d=JSON.parse(ls.get(DK)||"null");if(d){$("src").value=d.s||"";$("lnk").value=d.l||"";$("lks").value=d.k||""}}catch(_){}
 
+const LOGOS=new Map();
+const chaveLogo=s=>NZ(s).join(" ").replace(/ (mocambique|moz|sa|lda|limitada)$/g,"");
+const tg=(m,k)=>{const x=String(m).split(",").map(z=>z.trim()).find(z=>z.includes("-")&&NZ(z.split("-")[0]).join("")===k);return x?x.slice(x.indexOf("-")+1):""};
+async function repositorio(){try{const r=await fetch('logos.json',{cache:'no-cache'}),j=r.ok?await r.json():[];return j.filter(x=>x&&typeof x.n==='string'&&!x.v&&typeof x.img==='string'&&x.img.startsWith('data:image/'))}catch(e){return[]}}
+function carregarLogos(){
+  try{const q=indexedDB.open("mz_logos",1);q.onupgradeneeded=()=>q.result.createObjectStore("l");
+  q.onsuccess=()=>{const db=q.result,a=db.transaction("l").objectStore("l").getAll();a.onsuccess=async()=>{const repo=await repositorio();
+    LOGOS.clear();db.close();let falta=0;const bons=[...new Map(repo.concat(a.result.filter(x=>x.img&&!x.v)).map(x=>[chaveLogo(x.n),x])).values()];
+    bons.forEach(x=>{falta++;const im=new Image();im.onload=()=>{const z=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*z));c.height=Math.max(1,Math.round(im.height*z));c.getContext("2d").drawImage(im,0,0,c.width,c.height);LOGOS.set(chaveLogo(x.n),{n:x.n,img:c.toDataURL("image/png")});if(!--falta)avisarLogo()};im.src=x.img});
+    if(!bons.length)avisarLogo()}}}catch(_){}
+}
+function logoDe(m,t){
+  const emp=tg(m,"empresa").replace(/-/g," ")||(String(t||"").match(/ (?:na|no|nas|nos) (.+) - [^-]+$/)||[])[1]||"";
+  return emp?LOGOS.get(chaveLogo(emp))||null:null;
+}
+function comLogo(h,m,t){
+  const l=$("alg").checked&&logoDe(m,t);if(!l)return h;
+  return '<p style="text-align: center;"><img src="'+l.img+'" alt="Logo: '+l.n.replace(/[&<>"]/g,"")+'" style="max-width: 220px; max-height: 160px; height: auto; background: #ffffff;"></p>\n'+h;
+}
+function avisarLogo(){
+  const e=$("lgm"),t=$("t").value;if(!e)return;const l=logoDe($("l").value,t);
+  e.textContent=!t?"":!$("alg").checked?"":l?"Logo anexado: "+l.n+".":"Sem logo confirmado para esta empresa. Adicione-o na página Logos.";
+}
+["l","t"].forEach(i=>$(i).addEventListener("input",avisarLogo));
+$("alg").addEventListener("change",()=>{avisarLogo();if(!$("pv").hidden)setView(true)});
+addEventListener("focus",carregarLogos);document.addEventListener("visibilitychange",carregarLogos);
+carregarLogos();
+
 const X=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&apos;").replace(/"/g,"&quot;");
 const cur=()=>({t:$("t").value.trim(),l:$("l").value.replace(/\s*,\s*/g,",").trim(),h:$("h").value});
 function xml(posts){
@@ -533,6 +561,75 @@ document.addEventListener("click",async e=>{
   const k=e.target.closest("[data-c]");if(!k)return;
   try{await navigator.clipboard.writeText($(k.dataset.c).value);const o=k.textContent;k.textContent="Copiado!";setTimeout(()=>k.textContent=o,1200)}catch(_){}
 });
+</script>
+<script>
+/* abre aqui a vaga escolhida em «Vagas recentes» */
+(function(){
+  function receber(){
+    let u="",t="";try{u=localStorage.getItem("br_abrir_link")||"";t=localStorage.getItem("br_abrir_texto")||"";localStorage.removeItem("br_abrir_link");localStorage.removeItem("br_abrir_texto")}catch(_){}
+    if(!u&&!t)return;
+    voltar.hidden=false;
+    if(t){
+      const s=document.getElementById("src");s.value=t;
+      document.getElementById("lnk").value="";document.getElementById("res").hidden=true;
+      s.dispatchEvent(new Event("input")); // guarda o rascunho
+      s.scrollTop=0;s.scrollIntoView({block:"start"});
+      // realça o campo quando a cortina sai
+      if(s.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)
+        s.animate([{boxShadow:"0 0 0 0 transparent"},{boxShadow:"0 0 0 4px #10b981",offset:.3},{boxShadow:"0 0 0 0 transparent"}],{duration:1100,delay:600});
+      return;
+    }
+    const c=document.getElementById("lnk");c.value=u;
+    document.getElementById("src").value="";document.getElementById("res").hidden=true;
+    document.getElementById("lkb").click();c.scrollIntoView({block:"center"});
+  }
+  const voltar=document.createElement("button");
+  voltar.type="button";voltar.textContent="← Voltar às vagas";voltar.hidden=true;voltar.style.marginBottom="10px";
+  voltar.onclick=()=>{if(parent!==window)parent.location.hash="vagasbr";else location.href="vagas-brasil.html"};
+  document.getElementById("src").before(voltar);
+  addEventListener("storage",e=>{if((e.key==="br_abrir_link"||e.key==="br_abrir_texto")&&e.newValue)receber()});
+  receber();
+})();
+</script><script src="https://accounts.google.com/gsi/client" async></script><script>
+/* publica directamente no Blogger com a conta Google (API v3) */
+(()=>{
+  const CLIENTE="117346227306-8ctsuc7omojs00es6u08vbsitp5a0ve5.apps.googleusercontent.com";
+  const el=i=>document.getElementById(i),b=el("pbl"),m=el("pbm");
+  let cliente=null,chave="",expira=0,ultimo="";
+  // o pedido de acesso tem de partir directamente do toque, senão o navegador bloqueia a janela
+  function entrar(){return new Promise((ok,no)=>{
+    if(chave&&Date.now()<expira)return ok(chave);
+    if(!window.google||!google.accounts)return no(new Error("O Google ainda não carregou. Verifique a internet e tente novamente."));
+    cliente=cliente||google.accounts.oauth2.initTokenClient({client_id:CLIENTE,scope:"https://www.googleapis.com/auth/blogger",callback:()=>{}});
+    cliente.callback=r=>{if(r.error)return no(new Error("Acesso não autorizado ("+r.error+")."));chave=r.access_token;expira=Date.now()+(r.expires_in-60)*1000;ok(chave)};
+    cliente.error_callback=e=>no(new Error(e.type==="popup_failed_to_open"?"O navegador bloqueou a janela do Google. Permita janelas pop-up.":"A janela do Google foi fechada."));
+    cliente.requestAccessToken();
+  })}
+  b.onclick=async()=>{
+    const titulo=el("t").value.trim(),html=el("h").value.trim(),blogue=el("bid").value.replace(/\D/g,""),rascunho=el("pbd").checked;
+    if(!titulo||!html){m.textContent="Gere um post primeiro.";return}
+    if(!blogue){m.textContent="Preencha o ID do blogue.";return}
+    const marca=blogue+rascunho+titulo+html;
+    if(marca===ultimo&&!confirm("Esta postagem já foi enviada. Enviar outra vez?"))return;
+    if(!rascunho&&!confirm("Publicar agora, visível para todos?"))return;
+    b.disabled=true;m.textContent="A ligar ao Google…";
+    try{
+      const t=await entrar();
+      m.textContent="A enviar…";
+      const r=await fetch("https://www.googleapis.com/blogger/v3/blogs/"+blogue+"/posts/?isDraft="+rascunho,{method:"POST",
+        headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},
+        body:JSON.stringify({kind:"blogger#post",title:titulo,content:comLogo(html,el("l").value,titulo),labels:el("l").value.split(",").map(x=>x.trim()).filter(Boolean)})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok){if(r.status===401)chave="";throw new Error("O Blogger recusou ("+r.status+"): "+((d.error&&d.error.message)||"erro desconhecido"))}
+      ultimo=marca;
+      m.textContent=rascunho?"Salvo como rascunho no Blogger. ":"Publicado. ";
+      const a=document.createElement("a");a.target="_blank";a.rel="noopener";
+      a.href=rascunho?"https://www.blogger.com/blog/posts/"+blogue:d.url;a.textContent=rascunho?"Abrir os rascunhos":"Ver a postagem";
+      m.append(a);
+    }catch(e){m.textContent=e.message||"Falhou a ligação. Tente de novo."}
+    b.disabled=false;
+  };
+})();
 </script>
 </body>
 </html>

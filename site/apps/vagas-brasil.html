@@ -1,0 +1,180 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vagas recentes</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--f:#f4f6fa;--c:#fff;--t:#0e1726;--a:#0b7a43;--l:#d5dce8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--f:#0a0f18;--c:#131b28;--t:#e8edf6;--a:#4cc38a;--l:#2b3546}}
+:root[data-theme=dark]{--f:#0a0f18;--c:#131b28;--t:#e8edf6;--a:#4cc38a;--l:#2b3546}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.4 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:0 14px 24px}
+header{position:sticky;top:0;background:var(--f);padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+input,select{font:inherit;padding:11px;min-width:0;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t)}
+input{grid-column:1/-1}
+details{border-bottom:1px solid var(--l)}
+summary{padding:15px 0;font-weight:700;cursor:pointer}
+a{display:block;color:var(--a);text-decoration:none}
+article{margin:0 0 8px;padding:12px;background:var(--c);border:1px solid var(--l);border-radius:8px}
+article a:first-child{font-weight:700}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;font-size:14px}
+dt{opacity:.7}dd{margin:0}
+details>a{padding:10px 0}
+button{font:inherit;font-weight:700;padding:10px 14px;margin:4px 8px 4px 0;border-radius:8px;border:1px solid var(--a);background:var(--c);color:var(--a)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+p{font-size:14px}
+</style></head><body><main>
+<header><input id="q" type="search" placeholder="Procurar vaga" aria-label="Procurar vaga">
+<select id="s" aria-label="Site"><option value="">Todos os sites</option></select>
+<select id="p" aria-label="Local"><option value="">Todos os locais</option></select></header>
+<div id="l">A carregar…</div>
+<details><summary>Procurar noutros sites</summary>
+<a href="https://portal.gupy.io/" target="_blank" rel="noopener">Gupy</a>
+<a href="https://br.indeed.com/" target="_blank" rel="noopener">Indeed</a>
+<a href="https://www.catho.com.br/vagas/" target="_blank" rel="noopener">Catho</a>
+<p>Nunca pague para se candidatar a uma vaga.</p>
+</details>
+<script>
+(function(){
+let sites=[];
+const $=i=>document.getElementById(i);
+const limpa=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+for(const x of ['Acre', 'Alagoas', 'Amapá', 'Amazonas', 'Bahia', 'Ceará', 'Distrito Federal', 'Espírito Santo', 'Goiás', 'Maranhão', 'Mato Grosso', 'Mato Grosso do Sul', 'Minas Gerais', 'Pará', 'Paraíba', 'Paraná', 'Pernambuco', 'Piauí', 'Rio de Janeiro', 'Rio Grande do Norte', 'Rio Grande do Sul', 'Rondônia', 'Roraima', 'Santa Catarina', 'São Paulo', 'Sergipe', 'Tocantins', 'Remoto'])$("p").add(new Option(x));
+function el(tag,texto,url){const e=document.createElement(tag);e.textContent=texto;if(url&&/^https?:/.test(url)){e.href=url;e.target="_blank";e.rel="noopener"}return e}
+// Aceita AAAA-MM-DD (com ou sem hora) e DD/MM/AAAA; devolve null se não houver data válida
+function data(t){
+  t=String(t||"");let m=t.match(/^(\d{4})-(\d{2})-(\d{2})/),a,me,di;
+  if(m)[,a,me,di]=m;else{m=t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);if(!m)return null;[,di,me,a]=m}
+  const d=new Date(+a,me-1,+di);return d.getDate()===+di&&d.getMonth()===me-1?d:null;
+}
+const fmt=d=>d?d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}):"Não indicada";
+// 1) cópia imediata, ainda dentro do toque; 2) API da área de transferência
+function copiarJa(texto){
+  const t=document.createElement("textarea");
+  t.value=texto;t.readOnly=true;t.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";
+  let escrito=false;
+  const aoCopiar=e=>{if(e.clipboardData){e.clipboardData.setData("text/plain",texto);e.preventDefault();escrito=true}};
+  document.body.append(t);
+  try{
+    t.focus({preventScroll:true});t.select();t.setSelectionRange(0,texto.length);
+    document.addEventListener("copy",aoCopiar);
+    return document.execCommand("copy")&&escrito;
+  }catch(_){return false}
+  finally{document.removeEventListener("copy",aoCopiar);t.remove()}
+}
+async function copiar(texto){
+  if(copiarJa(texto))return true;
+  try{await navigator.clipboard.writeText(texto);return true}catch(_){return false}
+}
+// se o telemóvel bloquear as duas formas, mostra o texto já seleccionado para copiar à mão
+function copiaManual(botaoCopiar,texto){
+  let t=botaoCopiar.parentNode.querySelector("textarea");
+  if(!t){
+    t=document.createElement("textarea");t.readOnly=true;t.value=texto;t.rows=12;
+    t.style.cssText="box-sizing:border-box;width:100%;font:inherit;font-size:16px";
+    botaoCopiar.after(t);
+  }
+  t.focus();t.select();t.setSelectionRange(0,texto.length);
+}
+function botao(texto,accao){
+  const x=document.createElement("button");x.type="button";x.textContent=texto;x.onclick=accao;return x;
+}
+// cortina suave com o visto; a troca de ecrã acontece por trás dela
+function transicao(mensagem,trocar){
+  let w=window;try{if(parent!==window&&parent.document.body)w=parent}catch(_){}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||!document.body.animate){trocar();return}
+  const d=w.document,estilo=getComputedStyle(document.body),verde=getComputedStyle(document.documentElement).getPropertyValue("--a");
+  const fundo=d.createElement("div"),visto=d.createElement("div"),texto=d.createElement("div");
+  fundo.setAttribute("role","status");
+  fundo.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font:600 17px/1.4 system-ui,sans-serif;background:"+estilo.backgroundColor+";color:"+estilo.color;
+  visto.textContent="✓";
+  visto.style.cssText="width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:38px;color:#fff;background:"+verde;
+  texto.textContent=mensagem;fundo.append(visto,texto);d.body.append(fundo);
+  const curva="cubic-bezier(.2,.8,.2,1)";
+  fundo.animate([{opacity:0},{opacity:1}],{duration:220,easing:"ease-out"});
+  visto.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1.12)",opacity:1,offset:.7},{transform:"scale(1)",opacity:1}],{duration:420,easing:curva});
+  texto.animate([{transform:"translateY(10px)",opacity:0},{transform:"none",opacity:1}],{duration:380,delay:80,easing:curva,fill:"backwards"});
+  w.setTimeout(trocar,450);
+  w.setTimeout(()=>{
+    const fim=fundo.animate([{opacity:1},{opacity:0}],{duration:380,easing:"ease-in-out",fill:"forwards"});
+    fim.onfinish=()=>fundo.remove();
+  },800);
+}
+// passa a vaga ao Redator Brasil e muda de ecrã
+function abrirRedator(chave,valor,mensagem){
+  try{localStorage.setItem(chave,valor)}catch(_){return false}
+  transicao(mensagem,()=>{
+    let botaoApp=null;
+    try{if(parent!==window)botaoApp=parent.document.querySelector('[data-go="redatorbr"]')}catch(_){}
+    if(botaoApp)botaoApp.click();            // usa a navegação da própria app
+    else location.href="redator-brasil.html"; // página aberta sozinha
+  });
+  return true;
+}
+function cartao(v){
+  const c=document.createElement("article"),a=el("a",v.titulo,v.link),dl=document.createElement("dl");
+  dl.append(el("dt","Publicada em"),el("dd",fmt(v.pub)),el("dt","Válida até"),el("dd",fmt(v.val)));
+  c.append(a,dl);
+  const of=v.candidatura;
+  if(of&&of.includes("@")&&!/^https?:/.test(of))c.append(el("p","Candidatura por e-mail: "+of));
+  else if(of)c.append(el("a","Candidatura oficial",of));
+  else if(v.conteudo&&v.conteudo.includes("link oficial de candidatura não encontrado"))c.append(el("p","Link oficial não encontrado. Confirme no site da entidade."));
+  if(!a.href)return c;
+  const caixa=document.createElement("div");caixa.hidden=true;
+  // com texto recolhido copia só o anúncio (já inclui o link de candidatura)
+  const tudo=(v.conteudo||v.titulo+"\n\n"+v.link)+"\n\nVálida até: "+fmt(v.val);
+  const rotulo=v.conteudo?"Copiar e reescrever":"Copiar link e abrir no Redator";
+  const b=botao(rotulo,async()=>{
+      const ok=await copiar(tudo);
+    const aviso=ok?"Copiado. A abrir o Redator…":"A abrir o Redator…";
+    // com texto, preenche o campo do Redator; sem texto, o Redator extrai a partir do link
+    if(v.conteudo?abrirRedator("br_abrir_texto",tudo,aviso):abrirRedator("br_abrir_link",v.link,"A abrir o Redator…")){
+      b.textContent=ok?"Conteúdo copiado":rotulo;
+      setTimeout(()=>b.textContent=rotulo,2500);
+    }else if(!ok){
+      b.textContent="Toque e segure no texto para copiar";
+      copiaManual(b,tudo);
+    }
+  });
+  caixa.append(b,v.conteudo?el("pre",v.conteudo):el("p","O texto completo desta vaga não foi recolhido. Abra a página original."));
+  caixa.append(el("a","Ver a página original",v.link));
+  // tocar no título abre ou fecha o conteúdo
+  a.onclick=e=>{e.preventDefault();caixa.hidden=!caixa.hidden};
+  c.append(caixa);
+  return c;
+}
+function mostrar(){
+  const q=limpa($("q").value),p=limpa($("p").value),filtro=q||p,nos=[];
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  for(const s of sites){
+    if($("s").value&&s.nome!==$("s").value)continue;
+    const vagas=s.vagas.filter(v=>limpa(v.titulo).includes(q)&&limpa(v.titulo).includes(p))
+      .map(v=>({...v,pub:data(v.publicado),val:data(v.validade)}))
+      // só prazos ainda válidos (o próprio dia conta); sem data de validade não aparece
+      .filter(v=>!v.val||v.val>=hoje)
+      // a mais recente no topo
+      .sort((x,y)=>(y.pub||0)-(x.pub||0));
+    if(!vagas.length)continue;
+    const d=document.createElement("details");d.open=!!(filtro||$("s").value);
+    d.append(el("summary",`${s.nome} (${vagas.length})`));
+    if(s.actualizado)d.append(el("p","Recolhido em "+new Date(s.actualizado).toLocaleString("pt-BR")));
+    d.append(...vagas.map(cartao),el("a","Abrir o site",s.url));
+    nos.push(d);
+  }
+  $("l").replaceChildren(...nos);
+  if(!nos.length)$("l").textContent=sites.length?"Nenhuma vaga com prazo válido.":"Ainda não há vagas. Corra a actualização no separador Actions do GitHub.";
+}
+let anterior="";
+function carregar(){
+  fetch("../vagas-brasil.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    // não redesenha sem novidades, nem enquanto se lê uma vaga
+    if(t===anterior||document.querySelector("article>div:not([hidden])"))return;
+    sites=JSON.parse(t).sites;anterior=t;
+    const escolhido=$("s").value;
+    $("s").length=1;for(const s of sites)$("s").add(new Option(s.nome));
+    $("s").value=escolhido;mostrar();
+  }).catch(()=>{if(!anterior)$("l").textContent="Não foi possível carregar as vagas. Verifique a ligação e a actualização no GitHub."});
+}
+for(const i of ["q","s","p"])$(i).oninput=mostrar;
+carregar();
+setInterval(carregar,5*60*1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregar()});
+})();
+</script></main></body></html>
