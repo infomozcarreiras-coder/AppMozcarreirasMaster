@@ -94,7 +94,7 @@ marcadores: uma única linha separada por vírgulas SEM espaço antes ou depois 
 - Localização: nome do Estado por extenso (ex.: São Paulo, Rio de Janeiro, Minas Gerais, Bahia), cidade-[Nome da Cidade] (ou Brasil se for nacional)
 - Empresa e cargo: empresa-[Nome da Empresa], cargo-[Nome do Cargo]
 - Regime/modalidade: CLT, PJ, Tempo Integral, Part-Time, Estágio, Jovem Aprendiz, Trainee, Remoto, Híbrido, Temporário
-- Extras (só se houver na fonte): salario-[Valor], vagas-[Número], Elegível PCD (use exatamente esta grafia quando a vaga for para pessoas com deficiência), expira-[DD-MM-AAAA], verificada
+- Extras (só se houver na fonte): salario-[Valor], vagas-[Número], Elegível-PCD (use exatamente esta grafia quando a vaga for para pessoas com deficiência), expira-[DD-MM-AAAA], verificada
 - A linha inteira deve ter no máximo 200 caracteres. Se passar, priorize os obrigatórios.
 
 beneficios: lista com TODOS os benefícios da fonte, um por item, sem resumir (lista vazia se não houver). Não os coloque nos marcadores nem no html.
@@ -132,6 +132,7 @@ Regras de ouro:
 - Inclua o bloco "Documentos necessários" apenas se a vaga exigir documentos específicos.
 - Omita o parágrafo de prazo ou de etapas se a fonte não informar.
 - Se a candidatura for por e-mail, adapte a instrução (ex.: "envie seu currículo para o e-mail abaixo") e use mailto no link.
+- Se a fonte terminar com o bloco "Candidatura:", use exatamente esse link ou e-mail no link final.
 - Se não houver link ou e-mail de candidatura na fonte, não invente um: deixe o parágrafo do link fora.`;
 const EXTRA=`Regras adicionais:
 - Endereço físico (OBRIGATÓRIO quando a fonte o informar: rua, avenida, número, bairro, CEP ou local de trabalho/entrega de currículo): inclua, antes de "Como se candidatar", o bloco <h2>Endereço</h2> com <p>[endereço completo, exatamente como na fonte]</p>, mesmo que a cidade já esteja nos marcadores. Se a fonte não informar endereço, omita o bloco e não invente.
@@ -163,7 +164,7 @@ const EX=[
  avisos:[]}},
 {entrada:"Vaga exclusiva para pessoas com deficiência (PCD). Assistente de Atendimento na Clínica Vida Plena, São José dos Campos/SP. Contratação CLT. Atividades: atendimento aos pacientes, apoio à recepção e agendamento de consultas. Exige ensino médio completo e boa comunicação. Enviar currículo para vagas@vidaplena.com.br",
  saida:{titulo:"Assistente de Atendimento",
- marcadores:"Vagas,São Paulo,cidade-São José dos Campos,empresa-Clínica Vida Plena,cargo-Assistente de Atendimento,CLT,Elegível PCD",
+ marcadores:"Vagas,São Paulo,cidade-São José dos Campos,empresa-Clínica Vida Plena,cargo-Assistente de Atendimento,CLT,Elegível-PCD",
  html:'<p>Profissionais com deficiência têm uma oportunidade exclusiva como <b>Assistente de Atendimento</b> na <b>Clínica Vida Plena</b>.</p>\n\n<h2>Responsabilidades e atribuições</h2>\n<ul>\n  <li>Atender os pacientes;</li>\n  <li>Dar apoio à recepção;</li>\n  <li>Agendar consultas;</li>\n</ul>\n\n<h2>Requisitos</h2>\n<ul>\n  <li>Ser pessoa com deficiência (PCD);</li>\n  <li>Ter ensino médio completo;</li>\n  <li>Ter boa comunicação;</li>\n</ul>\n\n<h2>Como se candidatar</h2>\n<p>Para participar, envie seu currículo para o e-mail abaixo.</p>\n<p><a href="mailto:vagas@vidaplena.com.br" target="_blank" rel="noopener">Clique aqui e candidate-se à vaga de Assistente de Atendimento</a></p>',
  avisos:["A fonte não informa o prazo de inscrição.","A fonte não informa o salário."]}}
 ];
@@ -273,12 +274,48 @@ async function viaProxy(u){
   const el=d.querySelector(".post-body,article,main")||d.body;
   return (tit?"TÍTULO ORIGINAL: "+tit+"\n":"")+(el.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
 }
+/* procura o formulário ou e-mail oficial entre os links reais da página */
+const FORM=/forms\.gle|docs\.google\.com\/forms|forms\.(office|cloud\.microsoft)|typeform\.|jotform\.|gupy\.io|kenoby\.|solides\.|pandape\.|abler\.|recrut\.ai|greenhouse\.io|lever\.co|myworkdayjobs|successfactors|taleo\.net|vagas\.com\.br\/vagas\//i;
+const SOCIAL=/(wa\.me|whatsapp\.com|t\.me\/|telegram\.|facebook\.com|instagram\.com|twitter\.com|x\.com\/|youtube\.com|tiktok\.com|linkedin\.com\/(share|company)|sharer|\/search\/label\/)/i;
+const PEDE=/candidat|inscri|inscrev|formul[aá]rio|curr[ií]culo|apply|cadastr/i;
+function escolher(links,pagina){
+  let melhor="",top=0;
+  for(const {href,txt} of links){
+    let u;try{u=new URL(href,pagina)}catch(_){continue}
+    const h=u.href;
+    if(!/^(https?|mailto):$/.test(u.protocol)||SOCIAL.test(h)||h.split("#")[0]===pagina.split("#")[0])continue;
+    const pede=PEDE.test(txt),mail=u.protocol==="mailto:";
+    let n=FORM.test(h)?10:0;
+    if(mail){if(!u.pathname.includes("@"))continue;n=pede?8:3}
+    else{if(pede)n+=5;if(n&&u.host!==new URL(pagina).host)n+=1}
+    if(n>top){top=n;melhor=h}
+  }
+  return melhor;
+}
+async function linksDe(u){
+  const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u),{signal:AbortSignal.timeout(15000)});
+  if(!r.ok)return[];
+  const d=new DOMParser().parseFromString(await r.text(),"text/html");
+  d.querySelectorAll("nav,footer,header").forEach(n=>n.remove());
+  return [...(d.querySelector(".post-body,article,main")||d.body).querySelectorAll("a[href]")].map(a=>({href:a.getAttribute("href"),txt:a.textContent}));
+}
+async function candidaturaOficial(u){
+  try{
+    let c=escolher(await linksDe(u),u);
+    // se o botão leva a uma página intermédia, procura o formulário nela
+    if(/^https?:/i.test(c)&&!FORM.test(c)){const d=escolher(await linksDe(c),c);if(FORM.test(d))c=d}
+    return c;
+  }catch(_){return""}
+}
 async function extrairLink(u){
-  const t=await lerLink(u);
+  u=String(u||"").trim();
+  const t=await lerLink(u),c=await candidaturaOficial(u);
+  if(c)return t+"\n\nCandidatura:\n"+c.replace(/^mailto:/i,"").replace(/\?.*$/,m=>c.startsWith("mailto:")?"":m);
   return /[\w.+-]+@[\w-]+\.\w|Candidatura:/.test(t)?t:t+"\n\nCandidatura:\n"+u;
 }
 /* nenhum post sai sem link ou e-mail de candidatura */
 function garantirCandidatura(r,src,temFoto,pagina){
+  r.fonte=String(src||"");
   const limpo=x=>x.replace(/&amp;/g,"&").replace(/^mailto:/i,"").replace(/[?#].*$|\/+$/g,"").toLowerCase();
   const S=String(src||"").toLowerCase(),html=String(r.html||"");
   const valido=u=>/^(mailto:[^@\s]+@[^@\s]+\.\w+|https?:\/\/[^\s]+\.[^\s]+)/i.test(u)&&(temFoto||S.includes(limpo(u)));
@@ -304,7 +341,7 @@ async function lerLink(u){
 }
 $("lkb").onclick=async()=>{
   const m=$("msg"),b=$("lkb"),o=b.textContent;m.textContent="";b.disabled=true;b.textContent="Lendo...";
-  try{$("src").value=await extrairLink($("lnk").value);salvarRasc()}catch(e){m.textContent=emsg(e,"Não foi possível ler o link.")}
+  try{$("src").value=await extrairLink($("lnk").value);salvarRasc();if($("src").value.endsWith("Candidatura:\n"+$("lnk").value.trim()))m.textContent="Não encontrei o formulário ou e-mail oficial; ficou o link da página. Confira antes de publicar."}catch(e){m.textContent=emsg(e,"Não foi possível ler o link.")}
   b.disabled=false;b.textContent=o;
 };
 
@@ -385,7 +422,7 @@ $("hcl").onclick=()=>{ls.set(HK,"[]");renderHist()};renderHist();
 function mudancas(a,b){const L=x=>(String(x.titulo||"")+"\n"+String(x.marcadores||"")+"\n"+String(x.html||"").replace(/<\/(p|li|h[1-6])>/gi,"\n").replace(/<[^>]+>/g,"")).split("\n").map(z=>z.trim()).filter(Boolean),A=L(a),B=L(b),sa=new Set(A),sb=new Set(B);return{del:A.filter(z=>!sb.has(z)),add:B.filter(z=>!sa.has(z))}}
 
 const UF={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
-const CAN={};["Vagas","Brasil","CLT","PJ","Tempo Integral","Part-Time","Estágio","Jovem Aprendiz","Trainee","Remoto","Híbrido","Temporário","Elegível PCD","verificada",...Object.values(UF)].forEach(x=>CAN[NZ(x).join(" ")]=x);CAN["pcd"]="Elegível PCD";CAN["pessoa com deficiencia"]="Elegível PCD";CAN["pessoas com deficiencia"]="Elegível PCD";
+const CAN={};["Vagas","Brasil","CLT","PJ","Tempo Integral","Part-Time","Estágio","Jovem Aprendiz","Trainee","Remoto","Híbrido","Temporário","Elegível-PCD","verificada",...Object.values(UF)].forEach(x=>CAN[NZ(x).join(" ")]=x);CAN["pcd"]="Elegível-PCD";CAN["pessoa com deficiencia"]="Elegível-PCD";CAN["pessoas com deficiencia"]="Elegível-PCD";
 function padronizar(m,w){
   const out=[],seen=new Set();
   m.split(",").forEach(x=>{
@@ -463,13 +500,18 @@ function soTitulo(t,m){
   extras.forEach(e=>{const x=n(v);for(const s of [" em "+e," na "+e," no "+e]){const k=x.indexOf(s);if(k>0&&!cargos.includes(x)){v=v.slice(0,k);break}}});
   return v.trim()||String(t||"").trim();
 }
+function aceitaPCD(t){
+  return String(t||"").split(/[.;!?\n]+/).some(f=>/\bPc?Ds?\b|pessoas? com defici[eê]ncia/i.test(f)&&!/\b(n[aã]o|exceto|menos)\b/i.test(f));
+}
 function validar(r){
   const w=[];
   let m=String(r.marcadores||"").replace(/\s*,\s*/g,",").replace(/^,+|,+$/g,"");
   m=padronizar(m,w);
+  // Elegível-PCD: entra quando a fonte diz que a vaga aceita PCD
+  if(aceitaPCD(r.fonte)){const it=m.split(",").filter(x=>x!=="Elegível-PCD");it.splice(Math.min(5,it.length),0,"Elegível-PCD");m=it.join(",")}
   // benefícios: todos nas etiquetas quando cabem; senão, secção com todos e os essenciais curtos também nas etiquetas
   m=m.split(",").filter(x=>!/^benef[ií]cios-/i.test(x)).join(",");
-  if(m.length>200){const it=m.split(",");while(it.join(",").length>200&&it.length>5){let i=it.length-1;while(i>0&&/^vagas-/.test(it[i]))i--;it.splice(i,1)}m=it.join(",");w.push("Os marcadores passavam de 200 caracteres e foram reduzidos. Confira o que saiu.")}
+  if(m.length>200){const it=m.split(",");while(it.join(",").length>200&&it.length>5){let i=it.length-1;while(i>0&&/^(vagas-|Elegível-PCD$)/.test(it[i]))i--;it.splice(i,1)}m=it.join(",");w.push("Os marcadores passavam de 200 caracteres e foram reduzidos. Confira o que saiu.")}
   const bn=(r.beneficios||[]).map(x=>String(x).trim().replace(/[;.]+$/,"")).filter(Boolean);
   let secao="";
   if(bn.length){
