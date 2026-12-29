@@ -17,25 +17,25 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2841675/auxiliar-comercial"
     },
     {
-     "titulo": "Estagiário Financeiro Administrativo",
-     "link": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo",
+     "titulo": "Estágio Administrativo - Cotia/SP",
+     "link": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo"
+     "candidatura": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp"
+    },
+    {
+     "titulo": "Estagio Administrativo - Maringá",
+     "link": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa"
     },
     {
      "titulo": "Auxiliar de Logística - Cajamar",
      "link": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar",
      "recolhida": "2026-12-29",
      "candidatura": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
-    },
-    {
-     "titulo": "Auxiliar de Logística Shopee - Vaga Efetiva",
-     "link": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva"
     }
    ],
-   "actualizado": "2026-12-29T18:51:28.464Z"
+   "actualizado": "2026-12-29T18:57:06.388Z"
   },
   {
    "nome": "InfoJobs",
@@ -186,18 +186,39 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-tecnico-campo-lapa-em-sao-paulo__12336420.aspx"
     }
    ],
-   "actualizado": "2026-12-29T18:51:30.019Z"
+   "actualizado": "2026-12-29T18:57:07.630Z"
   },
   {
    "nome": "Empregos.com.br",
    "url": "https://www.empregos.com.br/vagas",
    "vagas": [
     {
-     "titulo": "Auxiliar de servicos gerais em botucatu sp",
-     "link": "https://www.empregos.com.br/vaga/12119731/auxiliar-de-servicos-gerais-em-botucatu-sp",
-     "publicado": "2026-12-29",
+     "titulo": "Estagio em saude bucal asb em fortaleza ce",
+     "link": "https://www.empregos.com.br/vaga/11674786/estagio-em-saude-bucal-asb-em-fortaleza-ce",
+     "publicado": "2026-12-28",
+     "recolhida": "2026-12-28",
+     "candidatura": "https://www.empregos.com.br/vaga/11674786/estagio-em-saude-bucal-asb-em-fortaleza-ce"
+    },
+    {
+     "titulo": "Operador de telemarketing em aracaju se",
+     "link": "https://www.empregos.com.br/vaga/12119716/operador-de-telemarketing-em-aracaju-se",
+     "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119731/auxiliar-de-servicos-gerais-em-botucatu-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12119716/operador-de-telemarketing-em-aracaju-se"
+    },
+    {
+     "titulo": "Assistente de faturamento em sao jose do rio preto sp",
+     "link": "https://www.empregos.com.br/vaga/12119715/assistente-de-faturamento-em-sao-jose-do-rio-preto-sp",
+     "publicado": "2026-12-28",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://www.empregos.com.br/vaga/12119715/assistente-de-faturamento-em-sao-jose-do-rio-preto-sp"
+    },
+    {
+     "titulo": "Atendente em sao paulo sp",
+     "link": "https://www.empregos.com.br/vaga/12119713/atendente-em-sao-paulo-sp",
+     "publicado": "2026-12-28",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://www.empregos.com.br/vaga/12119713/atendente-em-sao-paulo-sp"
     },
     {
      "titulo": "Chefe de confeitaria em brasilia df",
@@ -207,133 +228,112 @@
      "candidatura": "https://www.empregos.com.br/vaga/12119711/chefe-de-confeitaria-em-brasilia-df"
     },
     {
-     "titulo": "Estagio em saude bucal asb em fortaleza ce",
-     "link": "https://www.empregos.com.br/vaga/11674786/estagio-em-saude-bucal-asb-em-fortaleza-ce",
-     "publicado": "2026-12-28",
-     "recolhida": "2026-12-28",
-     "candidatura": "https://www.empregos.com.br/vaga/11674786/estagio-em-saude-bucal-asb-em-fortaleza-ce"
-    },
-    {
-     "titulo": "Auxiliar de unidade em sao paulo sp",
-     "link": "https://www.empregos.com.br/vaga/12119742/auxiliar-de-unidade-em-sao-paulo-sp",
+     "titulo": "Vigilante em  rs",
+     "link": "https://www.empregos.com.br/vaga/12119710/vigilante-em--rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119742/auxiliar-de-unidade-em-sao-paulo-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12119710/vigilante-em--rs"
     },
     {
-     "titulo": "Promotora de vendas clt intermitente altamira pa em belem pa",
-     "link": "https://www.empregos.com.br/vaga/12119741/promotora-de-vendas-clt-intermitente-altamira-pa-em-belem-pa",
+     "titulo": "Auxiliar de cozinha pia em brasilia df",
+     "link": "https://www.empregos.com.br/vaga/12119708/auxiliar-de-cozinha-pia-em-brasilia-df",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119741/promotora-de-vendas-clt-intermitente-altamira-pa-em-belem-pa"
+     "candidatura": "https://www.empregos.com.br/vaga/12119708/auxiliar-de-cozinha-pia-em-brasilia-df"
     },
     {
-     "titulo": "Promotora de vendas clt intermitente maraba pa em belem pa",
-     "link": "https://www.empregos.com.br/vaga/12119737/promotora-de-vendas-clt-intermitente-maraba-pa-em-belem-pa",
+     "titulo": "Analista de servicos corporativos em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12119707/analista-de-servicos-corporativos-em-belo-horizonte-mg",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119737/promotora-de-vendas-clt-intermitente-maraba-pa-em-belem-pa"
+     "candidatura": "https://www.empregos.com.br/vaga/12119707/analista-de-servicos-corporativos-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Tecnico em informatica em itajai sc",
-     "link": "https://www.empregos.com.br/vaga/12119736/tecnico-em-informatica-em-itajai-sc",
+     "titulo": "Oper equipamentos iii em recife pe",
+     "link": "https://www.empregos.com.br/vaga/12119705/oper-equipamentos-iii-em-recife-pe",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119736/tecnico-em-informatica-em-itajai-sc"
+     "candidatura": "https://www.empregos.com.br/vaga/12119705/oper-equipamentos-iii-em-recife-pe"
     },
     {
-     "titulo": "Recepcionista comercial em vila velha es",
-     "link": "https://www.empregos.com.br/vaga/12119734/recepcionista-comercial-em-vila-velha-es",
+     "titulo": "Analista de comunicacao junior em cafelandia rj",
+     "link": "https://www.empregos.com.br/vaga/12119704/analista-de-comunicacao-junior-em-cafelandia-rj",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119734/recepcionista-comercial-em-vila-velha-es"
+     "candidatura": "https://www.empregos.com.br/vaga/12119704/analista-de-comunicacao-junior-em-cafelandia-rj"
     },
     {
-     "titulo": "Atendente de loja em araguainha mt",
-     "link": "https://www.empregos.com.br/vaga/12119732/atendente-de-loja-em-araguainha-mt",
+     "titulo": "Atendente comercial em fortaleza ce",
+     "link": "https://www.empregos.com.br/vaga/12119703/atendente-comercial-em-fortaleza-ce",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119732/atendente-de-loja-em-araguainha-mt"
+     "candidatura": "https://www.empregos.com.br/vaga/12119703/atendente-comercial-em-fortaleza-ce"
     },
     {
-     "titulo": "Promotora de vendas clt intermitente santarem pa em belem pa",
-     "link": "https://www.empregos.com.br/vaga/12119730/promotora-de-vendas-clt-intermitente-santarem-pa-em-belem-pa",
+     "titulo": "Vigilante em nova santa rita rs",
+     "link": "https://www.empregos.com.br/vaga/12119702/vigilante-em-nova-santa-rita-rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119730/promotora-de-vendas-clt-intermitente-santarem-pa-em-belem-pa"
+     "candidatura": "https://www.empregos.com.br/vaga/12119702/vigilante-em-nova-santa-rita-rs"
     },
     {
-     "titulo": "Psicologoa piraquara pr em piraquara pr",
-     "link": "https://www.empregos.com.br/vaga/12119729/psicologoa-piraquara-pr-em-piraquara-pr",
+     "titulo": "Auxiliar de cozinha em brasilia df",
+     "link": "https://www.empregos.com.br/vaga/12119701/auxiliar-de-cozinha-em-brasilia-df",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119729/psicologoa-piraquara-pr-em-piraquara-pr"
+     "candidatura": "https://www.empregos.com.br/vaga/12119701/auxiliar-de-cozinha-em-brasilia-df"
     },
     {
-     "titulo": "Auxiliar de limpeza em sao paulo sp",
-     "link": "https://www.empregos.com.br/vaga/12119728/auxiliar-de-limpeza-em-sao-paulo-sp",
+     "titulo": "Auxiliar servicos patrimoniais em porto alegre rs",
+     "link": "https://www.empregos.com.br/vaga/12119700/auxiliar-servicos-patrimoniais-em-porto-alegre-rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119728/auxiliar-de-limpeza-em-sao-paulo-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12119700/auxiliar-servicos-patrimoniais-em-porto-alegre-rs"
     },
     {
-     "titulo": "Promotora de vendas clt intermitente castanhal pa em castanhal pa",
-     "link": "https://www.empregos.com.br/vaga/12119727/promotora-de-vendas-clt-intermitente-castanhal-pa-em-castanhal-pa",
+     "titulo": "Cozinheiro em brasilia df",
+     "link": "https://www.empregos.com.br/vaga/12119699/cozinheiro-em-brasilia-df",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119727/promotora-de-vendas-clt-intermitente-castanhal-pa-em-castanhal-pa"
+     "candidatura": "https://www.empregos.com.br/vaga/12119699/cozinheiro-em-brasilia-df"
     },
     {
-     "titulo": "Auxiliar de servicos gerais em botucatu sp",
-     "link": "https://www.empregos.com.br/vaga/12119726/auxiliar-de-servicos-gerais-em-botucatu-sp",
+     "titulo": "Auxiliar de servicos patrimoniais em porto alegre rs",
+     "link": "https://www.empregos.com.br/vaga/12119698/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119726/auxiliar-de-servicos-gerais-em-botucatu-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12119698/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
     },
     {
-     "titulo": "Bringel medical medico ultrassonografista santarempa em santarem pa",
-     "link": "https://www.empregos.com.br/vaga/12119725/bringel-medical-medico-ultrassonografista-santarempa-em-santarem-pa",
+     "titulo": "Analista de marketing em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12119697/analista-de-marketing-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119725/bringel-medical-medico-ultrassonografista-santarempa-em-santarem-pa"
+     "candidatura": "https://www.empregos.com.br/vaga/12119697/analista-de-marketing-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Operadora de seguranca alimentar 123248 em juiz de fora mg",
-     "link": "https://www.empregos.com.br/vaga/12119724/operadora-de-seguranca-alimentar-123248-em-juiz-de-fora-mg",
+     "titulo": "Auxiliar de servicos patrimoniais em porto alegre rs",
+     "link": "https://www.empregos.com.br/vaga/12119696/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119724/operadora-de-seguranca-alimentar-123248-em-juiz-de-fora-mg"
+     "candidatura": "https://www.empregos.com.br/vaga/12119696/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
     },
     {
-     "titulo": "Operadora de pedagio 123247 em santo antonio da patrulha rs",
-     "link": "https://www.empregos.com.br/vaga/12119723/operadora-de-pedagio-123247-em-santo-antonio-da-patrulha-rs",
+     "titulo": "Vendedor em sao paulo sp",
+     "link": "https://www.empregos.com.br/vaga/12119695/vendedor-em-sao-paulo-sp",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119723/operadora-de-pedagio-123247-em-santo-antonio-da-patrulha-rs"
+     "candidatura": "https://www.empregos.com.br/vaga/12119695/vendedor-em-sao-paulo-sp"
     },
     {
-     "titulo": "Consultor de vendas em aracaju se",
-     "link": "https://www.empregos.com.br/vaga/12119722/consultor-de-vendas-em-aracaju-se",
+     "titulo": "Auxiliar de servicos patrimoniais em porto alegre rs",
+     "link": "https://www.empregos.com.br/vaga/12119694/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs",
      "publicado": "2026-12-28",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119722/consultor-de-vendas-em-aracaju-se"
-    },
-    {
-     "titulo": "Atendente 12x36 em brasilia df",
-     "link": "https://www.empregos.com.br/vaga/12119721/atendente-12x36-em-brasilia-df",
-     "publicado": "2026-12-28",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119721/atendente-12x36-em-brasilia-df"
-    },
-    {
-     "titulo": "Analista de gestao de pessoas maringapr em maringa pr",
-     "link": "https://www.empregos.com.br/vaga/12119720/analista-de-gestao-de-pessoas-maringapr-em-maringa-pr",
-     "publicado": "2026-12-28",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://www.empregos.com.br/vaga/12119720/analista-de-gestao-de-pessoas-maringapr-em-maringa-pr"
+     "candidatura": "https://www.empregos.com.br/vaga/12119694/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
     }
    ],
-   "actualizado": "2026-12-29T18:51:33.108Z"
+   "actualizado": "2026-12-29T18:57:11.894Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -351,6 +351,46 @@
    "nome": "RioVagas",
    "url": "https://riovagas.com.br/",
    "vagas": [
+    {
+     "titulo": "Coordenador(a) de Turno – Rede de Restaurantes Fast Food – R$ 2.374,00 – Park Shopping Campo Grande – 6 vagas",
+     "link": "https://riovagas.com.br/riovagas/coordenador-de-turno-rede-de-restaurantes-fastfood-r-2-37400-park-shopping-campo-grande-6-vagas/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/coordenador-de-turno-rede-de-restaurantes-fastfood-r-2-37400-park-shopping-campo-grande-6-vagas/"
+    },
+    {
+     "titulo": "Coordenador(a) de Turno – Rede de Restaurantes Fast Food – R$ 2.374,00 – Barra da Tijuca – 4 vagas",
+     "link": "https://riovagas.com.br/riovagas/coordenador-de-turno-rede-de-restaurante-fast-food-r-2-37400-barra-da-tijuca-4-vagas/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/coordenador-de-turno-rede-de-restaurante-fast-food-r-2-37400-barra-da-tijuca-4-vagas/"
+    },
+    {
+     "titulo": "Atendente de Lanchonete – Restaurante Fast Food – R$ 1.639,00 – Barra da Tijuca – 15 vagas – Sem Experiência",
+     "link": "https://riovagas.com.br/riovagas/atendente-de-lanchonete-restaurante-fast-food-r-1-63900-barra-da-tijucabarra-shopping-15-vagas-sem-experiencia/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/atendente-de-lanchonete-restaurante-fast-food-r-1-63900-barra-da-tijucabarra-shopping-15-vagas-sem-experiencia/"
+    },
+    {
+     "titulo": "Empregada Doméstica – Domicílio Familiar – R$ 2.500,00 – Duque de Caxias",
+     "link": "https://riovagas.com.br/riovagas/empregada-domestica-domicilio-familiar-r-2-50000-duque-de-caxias/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/empregada-domestica-domicilio-familiar-r-2-50000-duque-de-caxias/"
+    },
+    {
+     "titulo": "Estágio em Administração e Logística – Engenharia Hidráulica – R$ 1.000,00 – Centro RJ – 2 vagas",
+     "link": "https://riovagas.com.br/riovagas/estagio-em-administracao-e-logistica-engenharia-hidraulica-r-1-00000-centro-2-vagas/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/estagio-em-administracao-e-logistica-engenharia-hidraulica-r-1-00000-centro-2-vagas/"
+    },
     {
      "titulo": "Auxiliar de Produção – Reciclagem de Alumínio – até R$ 2.200,00 – Duque de Caxias – 7 vagas – Sem Experiência",
      "link": "https://riovagas.com.br/riovagas/auxiliar-de-producao-reciclagem-de-aluminio-ate-r-2-20000-duque-de-caxias-7-vagas-sem-experiencia/",
@@ -470,49 +510,9 @@
      "validade": "2027-01-13",
      "recolhida": "2026-12-29",
      "candidatura": "https://riovagas.com.br/riovagas/atendente-de-padaria-padaria-r-1-75181-niteroi/"
-    },
-    {
-     "titulo": "Atendente Caixa – Comércio de Alimentos – R$ 1.720,00 – Botafogo – 2 vagas – Sem Experiência",
-     "link": "https://riovagas.com.br/riovagas/atendente-caixa-comercio-de-alimentos-r-1-72000-botafogo-2-vagas-sem-experiencia/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/atendente-caixa-comercio-de-alimentos-r-1-72000-botafogo-2-vagas-sem-experiencia/"
-    },
-    {
-     "titulo": "Atendente – Loja de Conveniência – R$ 2.225,67 + Comissão – Pechincha",
-     "link": "https://riovagas.com.br/riovagas/atendente-loja-ampm-loja-ampm-ipiranga-r-2-22567-comissao-pechincha/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/atendente-loja-ampm-loja-ampm-ipiranga-r-2-22567-comissao-pechincha/"
-    },
-    {
-     "titulo": "Jovem Aprendiz – Ocupações Administrativas – Escritório – R$ 761,55 – Barra da Tijuca",
-     "link": "https://riovagas.com.br/riovagas/jovem-aprendiz-ocupacoes-administrativas-escritorio-r-76155-barra-da-tijuca/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/jovem-aprendiz-ocupacoes-administrativas-escritorio-r-76155-barra-da-tijuca/"
-    },
-    {
-     "titulo": "Auxiliar de Cozinha – Restaurante – R$ 1.621,00 – Barra Olímpica – 2 vagas",
-     "link": "https://riovagas.com.br/riovagas/auxiliar-de-cozinha-restaurante-r-1-62100-barra-olimpica-2-vagas/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/auxiliar-de-cozinha-restaurante-r-1-62100-barra-olimpica-2-vagas/"
-    },
-    {
-     "titulo": "Auxiliar de Limpeza – Papelaria e Utilidades – R$ 1.910,00 – Nilópolis",
-     "link": "https://riovagas.com.br/riovagas/auxiliar-de-limpeza-papelaria-e-utilidades-r-1-91000-nilopolis/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/auxiliar-de-limpeza-papelaria-e-utilidades-r-1-91000-nilopolis/"
     }
    ],
-   "actualizado": "2026-12-29T18:52:06.136Z"
+   "actualizado": "2026-12-29T18:57:45.228Z"
   },
   {
    "nome": "PCI Concursos",
@@ -554,174 +554,174 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2026-12-29T18:52:08.143Z"
+   "actualizado": "2026-12-29T18:57:48.177Z"
   },
   {
    "nome": "Gupy",
    "url": "https://portal.gupy.io/",
    "vagas": [
     {
-     "titulo": "ASSISTENTE TECNICO I ( CAMPINAS-SP) - TELEMONT",
-     "link": "https://telemont.gupy.io/job/eyJqb2JJZCI6MTMwNzE3MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-21",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://telemont.gupy.io/job/eyJqb2JJZCI6MTMwNzE3MjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "MECANICO DE AUTOS - INTERJAPAN TOYOTA BUTANTA - SP CAPITAL - Grupo Itavema",
-     "link": "https://grupoitavema.gupy.io/job/eyJqb2JJZCI6MTMwODIwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-30",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://grupoitavema.gupy.io/job/eyJqb2JJZCI6MTMwODIwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Gerente de Negócios Agro - Coromandel/MG | Sicredi Planalto RS/MG - Sicredi",
-     "link": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-11",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE ( PARQUE VERDE - BELEM/PA) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( GUARA II - BRASILIA/DF) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( IPIRANGA - DIVINOPOLIS/MG) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( IPIRANGA - DIVINOPOLIS/MG) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Consultor(a) de Relacionamento com Cliente I | Ijuí - Unifique Telecomunicações",
-     "link": "https://vemserunifique.gupy.io/job/eyJqb2JJZCI6MTMwMzY0MTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://vemserunifique.gupy.io/job/eyJqb2JJZCI6MTMwMzY0MTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Farmacêutico - 337/DF - Farmácias Pague Menos",
-     "link": "https://farmaciaspmenos.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://farmaciaspmenos.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Assistente de Sucesso do Cliente Jr. - Implantação - BAP Condomínios e Imóveis",
-     "link": "https://bap.gupy.io/job/eyJqb2JJZCI6MTMwODM4NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-31",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://bap.gupy.io/job/eyJqb2JJZCI6MTMwODM4NzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Auxiliar Administrativo | Temporário - Cacau Show - Intensidade",
-     "link": "https://cacaushow-intensidade.gupy.io/job/eyJqb2JJZCI6MTMwODQ3MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://cacaushow-intensidade.gupy.io/job/eyJqb2JJZCI6MTMwODQ3MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Líder de Operação Jr - Rio Verde - Rumo Logística",
-     "link": "https://rumolog.gupy.io/job/eyJqb2JJZCI6MTMwNjE5NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-09",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://rumolog.gupy.io/job/eyJqb2JJZCI6MTMwNjE5NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "TÉCNICO (A) DE ENFERMAGEM - UNIDADE DE INTERNAÇÃO - Rede Mário Penna",
-     "link": "https://mariopenna.gupy.io/job/eyJqb2JJZCI6MTMwMzk0MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-14",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://mariopenna.gupy.io/job/eyJqb2JJZCI6MTMwMzk0MDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Faça Parte do Nosso Time | Gerente de Loja - Sousa/PB - Farmácias Pague Menos",
-     "link": "https://farmaciaspmenos.gupy.io/job/eyJqb2JJZCI6MTMwODQ2OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://farmaciaspmenos.gupy.io/job/eyJqb2JJZCI6MTMwODQ2OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "AUXILIAR DE ENFERMAGEM - PRONTO SOCORRO OBSERVAÇÃO - Seconci-SP",
-     "link": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-26",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Operador de Loja - Frios/Congelados (Barra Funda) - Cencosud Brasil",
-     "link": "https://cencosudbrasil.gupy.io/job/eyJqb2JJZCI6MTMwMjk2MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-12",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://cencosudbrasil.gupy.io/job/eyJqb2JJZCI6MTMwMjk2MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Motorista (Categoria B) - Hospital de Caridade - Baía Sul Hospital",
-     "link": "https://baiasulhospital.gupy.io/job/eyJqb2JJZCI6MTMwNjkwMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "titulo": "JARDINEIRO I - Aviva",
+     "link": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNjY3MTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
      "publicado": "2026-12-29",
      "validade": "2027-02-20",
      "recolhida": "2026-12-29",
-     "candidatura": "https://baiasulhospital.gupy.io/job/eyJqb2JJZCI6MTMwNjkwMzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+     "candidatura": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNjY3MTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     },
     {
-     "titulo": "Auxiliar de Serviços Gerais - Inspira Rede de Educadores",
-     "link": "https://redeinspiraeducadores.gupy.io/job/eyJqb2JJZCI6MTMwODQ2ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-05",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://redeinspiraeducadores.gupy.io/job/eyJqb2JJZCI6MTMwODQ2ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Almoxarife | Almoxarifado | Hospital Glória D'Or - Rede D'Or",
-     "link": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "titulo": "Atendente de Loja - Aclimação - São Paulo (591484 ) - GPA",
+     "link": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwODQyNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
      "publicado": "2026-12-29",
      "validade": "2027-02-27",
      "recolhida": "2026-12-29",
-     "candidatura": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+     "candidatura": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwODQyNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     },
     {
-     "titulo": "Auxiliar de Qualidade - Econômico Tapejara - Grupo Master",
-     "link": "https://grupomaster.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "titulo": "Técnico em Segurança do Trabalho - Empregos Diretos",
+     "link": "https://empregosdiretos.gupy.io/job/eyJqb2JJZCI6MTMwNDYzMDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
      "publicado": "2026-12-29",
-     "validade": "2028-03-17",
+     "validade": "2027-01-26",
      "recolhida": "2026-12-29",
-     "candidatura": "https://grupomaster.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+     "candidatura": "https://empregosdiretos.gupy.io/job/eyJqb2JJZCI6MTMwNDYzMDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ASSISTENTE ADMINISTRATIVO - DEPARTAMENTO PESSOAL - SPDM/PAIS",
+     "link": "https://spdmpaisfor.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-29",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://spdmpaisfor.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "28 - AUX. SERV. GERAIS NOTURNO - Vagas Tatico Goiânia",
+     "link": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "JOVEM APRENDIZ - Fortlev",
+     "link": "https://fortlev.gupy.io/job/eyJqb2JJZCI6MTMwODQ2NzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-11",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://fortlev.gupy.io/job/eyJqb2JJZCI6MTMwODQ2NzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ASSISTENTE DE MANUTENCAO HOTEIS - Aviva",
+     "link": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNjA0MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-19",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNjA0MDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "AUXILIAR ADMINISTRATIVO DE OPERAÇÕES (ITAITINGA - CE) - Grupo Doce Mel",
+     "link": "https://grupodocemel.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-08",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://grupodocemel.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Farmacêutico Substituto | F013-Ribeirão-Novo Shopping 1 - Rede Drogão Super",
+     "link": "https://drogaosuper.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://drogaosuper.gupy.io/job/eyJqb2JJZCI6MTMwODQ3NjgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Assistente Jurídico - Rio Verde - Vem Ser Credi-Rural!",
+     "link": "https://recrutamentocredirural.gupy.io/job/eyJqb2JJZCI6MTMwNzk1NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-08",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://recrutamentocredirural.gupy.io/job/eyJqb2JJZCI6MTMwNzk1NDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Coordenador(a) de Expansão de Receita - VExpenses",
+     "link": "https://vexpenses.gupy.io/job/eyJqb2JJZCI6MTMwODM3NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://vexpenses.gupy.io/job/eyJqb2JJZCI6MTMwODM3NzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Encanador | Hospital Barra D'Or - Rede D'Or",
+     "link": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://rededor.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE ( PARQUE VERDE - BELEM/PA) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( GONZAGA - SANTOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( VICENTE DE CARVALHO - RIO DE JANEIRO/RJ) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Montador de Eletro - Itatiaia Móveis e Eletros",
+     "link": "https://itatiaia.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://itatiaia.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Analista Sênior de Conteúdo - BIP Brasil",
+     "link": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwNzY4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-31",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwNzY4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "115 - Estagiário(a) de Ensino Médio - Auxiliar de Preços - Vagas Tatico Goiânia",
+     "link": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Manobrista - Lojas Bemol",
+     "link": "https://bemol.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-19",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://bemol.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "AUXILIAR DE ENFERMAGEM - CLÍNICA MÉDICA - Seconci-SP",
+     "link": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-26",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2026-12-29T18:52:08.811Z"
+   "actualizado": "2026-12-29T18:57:48.999Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -807,18 +807,18 @@
      "candidatura": "https://vagas.solides.com.br/vaga/971661"
     }
    ],
-   "actualizado": "2026-12-29T18:52:13.855Z"
+   "actualizado": "2026-12-29T18:57:54.632Z"
   },
   {
    "nome": "Catho",
    "url": "https://www.catho.com.br/vagas/",
    "vagas": [
     {
-     "titulo": "Faturista de Armazém Arquitetura e design de interiores",
-     "link": "https://www.catho.com.br/vagas/faturista-de-armazem-arquitetura-e-design-de-interiores/39874984",
+     "titulo": "Técnico Eletrônico de Campo",
+     "link": "https://www.catho.com.br/vagas/tecnico-eletronico-de-campo/39874556",
      "publicado": "2026-12-29",
      "recolhida": "2026-12-29",
-     "candidatura": "https://www.catho.com.br/vagas/faturista-de-armazem-arquitetura-e-design-de-interiores/39874984"
+     "candidatura": "https://www.catho.com.br/vagas/tecnico-eletronico-de-campo/39874556"
     },
     {
      "titulo": "Auxiliar de Serviços de Oficina Santo André",
@@ -835,18 +835,18 @@
      "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-oficina-alphaville/39875146"
     },
     {
-     "titulo": "Assistente de Gerência e HR",
-     "link": "https://www.catho.com.br/vagas/assistente-de-gerencia-e-hr/39872714",
-     "publicado": "2026-12-29",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://www.catho.com.br/vagas/assistente-de-gerencia-e-hr/39872714"
-    },
-    {
      "titulo": "Gerente Fiscal",
      "link": "https://www.catho.com.br/vagas/gerente-fiscal/39875068",
      "publicado": "2026-12-29",
      "recolhida": "2026-12-29",
      "candidatura": "https://www.catho.com.br/vagas/gerente-fiscal/39875068"
+    },
+    {
+     "titulo": "Assistente de Gerência e HR",
+     "link": "https://www.catho.com.br/vagas/assistente-de-gerencia-e-hr/39872714",
+     "publicado": "2026-12-29",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://www.catho.com.br/vagas/assistente-de-gerencia-e-hr/39872714"
     },
     {
      "titulo": "Gerente de Licitações",
@@ -954,7 +954,7 @@
      "candidatura": "https://www.catho.com.br/vagas/analista-contabil-pl/39877488"
     }
    ],
-   "actualizado": "2026-12-29T18:52:14.941Z"
+   "actualizado": "2026-12-29T18:57:56.012Z"
   },
   {
    "nome": "CIEE",
@@ -1081,7 +1081,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2026-12-29T18:52:16.604Z"
+   "actualizado": "2026-12-29T18:57:57.563Z"
   },
   {
    "nome": "LinkedIn",
