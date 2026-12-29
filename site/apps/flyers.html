@@ -868,7 +868,7 @@ function acharVagas(raw,titulo,estrito){
   const reFim=new RegExp('^(.+?)\\s*[-–:|(]\\s*('+NW+')\\s*(?:vagas?)?\\s*\\)?$','iu');
   const reVaga=new RegExp('^(.+?)\\s*[-–:(|]\\s*('+NW+')\\s*vagas?\\)?\\s*$','iu');
   const reVagaIni=new RegExp('^('+NW+')\\s+vagas?\\s*(?:para|de|em)?\\s*:?\\s*(.+)$','iu');
-  const HSEC=/^(?:vagas?(?: dispon[ií]veis| abertas)?|lista de vagas|cargos?|categorias?|postos(?: de trabalho)?|ofertas?|vagas? para|perfis?)\s*:?\s*$/i;
+  const HSEC=/^(?:fun[cç][oõ]es|vagas?(?: dispon[ií]veis| abertas)?|lista de vagas|cargos?|categorias?|postos(?: de trabalho)?|ofertas?|vagas? para|perfis?)\s*:?\s*$/i;
   const HTAB=/^(?:cargos?|fun[cç][aã]o|fun[cç][oõ]es|categorias?|designa[cç][aã]o|posto|vaga)s?\s*\|\s*(?:n[.º°o]*\s*de\s*)?(?:vagas?|quantidade|qtd)/i;
   const HSEC2=l=>l.length<=100&&/:$/.test(l)&&/(vaga|cargo|fun[cç]|posi[cç]|categor|recrut|procur|perfis|ofert)/i.test(l)&&!/requisit|exig|benef|candidat/i.test(l);
   const ehSec=l=>HSEC.test(l)||HSEC2(l)||HTAB.test(l);
@@ -1038,6 +1038,7 @@ function acharLocal(titulo,txt){
   const m=txt.match(/^\W*(?:localiza[cç][aã]o|local(?: de trabalho)?)[ \t]*(?:[:|\-–]|\n)\s*([^|\n]{3,45})/im);
   const rot=m&&m[1].trim();
   if(rot&&/^\p{Lu}/u.test(rot)&&!/^(?:experi|tipo|prazo|n[uú]mero|cargo|fun[cç]|entidade|vaga|resumo)/i.test(rot))return rot.replace(/[\s.;,]+$/,'');
+  const tl=txt.match(/^[^|\n]{3,60}\|\s*(Matola|Xai-Xai|Chókwè|Maxixe|Vilankulo|Beira|Dondo|Chimoio|Moatize|Quelimane|Mocuba|Nacala|Pemba|Montepuez|Lichinga|Cuamba)\s*$/mu);if(tl)return tl[1];
   const p=acharProvincia(titulo,txt);if(p)return p;
   /* 2) etiquetas do blog e, por fim, a única província mencionada no texto */
   const uma=s=>{const l=PROVS.filter(x=>new RegExp('(?<![\\p{L}])'+x+'(?![\\p{L}])','u').test(s));return l.length===1?l[0]:null};
@@ -1051,7 +1052,7 @@ function acharProvincia(titulo,txt){
   const c=(titulo+'\n'+txt).match(/(?<![\p{L}])(?:em|na|para(?: a)?|na cidade d[ea]|no distrito d[eao]|distrito d[eao]|cidade d[ea])\s+(Matola|Xai-Xai|Chókwè|Maxixe|Vilankulo|Beira|Dondo|Chimoio|Moatize|Changara|Quelimane|Mocuba|Gurué|Nacala(?:-Porto)?|Angoche|Pemba|Montepuez|Palma|Lichinga|Cuamba)(?![\p{L}])/u);
   if(c)return c[1];
   /* título no formato «Cargo na Empresa - Local» */
-  const f=titulo.match(/\s[-–—]\s*(Matola|Xai-Xai|Chókwè|Maxixe|Vilankulo|Beira|Dondo|Chimoio|Moatize|Changara|Quelimane|Mocuba|Gurué|Nacala(?:-Porto)?|Angoche|Pemba|Montepuez|Palma|Lichinga|Cuamba)\s*(?:$|[|·(])/u);
+  const f=titulo.match(/(?:\s[-–—]|\|)\s*(Matola|Xai-Xai|Chókwè|Maxixe|Vilankulo|Beira|Dondo|Chimoio|Moatize|Changara|Quelimane|Mocuba|Gurué|Nacala(?:-Porto)?|Angoche|Pemba|Montepuez|Palma|Lichinga|Cuamba)\s*(?:$|[|·(])/u);
   return f?f[1]:null}
 /* só entra na lista o que é vaga: nada de requisitos, documentos, tarefas ou contactos */
 const ROTULO='entidade(?: empregadora| contratante)?|empresa|empregador|cargo(?:\\s*\\/\\s*fun[cç][aã]o)?|fun[cç][aã]o|n[uú]mero de vagas|n[.º°o]+\\s*de vagas|localiza[cç][aã]o|local(?: de trabalho)?|experi[eê]ncia|tipo de contrato|prazo|validade|resumo da vaga|vaga verificada';
@@ -1275,6 +1276,11 @@ function anexarDetalhes(lv,txt){
     if(!seg.trim())return linha;
     const e=detalhesDe(seg);
     return e.length?linha+' | '+e.join(' | '):linha})}
+/* cargo indicado no título do post, antes de «|» ou «–» */
+function titulo0(mk,txt){
+  const t=mk.TIT||txt.split('\n').find(l=>l.trim().length>3)||'';
+  const c=t.replace(SITE_IGNORAR,'').replace(/^[\s:|]+/,'').split(/\s*[|–]\s*|\s+-\s+/)[0].trim();
+  return /^(?:professor|docente|formador|monitor|motorista|vendedor|enfermeir|guarda|auxiliar|assistente|t[eé]cnic|cozinheir|recepcionista|contabilista|educador|promotor|operador|agente|gestor)/i.test(c)?c:''}
 function aplicar(txt,origem){
   const mk={};let ms;while((ms=txt.match(/^\u0001(\w+):(.*)\n/))){mk[ms[1]]=ms[2].trim();txt=txt.slice(ms[0].length)}
   /* o nome do site (Moz Carreiras) não faz parte da vaga: não entra no título nem na lista */
@@ -1315,6 +1321,11 @@ function aplicar(txt,origem){
   lv=lv.map(corrigirCargo);
   lv=anexarDetalhes(lv,txt);
   const num=vagasNumeradas(txt);if(num.length)lv=num.map(concordar);
+  lv=lv.filter(x=>!/^\s*(?:\d+\s+)?v[aá]ri[ao]s?\s*$/i.test(x));
+  /* sem lista no post: usar o cargo do título («Professores| Matola») */
+  if($('nv').value==='Várias'){$('nv').value='';$('nv').dataset.man='0'}
+  if(!lv.length||(lv.length===1&&/Função-v[aá]ri/i.test(txt)&&titulo0(mk,txt))){const c=titulo0(mk,txt);
+    if(c){lv=[c];if(/s$/i.test(c.split(' ')[0])){$('nv').value='Várias';$('nv').dataset.man='1'}}}
   if(lv.length)put('req',lv.join('\n'),'lista de vagas');
   else{$('req').value='';falta.push('lista de vagas (escreva-a manualmente)')}
   if(designMode==='novo'&&lv.length){const nE=lv.filter(x=>x.includes(' | ')).length;
@@ -1960,7 +1971,7 @@ aplicar=function(txt,origem){
   const t=String(txt);
   const etiquetas=nome=>[...t.matchAll(new RegExp('(?:^|[,:]\\s*)'+nome+'-([^,\\n]+)','gm'))].map(m=>m[1].replace(/-/g,' ').trim());
   const funcoes=etiquetas('Função'),empresas=etiquetas('Empresa');
-  let cargo=funcoes.length===1?funcoes[0]:'',empresa=empresas.length===1?empresas[0]:'';
+  let cargo=funcoes.length===1&&!/^v[aá]ri[ao]s?$/i.test(funcoes[0])?funcoes[0]:'',empresa=empresas.length===1?empresas[0]:'';
   /* sem etiquetas: título do blog «Cargo na Empresa - Cidade» */
   if(origem&&/moz-?carreiras/i.test(origem)){
     const m=((t.match(/^\u0001TIT:(.*)$/m)||[])[1]||'').match(/^(.+?)\s+(?:na|no)\s+(.+)\s+[-–]\s+[^-–]+$/);
@@ -1971,6 +1982,18 @@ aplicar=function(txt,origem){
   if(cargo){const n=+((t.match(/(?:^|[,:]\s*)vagas-(\d+)/m)||[])[1]||1);$('req').value=(n>1?String(n).padStart(2,'0')+' ':'')+cargo}
   else $('req').value=$('req').value.replace(/^((?:\d+\s+)?)Estágio para o cargo de /gim,'$1');
   render();save()};
+})();
+</script>
+<script>
+/* «Função-varias»: sem número por cargo no anúncio, não inventar «01» */
+(()=>{const original=aplicar;
+aplicar=function(txt,origem){
+  original(txt,origem);
+  if(designMode==='novo'||!/Função-v[aá]ri/i.test(txt))return;
+  const l=$('req').value.split('\n').filter(Boolean);
+  if(l.length<2||!l.every(v=>/^01 /.test(v)))return;
+  $('req').value=l.map(v=>v.slice(3).replace(/^(Professor|Formador)\b/,'$1es').replace(/^Docente\b/,'Docentes')).join('\n');
+  $('nv').value='Várias';$('nv').dataset.man='1';render();save()};
 })();
 </script>
 </body>
