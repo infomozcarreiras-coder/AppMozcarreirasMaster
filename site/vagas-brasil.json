@@ -35,7 +35,7 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
     }
    ],
-   "actualizado": "2026-12-29T18:57:06.388Z"
+   "actualizado": "2026-12-29T18:59:21.644Z"
   },
   {
    "nome": "InfoJobs",
@@ -186,7 +186,7 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-tecnico-campo-lapa-em-sao-paulo__12336420.aspx"
     }
    ],
-   "actualizado": "2026-12-29T18:57:07.630Z"
+   "actualizado": "2026-12-29T18:59:23.141Z"
   },
   {
    "nome": "Empregos.com.br",
@@ -333,7 +333,7 @@
      "candidatura": "https://www.empregos.com.br/vaga/12119694/auxiliar-de-servicos-patrimoniais-em-porto-alegre-rs"
     }
    ],
-   "actualizado": "2026-12-29T18:57:11.894Z"
+   "actualizado": "2026-12-29T18:59:25.949Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -351,6 +351,22 @@
    "nome": "RioVagas",
    "url": "https://riovagas.com.br/",
    "vagas": [
+    {
+     "titulo": "Coordenador(a) de Turno – Restaurante Fast Food – R$ 2.374,00 – Zona Norte – 5 vagas",
+     "link": "https://riovagas.com.br/riovagas/coordenador-de-turno-restaurante-fastfood-r-2-37400-zona-norte-5-vagas/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/coordenador-de-turno-restaurante-fastfood-r-2-37400-zona-norte-5-vagas/"
+    },
+    {
+     "titulo": "Coordenador(a) de Turno – Restaurante Fast Food – R$ 2.374,00 – Ilha do Governador – 4 vagas",
+     "link": "https://riovagas.com.br/riovagas/coordenador-de-turno-restaurante-fastfood-r-2-37400-aeroporto-galeao-4-vagas/",
+     "publicado": "2026-12-29",
+     "validade": "2027-01-13",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://riovagas.com.br/riovagas/coordenador-de-turno-restaurante-fastfood-r-2-37400-aeroporto-galeao-4-vagas/"
+    },
     {
      "titulo": "Coordenador(a) de Turno – Rede de Restaurantes Fast Food – R$ 2.374,00 – Park Shopping Campo Grande – 6 vagas",
      "link": "https://riovagas.com.br/riovagas/coordenador-de-turno-rede-de-restaurantes-fastfood-r-2-37400-park-shopping-campo-grande-6-vagas/",
@@ -494,25 +510,9 @@
      "validade": "2027-01-13",
      "recolhida": "2026-12-29",
      "candidatura": "https://riovagas.com.br/riovagas/recepcao-assistente-de-apoio-e-de-laboratorio-rede-hospitalar-ate-r-1-85100-madureira-barra-recreio-botafogo-10-vagas/"
-    },
-    {
-     "titulo": "Auxiliar de Logística – Transporte e Logística – R$ 1.874,40 – Queimados – 2 vagas",
-     "link": "https://riovagas.com.br/riovagas/auxiliar-de-logistica-transporte-e-logistica-r-1-87440-queimados-2-vagas/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/auxiliar-de-logistica-transporte-e-logistica-r-1-87440-queimados-2-vagas/"
-    },
-    {
-     "titulo": "Atendente – Padaria – R$ 1.751,81 – Niterói",
-     "link": "https://riovagas.com.br/riovagas/atendente-de-padaria-padaria-r-1-75181-niteroi/",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://riovagas.com.br/riovagas/atendente-de-padaria-padaria-r-1-75181-niteroi/"
     }
    ],
-   "actualizado": "2026-12-29T18:57:45.228Z"
+   "actualizado": "2026-12-29T18:59:59.202Z"
   },
   {
    "nome": "PCI Concursos",
@@ -554,12 +554,60 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2026-12-29T18:57:48.177Z"
+   "actualizado": "2026-12-29T19:00:01.966Z"
   },
   {
    "nome": "Gupy",
    "url": "https://portal.gupy.io/",
    "vagas": [
+    {
+     "titulo": "Aprendiz - Seconci-SP",
+     "link": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwNzM3MDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-21",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwNzM3MDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "30 - BALCONISTA - PADARIA - Vagas Tatico Goiânia",
+     "link": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Aprendiz Operador(a) de Loja - Aclimação - São Paulo (591485 ) - GPA",
+     "link": "https://estagiarioseaprendizesgpa.gupy.io/job/eyJqb2JJZCI6MTMwODQzODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://estagiarioseaprendizesgpa.gupy.io/job/eyJqb2JJZCI6MTMwODQzODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Operador de Montacargas - Neustore - Speedmax México",
+     "link": "https://neustoremx.gupy.io/job/eyJqb2JJZCI6MTMwODQ2MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://neustoremx.gupy.io/job/eyJqb2JJZCI6MTMwODQ2MjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Operador(a) de Loja (557601) - GPA",
+     "link": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwNzc5ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-26",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://gpa.gupy.io/job/eyJqb2JJZCI6MTMwNzc5ODksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Assistente de Regulação e Autorização - Unimed CNU",
+     "link": "https://unimedcnu.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-29",
+     "validade": "2027-02-27",
+     "recolhida": "2026-12-29",
+     "candidatura": "https://unimedcnu.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
     {
      "titulo": "JARDINEIRO I - Aviva",
      "link": "https://avivacarreiras.gupy.io/job/eyJqb2JJZCI6MTMwNjY3MTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
@@ -671,57 +719,9 @@
      "validade": "2027-02-27",
      "recolhida": "2026-12-29",
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4NDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( VICENTE DE CARVALHO - RIO DE JANEIRO/RJ) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Montador de Eletro - Itatiaia Móveis e Eletros",
-     "link": "https://itatiaia.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://itatiaia.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Analista Sênior de Conteúdo - BIP Brasil",
-     "link": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwNzY4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-31",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://vemprabip.gupy.io/job/eyJqb2JJZCI6MTMwNzY4MjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "115 - Estagiário(a) de Ensino Médio - Auxiliar de Preços - Vagas Tatico Goiânia",
-     "link": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-27",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://vagastaticogoiania.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Manobrista - Lojas Bemol",
-     "link": "https://bemol.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-01-19",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://bemol.gupy.io/job/eyJqb2JJZCI6MTMwODQ4MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "AUXILIAR DE ENFERMAGEM - CLÍNICA MÉDICA - Seconci-SP",
-     "link": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-29",
-     "validade": "2027-02-26",
-     "recolhida": "2026-12-29",
-     "candidatura": "https://seconci-sp.gupy.io/job/eyJqb2JJZCI6MTMwODA5MTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2026-12-29T18:57:48.999Z"
+   "actualizado": "2026-12-29T19:00:03.587Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -807,7 +807,7 @@
      "candidatura": "https://vagas.solides.com.br/vaga/971661"
     }
    ],
-   "actualizado": "2026-12-29T18:57:54.632Z"
+   "actualizado": "2026-12-29T19:00:09.009Z"
   },
   {
    "nome": "Catho",
@@ -954,7 +954,7 @@
      "candidatura": "https://www.catho.com.br/vagas/analista-contabil-pl/39877488"
     }
    ],
-   "actualizado": "2026-12-29T18:57:56.012Z"
+   "actualizado": "2026-12-29T19:00:10.391Z"
   },
   {
    "nome": "CIEE",
@@ -1081,7 +1081,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2026-12-29T18:57:57.563Z"
+   "actualizado": "2026-12-29T19:00:12.151Z"
   },
   {
    "nome": "LinkedIn",
