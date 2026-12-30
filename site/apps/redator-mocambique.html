@@ -276,21 +276,39 @@ async function viaGemini(u){
 }
 // link ou e-mail de candidatura que está dentro do próprio post
 const oficial={};
-function contactoDoPost(corpo,u){
+// varredura: links, botões, texto corrido e e-mails escondidos; ganha o candidato com mais indícios de candidatura
+function contactoDoTexto(txt,u,links){
   const host=x=>{try{return new URL(x).hostname.replace(/^www\./,"")}catch(_){return""}};
-  const fora=/(sovagas\.co\.mz|mmo\.co\.mz|vagademprego\.com|facebook\.|fb\.com|whatsapp|wa\.me|t\.me|telegram|twitter\.|x\.com$|instagram\.|youtube\.|pinterest\.)/i;
-  const chave=/candidat|apply|inscri|submet|submiss|envi|career|recrut/i;
-  let mail="";
-  for(const a of corpo.querySelectorAll("a[href]")){
-    const h=(a.getAttribute("href")||"").trim();
-    if(/^mailto:/i.test(h)){const e=h.slice(7).split("?")[0];if(e&&!fora.test(e))mail=mail||"mailto:"+e;continue}
-    if(!/^https?:/i.test(h)||host(h)===host(u)||fora.test(host(h))||/share|sharer/i.test(h))continue;
-    const bloco=a.closest("p,li,div");
-    if(chave.test(a.textContent+" "+h+" "+(bloco&&bloco.textContent.length<300?bloco.textContent:"")))return h;
+  const fora=/(sovagas\.co\.mz|mmo\.co\.mz|vagademprego\.com|facebook\.|fb\.com|whatsapp|wa\.me|t\.me|telegram|twitter\.|x\.com|instagram\.|youtube\.|pinterest\.|blogger\.|blogspot\.)/i;
+  const chave=/candidat|apply|inscri|submet|submiss|envi[ae]|recrut|curr[ií]cul|\bcv\b/i;
+  const plataforma=/forms\.gle|docs\.google\.com\/forms|forms\.office|career|carreira|jobs?\.|recruit|recrutamento|workday|smartrecruiters|oraclecloud|successfactors|apply|candidat/i;
+  txt=String(txt||"").replace(/\s*[\[(]\s*(at|arroba)\s*[\])]\s*/gi,"@");
+  const c=[...(links||[])];
+  for(const m of txt.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)+|(https?:\/\/|www\.)[^\s"'<>()]+/gi)){
+    const v=m[0].replace(/[.,;:]+$/,"");
+    c.push({h:/^www\./i.test(v)?"https://"+v:/^https?:/i.test(v)?v:"mailto:"+v,ctx:txt.slice(Math.max(0,m.index-100),m.index)});
   }
-  if(mail)return mail;
-  const e=(corpo.textContent.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0];
-  return e&&!fora.test(e)?"mailto:"+e:"";
+  let melhor="",pts=2;
+  for(const {h,ctx} of c){
+    let n=0;
+    if(/^mailto:/i.test(h)){const e=h.slice(7);if(!e.includes("@")||fora.test(e.split("@")[1])||/exemplo|example|noreply|no-reply/i.test(e))continue;n=5}
+    else{if(!/^https?:/i.test(h)||!host(h)||host(h)===host(u)||fora.test(host(h))||/share|sharer|\.(jpe?g|png|gif|webp|svg)(\?|$)/i.test(h))continue;if(plataforma.test(h))n=5}
+    if(chave.test(ctx))n+=3;
+    if(n>pts){pts=n;melhor=h}
+  }
+  return melhor;
+}
+function contactoDoPost(corpo,u){
+  const links=[];
+  corpo.querySelectorAll("a[href],[data-href],[data-url]").forEach(a=>{
+    let h=(a.getAttribute("href")||a.getAttribute("data-href")||a.getAttribute("data-url")||"").trim();
+    if(/^mailto:/i.test(h))h="mailto:"+h.slice(7).split("?")[0];
+    const bloco=a.closest("p,li,div");
+    links.push({h,ctx:a.textContent+" "+(bloco&&bloco.textContent.length<300?bloco.textContent:"")});
+  });
+  // e-mails que o site esconde (protecção Cloudflare)
+  corpo.querySelectorAll("[data-cfemail]").forEach(x=>{const d=x.getAttribute("data-cfemail").match(/../g).map(y=>parseInt(y,16));links.push({h:"mailto:"+d.slice(1).map(y=>String.fromCharCode(y^d[0])).join(""),ctx:(x.closest("p,li,div")||x).textContent})});
+  return contactoDoTexto(corpo.textContent,u,links);
 }
 async function viaProxy(u){
   const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u));
@@ -555,25 +573,26 @@ $("hrs").onchange=async e=>{
   e.target.value="";
 };
 
-// "Como candidatar-se" tem sempre instruções e um botão com o link; sem contacto, usa a página de onde veio o anúncio
+// "Como candidatar-se" tem sempre instruções e um link (o tema faz o botão); sem contacto, usa a página de onde veio o anúncio
 function garantirContacto(h,pag){
   return h.replace(/(<h2>Como candidatar-se<\/h2>)([\s\S]*?)(?=<p[^>]*>(?:(?!<\/p>)[\s\S])*?DATA DE VALIDADE|<h2|$)/,(_,tit,sec)=>{
-    if(sec.includes('class="btn-cand"'))return tit+sec;
     const mail=(sec.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0]||(/^mailto:/.test(pag||"")?pag.slice(7):"");
     const site=(sec.match(/href\s*=\s*["'](https?:[^"']+)/i)||[])[1]||(sec.match(/https?:\/\/[^\s"'<>]+[^\s"'<>.,;:)]/i)||[])[0];
     const orig=/^https?:\/\/[^\s"'<>]+$/i.test(pag||"")?pag.replace(/&/g,"&amp;"):"";
     const url=site||(mail?"mailto:"+mail:orig);
-    // sai o parágrafo que é só o link (o botão substitui-o) e, sem contacto, a frase a dizer que não há
-    let txt=sec.replace(/<p[^>]*>\s*<a\s[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*\.?\s*<\/p>/gi,"");
+    // o botão é criado pelo tema a partir do link: aqui ficam só as instruções e o link em texto
+    const temLink=/<a\s[^>]*href\s*=\s*["'](https?:|mailto:)/i.test(sec);
+    let txt=sec;
     if(!site&&!mail)txt=txt.replace(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?n[aã]o\s+(apresenta|indica|fornece|disponibiliza|menciona|inclui|especifica|refere)(?:(?!<\/p>)[\s\S])*?(liga[cç][aã]o|link|e-?mail|correio|endere[cç]o|contacto)(?:(?!<\/p>)[\s\S])*?<\/p>/gi,"");
     txt=txt.trim();
     // sem nenhum link: nunca publica a frase "não há contacto"; o aviso pede o link da página
     if(!url)return tit+"\n"+(txt||"<p>Prepare o seu currículo e os documentos pedidos no anúncio.</p>")+"\n";
-    if(!txt)txt='<p>'+(site?"Prepare o seu currículo e os documentos pedidos no anúncio. Depois, clique no botão abaixo e siga as indicações para submeter a candidatura."
+    if(!txt)txt='<p>'+(site?"Prepare o seu currículo e os documentos pedidos no anúncio. Depois, siga as indicações para submeter a candidatura."
       :mail?"Prepare o seu currículo e os documentos pedidos no anúncio e envie-os para o e-mail <b>"+mail+"</b>. No assunto, indique a vaga a que se candidata."
-      :"Clique no botão abaixo para abrir o anúncio. Leia-o com atenção, prepare o seu currículo e os documentos pedidos e siga as indicações de candidatura.")+'</p>';
-    const rot=site?"Candidatar-se agora":mail?"Enviar candidatura por e-mail":"Ver anúncio e candidatar-se";
-    return tit+"\n"+txt+'\n<p style="text-align:center"><a class="btn-cand" href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#005944;color:#ffffff;padding:12px 24px;border-radius:6px;font-weight:bold;text-decoration:none">'+rot+'</a></p>\n';
+      :"Abra o anúncio, leia-o com atenção, prepare o seu currículo e os documentos pedidos e siga as indicações de candidatura.")+'</p>';
+    if(temLink)return tit+"\n"+txt+"\n";
+    const rot=site?"Clique aqui e candidate-se":mail?mail:"Clique aqui para ver o anúncio e candidatar-se";
+    return tit+"\n"+txt+'\n<p><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+rot+'</a></p>\n';
   });
 }
 function validar(r){
@@ -660,7 +679,7 @@ $("go").onclick=async()=>{
       b.textContent="A rever...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Está a ver a primeira versão."}}
     }
-    r.pagina=oficial[L]||L||(txt.match(/https?:\/\/[^\s"'<>()]+[^\s"'<>().,;:]/i)||[""])[0];
+    r.pagina=oficial[L]||contactoDoTexto(txt,L)||L||(txt.match(/https?:\/\/[^\s"'<>()]+[^\s"'<>().,;:]/i)||[""])[0];
     show(r,extra);
     $("lnk").dataset.usado="1";
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
@@ -686,7 +705,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      r.pagina=oficial[us[i]]||us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      r.pagina=oficial[us[i]]||contactoDoTexto(txt,us[i])||us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }
