@@ -573,26 +573,26 @@ $("hrs").onchange=async e=>{
   e.target.value="";
 };
 
-// "Como candidatar-se" tem sempre instruções e um link (o tema faz o botão); sem contacto, usa a página de onde veio o anúncio
-function garantirContacto(h,pag){
+// "Como candidatar-se": o redator escreve a instrução conforme o e-mail ou link (o tema faz o botão)
+function garantirContacto(h,pag,post){
+  const docs=/<h2>\s*Documentos/i.test(h)?"os documentos indicados acima":"o seu Curriculum Vitae e os documentos exigidos";
   return h.replace(/(<h2>Como candidatar-se<\/h2>)([\s\S]*?)(?=<p[^>]*>(?:(?!<\/p>)[\s\S])*?DATA DE VALIDADE|<h2|$)/,(_,tit,sec)=>{
+    if(/ver o anúncio<\/a>/.test(sec))return tit+sec;
+    const web=x=>/^https?:\/\/[^\s"'<>]+$/i.test(x||"")?x:"";
     const mail=(sec.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0]||(/^mailto:/.test(pag||"")?pag.slice(7):"");
-    const site=(sec.match(/href\s*=\s*["'](https?:[^"']+)/i)||[])[1]||(sec.match(/https?:\/\/[^\s"'<>]+[^\s"'<>.,;:)]/i)||[])[0];
-    const orig=/^https?:\/\/[^\s"'<>]+$/i.test(pag||"")?pag.replace(/&/g,"&amp;"):"";
-    const url=site||(mail?"mailto:"+mail:orig);
-    // o botão é criado pelo tema a partir do link: aqui ficam só as instruções e o link em texto
-    const temLink=/<a\s[^>]*href\s*=\s*["'](https?:|mailto:)/i.test(sec);
-    let txt=sec;
-    if(!site&&!mail)txt=txt.replace(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?n[aã]o\s+(apresenta|indica|fornece|disponibiliza|menciona|inclui|especifica|refere)(?:(?!<\/p>)[\s\S])*?(liga[cç][aã]o|link|e-?mail|correio|endere[cç]o|contacto)(?:(?!<\/p>)[\s\S])*?<\/p>/gi,"");
-    txt=txt.trim();
-    // sem nenhum link: nunca publica a frase "não há contacto"; o aviso pede o link da página
-    if(!url)return tit+"\n"+(txt||"<p>Prepare o seu currículo e os documentos pedidos no anúncio.</p>")+"\n";
-    if(!txt)txt='<p>'+(site?"Prepare o seu currículo e os documentos pedidos no anúncio. Depois, siga as indicações para submeter a candidatura."
-      :mail?"Prepare o seu currículo e os documentos pedidos no anúncio e envie-os para o e-mail <b>"+mail+"</b>. No assunto, indique a vaga a que se candidata."
-      :"Abra o anúncio, leia-o com atenção, prepare o seu currículo e os documentos pedidos e siga as indicações de candidatura.")+'</p>';
-    if(temLink)return tit+"\n"+txt+"\n";
-    const rot=site?"Clique aqui e candidate-se":mail?mail:"Clique aqui para ver o anúncio e candidatar-se";
-    return tit+"\n"+txt+'\n<p><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+rot+'</a></p>\n';
+    let site=(sec.match(/href\s*=\s*["'](https?:[^"']+)/i)||[])[1]||(sec.match(/https?:\/\/[^\s"'<>]+[^\s"'<>.,;:)]/i)||[])[0]||"";
+    site=site.replace(/&amp;/g,"&")||(pag!==post?web(pag):"");
+    let anuncio=web(post)||web(pag);
+    if(/sovagas\.co\.mz|mmo\.co\.mz|vagademprego\.com/i.test(site)){anuncio=site;site=""}
+    const url=mail?"mailto:"+mail:site||anuncio;
+    // etapas de selecção descritas no anúncio mantêm-se
+    const etapas=(sec.match(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?<\/p>/gi)||[]).filter(x=>/processo de sele|etapas?\b|entrevista/i.test(x)&&!/<a\s|@|fonte/i.test(x)).join("\n");
+    if(!url)return tit+"\n<p>Prepare "+docs+".</p>\n"+(etapas?etapas+"\n":"");
+    const a=(t)=>'<a href="'+url.replace(/&/g,"&amp;")+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';
+    const txt=mail?'<p>Para se candidatar, envie '+docs+' para o e-mail '+a("<b>"+mail+"</b>")+'. No assunto, indique a vaga a que se candidata.</p>'
+      :site?'<p>Para se candidatar, envie '+docs+' através do link de candidatura.</p>\n<p>'+a("Clique aqui e candidate-se")+'</p>'
+      :'<p>Para se candidatar, prepare '+docs+', abra o anúncio através do link abaixo e envie-os pelo canal ali indicado.</p>\n<p>'+a("Clique aqui para ver o anúncio")+'</p>';
+    return tit+"\n"+txt+"\n"+(etapas?etapas+"\n":"");
   });
 }
 function validar(r){
@@ -602,7 +602,7 @@ function validar(r){
   if(r&&typeof r.html==="string")r.html=r.html.replace(/<h2>\s*(?:Principais )?(?:Responsabilidades|Atribuições|Actividades)[^<]*<\/h2>/gi,"<h2>Funções</h2>");
   // em "Como candidatar-se" a data fica só na linha final
   if(r&&typeof r.html==="string")r.html=r.html.replace(/(<h2>Como candidatar-se<\/h2>\s*<p>)\s*<(b|strong)>[^<]*(?:candidatur|prazo)[^<]*\d[^<]*<\/\2>[.,;:]?\s*(.)/i,(_,ini,__,c)=>ini+(c==="<"?c:c.toUpperCase()));
-  if(r&&typeof r.html==="string")r.html=garantirContacto(r.html,r.pagina);
+  if(r&&typeof r.html==="string")r.html=garantirContacto(r.html,r.pagina,r.post);
   const w=[];
   let m=String(r.marcadores||"").replace(/\s*,\s*/g,",").replace(/^,+|,+$/g,"");
   m=padronizar(m,w);
@@ -679,7 +679,7 @@ $("go").onclick=async()=>{
       b.textContent="A rever...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Está a ver a primeira versão."}}
     }
-    r.pagina=oficial[L]||contactoDoTexto(txt,L)||L||(txt.match(/https?:\/\/[^\s"'<>()]+[^\s"'<>().,;:]/i)||[""])[0];
+    r.post=L;r.pagina=oficial[L]||contactoDoTexto(txt,L)||L||(txt.match(/https?:\/\/[^\s"'<>()]+[^\s"'<>().,;:]/i)||[""])[0];
     show(r,extra);
     $("lnk").dataset.usado="1";
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
@@ -705,7 +705,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      r.pagina=oficial[us[i]]||contactoDoTexto(txt,us[i])||us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      r.post=us[i];r.pagina=oficial[us[i]]||contactoDoTexto(txt,us[i])||us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }
