@@ -274,12 +274,31 @@ async function viaGemini(u){
     throw new Error("link");
   }
 }
+// link ou e-mail de candidatura que está dentro do próprio post
+const oficial={};
+function contactoDoPost(corpo,u){
+  const host=x=>{try{return new URL(x).hostname.replace(/^www\./,"")}catch(_){return""}};
+  const fora=/(sovagas\.co\.mz|mmo\.co\.mz|vagademprego\.com|facebook\.|fb\.com|whatsapp|wa\.me|t\.me|telegram|twitter\.|x\.com$|instagram\.|youtube\.|pinterest\.)/i;
+  const chave=/candidat|apply|inscri|submet|submiss|envi|career|recrut/i;
+  let mail="";
+  for(const a of corpo.querySelectorAll("a[href]")){
+    const h=(a.getAttribute("href")||"").trim();
+    if(/^mailto:/i.test(h)){const e=h.slice(7).split("?")[0];if(e&&!fora.test(e))mail=mail||"mailto:"+e;continue}
+    if(!/^https?:/i.test(h)||host(h)===host(u)||fora.test(host(h))||/share|sharer/i.test(h))continue;
+    const bloco=a.closest("p,li,div");
+    if(chave.test(a.textContent+" "+h+" "+(bloco&&bloco.textContent.length<300?bloco.textContent:"")))return h;
+  }
+  if(mail)return mail;
+  const e=(corpo.textContent.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0];
+  return e&&!fora.test(e)?"mailto:"+e:"";
+}
 async function viaProxy(u){
   const r=await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u));
   if(!r.ok)throw new Error("proxy");
   const h=(await r.text()).replace(/<\/(p|div|li|h[1-6]|tr)>|<br\s*\/?>/gi,"$&\n"),d=new DOMParser().parseFromString(h,"text/html");
   const tit=((d.querySelector("h1.post-title,h1.entry-title,.post-title,article h1,main h1,h1")||{}).textContent||(d.querySelector('meta[property="og:title"]')||{content:""}).content||"").replace(/\s+/g," ").trim();
   d.querySelectorAll("script,style,nav,footer,header,noscript,svg,form").forEach(n=>n.remove());
+  oficial[u]=contactoDoPost(d.querySelector(".post-body,.entry-content,article,main")||d.body,u);
   d.querySelectorAll("a[href]").forEach(a=>{const hr=a.getAttribute("href")||"";if(/^(https?:|mailto:)/i.test(hr)&&a.textContent.trim()!==hr)a.textContent=a.textContent.trim()+" ("+hr+")"});
   const el=d.querySelector(".post-body,article,main")||d.body;
   return (tit?"Título: "+tit+"\n":"")+(el.textContent||"").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
@@ -289,9 +308,12 @@ async function extrairLink(u){
   if(!/^https?:\/\/\S+$/i.test(u))throw new Error("Cole um link completo, a começar por http:// ou https://");
   let t="";
   try{t=await viaGemini(u)}catch(_){}
-  if(!t||t.length<80){try{t=await viaProxy(u)}catch(_){}}
+  // a página é sempre lida directamente, para apanhar o link que está no post
+  let pt="";try{pt=await viaProxy(u)}catch(_){}
+  if(!t||t.length<80)t=pt;
   if(!t||t.length<80)throw new Error("Não consegui ler este link (pode exigir login ou bloquear a leitura). Abra a página, copie o texto da vaga e cole-o na caixa acima.");
-  return t.slice(0,15000);
+  const c=oficial[u];
+  return t.slice(0,14700)+(c?"\nCandidaturas: "+c.replace(/^mailto:/,""):"");
 }
 $("lkb").onclick=async()=>{
   const m=$("msg"),b=$("lkb"),o=b.textContent;m.textContent="";b.disabled=true;b.textContent="A ler...";
@@ -537,15 +559,16 @@ $("hrs").onchange=async e=>{
 function garantirContacto(h,pag){
   return h.replace(/(<h2>Como candidatar-se<\/h2>)([\s\S]*?)(?=<p[^>]*>(?:(?!<\/p>)[\s\S])*?DATA DE VALIDADE|<h2|$)/,(_,tit,sec)=>{
     if(sec.includes('class="btn-cand"'))return tit+sec;
-    const mail=(sec.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0];
+    const mail=(sec.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0]||(/^mailto:/.test(pag||"")?pag.slice(7):"");
     const site=(sec.match(/href\s*=\s*["'](https?:[^"']+)/i)||[])[1]||(sec.match(/https?:\/\/[^\s"'<>]+[^\s"'<>.,;:)]/i)||[])[0];
     const orig=/^https?:\/\/[^\s"'<>]+$/i.test(pag||"")?pag.replace(/&/g,"&amp;"):"";
     const url=site||(mail?"mailto:"+mail:orig);
-    if(!url)return tit+sec;
     // sai o parágrafo que é só o link (o botão substitui-o) e, sem contacto, a frase a dizer que não há
     let txt=sec.replace(/<p[^>]*>\s*<a\s[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*\.?\s*<\/p>/gi,"");
     if(!site&&!mail)txt=txt.replace(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?n[aã]o\s+(apresenta|indica|fornece|disponibiliza|menciona|inclui|especifica|refere)(?:(?!<\/p>)[\s\S])*?(liga[cç][aã]o|link|e-?mail|correio|endere[cç]o|contacto)(?:(?!<\/p>)[\s\S])*?<\/p>/gi,"");
     txt=txt.trim();
+    // sem nenhum link: nunca publica a frase "não há contacto"; o aviso pede o link da página
+    if(!url)return tit+"\n"+(txt||"<p>Prepare o seu currículo e os documentos pedidos no anúncio.</p>")+"\n";
     if(!txt)txt='<p>'+(site?"Prepare o seu currículo e os documentos pedidos no anúncio. Depois, clique no botão abaixo e siga as indicações para submeter a candidatura."
       :mail?"Prepare o seu currículo e os documentos pedidos no anúncio e envie-os para o e-mail <b>"+mail+"</b>. No assunto, indique a vaga a que se candidata."
       :"Clique no botão abaixo para abrir o anúncio. Leia-o com atenção, prepare o seu currículo e os documentos pedidos e siga as indicações de candidatura.")+'</p>';
@@ -620,8 +643,13 @@ function salvarRes(){if(!$("res").hidden)ls.set("mz_result",JSON.stringify({t:$(
 
 $("go").onclick=async()=>{
   const m=$("msg"),b=$("go");m.textContent="";
+  // link colado sozinho na caixa do texto: passa para o campo do link
+  if(/^\s*https?:\/\/\S+\s*$/i.test($("src").value)){$("lnk").value=$("src").value.trim();$("src").value=""}
   const L=$("lnk").value.trim();
   if(!$("src").value.trim()&&!imgs.length&&!L){m.textContent="Cole o texto da vaga, um link ou anexe uma foto.";return}
+  // sem link nem e-mail no texto, pede o link da página (carregar outra vez gera sem ele)
+  const s0=$("src").value;
+  if(!L&&!/https?:\/\/|[\w.+-]+@[\w-]+\./i.test(s0)&&$("go").dataset.semLink!==s0+imgs.length){$("go").dataset.semLink=s0+imgs.length;m.textContent="Falta o link: cole no campo \"link da vaga\" o endereço da página do anúncio e carregue em Gerar.";$("lnk").focus();return}
   b.disabled=true;b.textContent="A gerar...";
   try{
     if(!$("src").value.trim()&&!imgs.length&&L){b.textContent="A ler o link...";$("src").value=await extrairLink(L);salvarRasc();b.textContent="A gerar..."}
@@ -632,12 +660,20 @@ $("go").onclick=async()=>{
       b.textContent="A rever...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Está a ver a primeira versão."}}
     }
-    r.pagina=L;
+    r.pagina=oficial[L]||L||(txt.match(/https?:\/\/[^\s"'<>()]+[^\s"'<>().,;:]/i)||[""])[0];
     show(r,extra);
+    $("lnk").dataset.usado="1";
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
   b.disabled=false;b.textContent="Gerar publicação";
 };
-$("clr").onclick=()=>{fonte="";mud=null;ERR=[];$("src").value="";$("lnk").value="";$("lks").value="";ls.set(DK,"");ls.set("mz_result","");imgs=[];$("pic").value="";$("th").textContent="";$("res").hidden=true;$("msg").textContent=""};
+// colar um link gera logo a publicação; depois de uma vaga gerada, saem o texto ou o link antigos
+$("lnk").addEventListener("paste",()=>setTimeout(()=>{
+  if($("go").disabled||!/^https?:\/\/\S+$/i.test($("lnk").value.trim()))return;
+  if($("lnk").dataset.usado){$("src").value="";delete $("lnk").dataset.usado}
+  salvarRasc();$("go").click();
+},0));
+$("src").addEventListener("paste",()=>{if($("lnk").dataset.usado){$("lnk").value="";delete $("lnk").dataset.usado}});
+$("clr").onclick=()=>{delete $("lnk").dataset.usado;fonte="";mud=null;ERR=[];$("src").value="";$("lnk").value="";$("lks").value="";ls.set(DK,"");ls.set("mz_result","");imgs=[];$("pic").value="";$("th").textContent="";$("res").hidden=true;$("msg").textContent=""};
 
 let falhos=[];
 $("lkg").onclick=async()=>{
@@ -650,7 +686,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      r.pagina=us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      r.pagina=oficial[us[i]]||us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }
