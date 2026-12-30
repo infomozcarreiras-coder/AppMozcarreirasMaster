@@ -533,6 +533,26 @@ $("hrs").onchange=async e=>{
   e.target.value="";
 };
 
+// "Como candidatar-se" tem sempre instruções e um botão com o link; sem contacto, usa a página de onde veio o anúncio
+function garantirContacto(h,pag){
+  return h.replace(/(<h2>Como candidatar-se<\/h2>)([\s\S]*?)(?=<p[^>]*>(?:(?!<\/p>)[\s\S])*?DATA DE VALIDADE|<h2|$)/,(_,tit,sec)=>{
+    if(sec.includes('class="btn-cand"'))return tit+sec;
+    const mail=(sec.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[])[0];
+    const site=(sec.match(/href\s*=\s*["'](https?:[^"']+)/i)||[])[1]||(sec.match(/https?:\/\/[^\s"'<>]+[^\s"'<>.,;:)]/i)||[])[0];
+    const orig=/^https?:\/\/[^\s"'<>]+$/i.test(pag||"")?pag.replace(/&/g,"&amp;"):"";
+    const url=site||(mail?"mailto:"+mail:orig);
+    if(!url)return tit+sec;
+    // sai o parágrafo que é só o link (o botão substitui-o) e, sem contacto, a frase a dizer que não há
+    let txt=sec.replace(/<p[^>]*>\s*<a\s[^>]*>(?:(?!<\/a>)[\s\S])*<\/a>\s*\.?\s*<\/p>/gi,"");
+    if(!site&&!mail)txt=txt.replace(/<p[^>]*>(?:(?!<\/p>)[\s\S])*?n[aã]o\s+(apresenta|indica|fornece|disponibiliza|menciona|inclui|especifica|refere)(?:(?!<\/p>)[\s\S])*?(liga[cç][aã]o|link|e-?mail|correio|endere[cç]o|contacto)(?:(?!<\/p>)[\s\S])*?<\/p>/gi,"");
+    txt=txt.trim();
+    if(!txt)txt='<p>'+(site?"Prepare o seu currículo e os documentos pedidos no anúncio. Depois, clique no botão abaixo e siga as indicações para submeter a candidatura."
+      :mail?"Prepare o seu currículo e os documentos pedidos no anúncio e envie-os para o e-mail <b>"+mail+"</b>. No assunto, indique a vaga a que se candidata."
+      :"Clique no botão abaixo para abrir o anúncio. Leia-o com atenção, prepare o seu currículo e os documentos pedidos e siga as indicações de candidatura.")+'</p>';
+    const rot=site?"Candidatar-se agora":mail?"Enviar candidatura por e-mail":"Ver anúncio e candidatar-se";
+    return tit+"\n"+txt+'\n<p style="text-align:center"><a class="btn-cand" href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#005944;color:#ffffff;padding:12px 24px;border-radius:6px;font-weight:bold;text-decoration:none">'+rot+'</a></p>\n';
+  });
+}
 function validar(r){
   // o emoji do calendário não aceita cor: troca-se pelo ícone de calendário do tema (Bootstrap Icons)
   if(r&&typeof r.html==="string")r.html=r.html.replace(/📅\s*/g,'<i class="bi bi-calendar-event" aria-hidden="true" style="color:#005944;font-size:inherit;margin-right:6px"></i>');
@@ -540,6 +560,7 @@ function validar(r){
   if(r&&typeof r.html==="string")r.html=r.html.replace(/<h2>\s*(?:Principais )?(?:Responsabilidades|Atribuições|Actividades)[^<]*<\/h2>/gi,"<h2>Funções</h2>");
   // em "Como candidatar-se" a data fica só na linha final
   if(r&&typeof r.html==="string")r.html=r.html.replace(/(<h2>Como candidatar-se<\/h2>\s*<p>)\s*<(b|strong)>[^<]*(?:candidatur|prazo)[^<]*\d[^<]*<\/\2>[.,;:]?\s*(.)/i,(_,ini,__,c)=>ini+(c==="<"?c:c.toUpperCase()));
+  if(r&&typeof r.html==="string")r.html=garantirContacto(r.html,r.pagina);
   const w=[];
   let m=String(r.marcadores||"").replace(/\s*,\s*/g,",").replace(/^,+|,+$/g,"");
   m=padronizar(m,w);
@@ -558,7 +579,7 @@ function validar(r){
     if(a!==b)w.push("A tag <"+g+"> está aberta "+a+"x e fechada "+b+"x no HTML.");
   });
   if(/<li>\s*;?\s*<\/li>/.test(h))w.push("Há item de lista vazio no HTML.");
-  if(!/href=/.test(h))w.push("O HTML não tem link ou e-mail de candidatura (ignore se a entrega for presencial).");
+  if(!/href=/.test(h))w.push("Falta o link de candidatura: cole o link da página do anúncio no campo do link e gere de novo.");
   if(!/<h2>Como candidatar-se<\/h2>/.test(h))w.push("Falta o bloco \"Como candidatar-se\".");
   if(!/DATA DE VALIDADE:/.test(h))w.push("Falta a linha \"DATA DE VALIDADE\".");
   locais("",h).forEach(x=>w.push(x));
@@ -611,6 +632,7 @@ $("go").onclick=async()=>{
       b.textContent="A rever...";
       const r1=r,RP=[{text:rPrompt(txt,r)},...imgs];mud=null;try{r=await call(RP,REVMODEL);mud=mudancas(r1,r)}catch(_){try{r=await call(RP,MODEL);mud=mudancas(r1,r)}catch(_2){extra="A revisão extra não foi concluída. Está a ver a primeira versão."}}
     }
+    r.pagina=L;
     show(r,extra);
   }catch(e){m.textContent=emsg(e,"Não foi possível gerar agora.")}
   b.disabled=false;b.textContent="Gerar publicação";
@@ -628,7 +650,7 @@ $("lkg").onclick=async()=>{
     try{
       const txt=limpar(await extrairLink(us[i]));let r=await call([{text:pPrompt(txt)}]);
       if($("rev").checked){const RP=[{text:rPrompt(txt,r)}];try{r=await call(RP,REVMODEL)}catch(_){try{r=await call(RP,MODEL)}catch(_2){}}}
-      const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
+      r.pagina=us[i];const v=validar(r);fila.push({t:v.t,l:v.m,h:v.h});salvarHist({t:v.t,l:v.m,h:v.h});ult={r,txt};ok++;
     }catch(e){fal.push(us[i])}
     await dormir(1500);
   }
