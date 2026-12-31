@@ -35,7 +35,7 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd"
     }
    ],
-   "actualizado": "2026-12-31T22:17:44.951Z"
+   "actualizado": "2026-12-31T22:19:55.465Z"
   },
   {
    "nome": "InfoJobs",
@@ -194,7 +194,7 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12331661.aspx"
     }
    ],
-   "actualizado": "2026-12-31T22:17:45.847Z"
+   "actualizado": "2026-12-31T22:19:57.723Z"
   },
   {
    "nome": "Empregos.com.br",
@@ -341,7 +341,7 @@
      "candidatura": "https://www.empregos.com.br/vaga/12127021/auxiliar-de-logistica-em-pouso-alegre-mg"
     }
    ],
-   "actualizado": "2026-12-31T22:17:49.315Z"
+   "actualizado": "2026-12-31T22:20:01.466Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -520,7 +520,7 @@
      "candidatura": "https://riovagas.com.br/riovagas/tecnico-em-seguranca-do-trabalho-i-segmento-portuario-r-3-13740-itaguai-2-vagas/"
     }
    ],
-   "actualizado": "2026-12-31T22:18:23.894Z"
+   "actualizado": "2026-12-31T22:20:38.919Z"
   },
   {
    "nome": "PCI Concursos",
@@ -541,12 +541,20 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2026-12-31T22:18:26.029Z"
+   "actualizado": "2026-12-31T22:20:42.593Z"
   },
   {
    "nome": "Gupy",
    "url": "https://portal.gupy.io/",
    "vagas": [
+    {
+     "titulo": "|LOJAS RENNER| Assistente de Produtos Financeiros -SH Dom Pedro Campinas - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEwNzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-03-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEwNzksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
     {
      "titulo": "|LOJAS RENNER| Auxiliar de Estoque - Shopping Eldorado / São Paulo - SP - Lojas Renner",
      "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEwNzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
@@ -682,17 +690,9 @@
      "validade": "2027-03-01",
      "recolhida": "2026-12-31",
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTA5ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( MANDAQUI - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTA5ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-31",
-     "validade": "2027-03-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTA5ODIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2026-12-31T22:18:26.523Z"
+   "actualizado": "2026-12-31T22:20:43.644Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -779,7 +779,7 @@
      "candidatura": "https://monacoatacado.vagas.solides.com.br/vaga/972384"
     }
    ],
-   "actualizado": "2026-12-31T22:18:31.210Z"
+   "actualizado": "2026-12-31T22:20:51.287Z"
   },
   {
    "nome": "Catho",
@@ -926,7 +926,7 @@
      "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902730"
     }
    ],
-   "actualizado": "2026-12-31T22:18:31.562Z"
+   "actualizado": "2026-12-31T22:20:52.265Z"
   },
   {
    "nome": "CIEE",
@@ -1053,7 +1053,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2026-12-31T22:18:33.025Z"
+   "actualizado": "2026-12-31T22:20:54.383Z"
   },
   {
    "nome": "LinkedIn",
