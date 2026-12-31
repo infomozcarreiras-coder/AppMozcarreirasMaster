@@ -35,7 +35,7 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd"
     }
    ],
-   "actualizado": "2026-12-31T01:59:09.105Z"
+   "actualizado": "2026-12-31T09:27:30.432Z"
   },
   {
    "nome": "InfoJobs",
@@ -333,7 +333,7 @@
      "candidatura": "https://www.empregos.com.br/vaga/12124813/eletromecanico-em-abadia-de-goias-go"
     }
    ],
-   "actualizado": "2026-12-31T01:59:14.146Z"
+   "actualizado": "2026-12-31T09:27:35.642Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -533,12 +533,84 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2026-12-31T01:59:51.981Z"
+   "actualizado": "2026-12-31T09:28:10.814Z"
   },
   {
    "nome": "Gupy",
    "url": "https://portal.gupy.io/",
    "vagas": [
+    {
+     "titulo": "|LOJAS RENNER| Assistente de Loja (Intermitente) - Shopping Belo Horizonte - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwOTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-02-10",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwOTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "|LOJAS RENNER| Assistente de Loja - Shopping Belo Horizonte - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-02-28",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwOTEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "|LOJAS RENNER| Auxiliar de Estoque - Shopping Belo Horizonte - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-01-15",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTAwODUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - CURITIBA/PR) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-03-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "TECNICO SUPORTE I - ADMINISTRADOR DE REDES",
+     "link": "https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-01-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://vagasstefanini.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - PONTA GROSSA/PR) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-03-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - PONTA GROSSA/PR) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-03-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwNzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Pessoa Assessora de Atendimento | Hipercentro BH/MG - Lojas Grupo Casas Bahia",
+     "link": "https://lojasgrupocasasbahia.gupy.io/job/eyJqb2JJZCI6MTMwODkzNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-02-28",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasgrupocasasbahia.gupy.io/job/eyJqb2JJZCI6MTMwODkzNDIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "Pessoa Assessora de Atendimento | Hipercentro BH/MG - Lojas Grupo Casas Bahia",
+     "link": "https://lojasgrupocasasbahia.gupy.io/job/eyJqb2JJZCI6MTMwODkxNjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2026-12-31",
+     "validade": "2027-02-28",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://lojasgrupocasasbahia.gupy.io/job/eyJqb2JJZCI6MTMwODkxNjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
     {
      "titulo": "Gerente de Riscos e Controles Internos Pleno (590391) - GPA",
      "link": "https://corporacaogpa.gupy.io/job/eyJqb2JJZCI6MTMwNjc4MTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
@@ -626,81 +698,9 @@
      "validade": "2027-04-01",
      "recolhida": "2026-12-31",
      "candidatura": "https://passaporte-franquias-cvc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( CIDADE LIDER - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-31",
-     "validade": "2027-03-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "APRENDIZ | SÃO MIGUEL/SP - Unidas",
-     "link": "https://unidas.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-31",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://unidas.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMDcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Pessoa Assistente de Planejamento e Controle Onshore - Qualidados",
-     "link": "https://qualidados.gupy.io/job/eyJqb2JJZCI6MTMwNzg2MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-01-30",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://qualidados.gupy.io/job/eyJqb2JJZCI6MTMwNzg2MzMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Auxiliar Administrativo - Smurfit Westrock Brasil",
-     "link": "https://westrock.gupy.io/job/eyJqb2JJZCI6MTMwODk3ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://westrock.gupy.io/job/eyJqb2JJZCI6MTMwODk3ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Faturista - Smurfit Westrock Brasil",
-     "link": "https://westrock.gupy.io/job/eyJqb2JJZCI6MTMwODk5MzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://westrock.gupy.io/job/eyJqb2JJZCI6MTMwODk5MzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "Pessoa Fiscal de Campo SR Offshore - Qualidados",
-     "link": "https://qualidados.gupy.io/job/eyJqb2JJZCI6MTMwODA5OTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-01-13",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://qualidados.gupy.io/job/eyJqb2JJZCI6MTMwODA5OTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( CIDADE LIDER - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTAwMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( CIDADE LIDER - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODk5OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwODk5OTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "CONSULTOR COMERCIAL VENDAS LIVRE| MATRIZ SÃO PAULO/SP - Unidas",
-     "link": "https://unidas.gupy.io/job/eyJqb2JJZCI6MTMwODk5ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2026-12-30",
-     "validade": "2027-02-28",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://unidas.gupy.io/job/eyJqb2JJZCI6MTMwODk5ODYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2026-12-31T01:59:52.608Z"
+   "actualizado": "2026-12-31T09:28:12.769Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -769,41 +769,199 @@
      "candidatura": "https://gruporeisalves.vagas.solides.com.br/vaga/972062"
     },
     {
-     "titulo": "Conferente de CD - COCATREL",
-     "link": "https://cocatrel.vagas.solides.com.br/vaga/cFkxk5tH9Z",
-     "publicado": "2026-12-30",
-     "recolhida": "2026-12-30",
-     "candidatura": "https://cocatrel.vagas.solides.com.br/vaga/cFkxk5tH9Z"
-    },
-    {
      "titulo": "Advogado Cível Pleno - MARCELO TOSTES ADVOGADOS ASSOCIADOS",
      "link": "https://mtostesadv.vagas.solides.com.br/vaga/972067",
      "publicado": "2026-12-30",
      "validade": "2027-01-08",
      "recolhida": "2026-12-30",
      "candidatura": "https://mtostesadv.vagas.solides.com.br/vaga/972067"
+    },
+    {
+     "titulo": "Zeladora - Unidade Matriz - SIMONE BIASI KRAEMER LTDA",
+     "link": "https://supermercadokraemer.vagas.solides.com.br/vaga/972068",
+     "publicado": "2026-12-30",
+     "validade": "2027-01-15",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://supermercadokraemer.vagas.solides.com.br/vaga/972068"
     }
    ],
-   "actualizado": "2026-12-31T01:59:58.192Z"
+   "actualizado": "2026-12-31T09:28:20.646Z"
   },
   {
    "nome": "Catho",
    "url": "https://www.catho.com.br/vagas/",
    "vagas": [
     {
-     "titulo": "Consultor de Vendas Externo",
-     "link": "https://www.catho.com.br/vagas/consultor-de-vendas-externo/39891379",
+     "titulo": "Analista de Qualidade",
+     "link": "https://www.catho.com.br/vagas/analista-de-qualidade/39897311",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/analista-de-qualidade/39897311"
+    },
+    {
+     "titulo": "Gerente de Unidade - Início Imediato - Shopping Taboão",
+     "link": "https://www.catho.com.br/vagas/gerente-de-unidade-inicio-imediato-shopping-taboao/39895596",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/gerente-de-unidade-inicio-imediato-shopping-taboao/39895596"
+    },
+    {
+     "titulo": "SEPARADOR DE MATERIAIS",
+     "link": "https://www.catho.com.br/vagas/separador-de-materiais/39895617",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/separador-de-materiais/39895617"
+    },
+    {
+     "titulo": "Especialista em Atendimento Ecommerce",
+     "link": "https://www.catho.com.br/vagas/especialista-em-atendimento-ecommerce/39897313",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/especialista-em-atendimento-ecommerce/39897313"
+    },
+    {
+     "titulo": "Atendimento ao Cliente",
+     "link": "https://www.catho.com.br/vagas/atendimento-ao-cliente/39897320",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-ao-cliente/39897320"
+    },
+    {
+     "titulo": "Profissional de Telecomunicação Receptivo Segunda à Sexta",
+     "link": "https://www.catho.com.br/vagas/profissional-de-telecomunicacao-receptivo-segunda-a-sexta/39897316",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/profissional-de-telecomunicacao-receptivo-segunda-a-sexta/39897316"
+    },
+    {
+     "titulo": "Agente de Atendimento a Clientes Taboão da Serra",
+     "link": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39897317",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39897317"
+    },
+    {
+     "titulo": "Atendimento com Vendas Segunda à sexta com comissões",
+     "link": "https://www.catho.com.br/vagas/atendimento-com-vendas-segunda-a-sexta-com-comissoes/39897318",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-com-vendas-segunda-a-sexta-com-comissoes/39897318"
+    },
+    {
+     "titulo": "Telemarketing possibilidade home office segunda à sexta",
+     "link": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39897319",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39897319"
+    },
+    {
+     "titulo": "Atendimento Chat BH Com possibilidade de home office",
+     "link": "https://www.catho.com.br/vagas/atendimento-chat-bh-com-possibilidade-de-home-office/39897314",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-chat-bh-com-possibilidade-de-home-office/39897314"
+    },
+    {
+     "titulo": "Telemarketing receptivo 5x2 (possibilidade de home office) prado/bh",
+     "link": "https://www.catho.com.br/vagas/telemarketing-receptivo-5x2-possibilidade-de-home-office-pradobh/39897315",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/telemarketing-receptivo-5x2-possibilidade-de-home-office-pradobh/39897315"
+    },
+    {
+     "titulo": "AUXLIAR DE PERECIVEIS (PCD)",
+     "link": "https://www.catho.com.br/vagas/auxliar-de-pereciveis-pcd/39895612",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/auxliar-de-pereciveis-pcd/39895612"
+    },
+    {
+     "titulo": "AUXLIAR DE PERECIVEIS (PCD)",
+     "link": "https://www.catho.com.br/vagas/auxliar-de-pereciveis-pcd/39895618",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/auxliar-de-pereciveis-pcd/39895618"
+    },
+    {
+     "titulo": "Analista de Qualidade",
+     "link": "https://www.catho.com.br/vagas/analista-de-qualidade/39895604",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/analista-de-qualidade/39895604"
+    },
+    {
+     "titulo": "APN Coordenador (a) de Geotecnia",
+     "link": "https://www.catho.com.br/vagas/apn-coordenador-a-de-geotecnia/39897321",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/apn-coordenador-a-de-geotecnia/39897321"
+    },
+    {
+     "titulo": "VIGILANTE PATRIMONIAL HORISTA - LAGOA DO BARRO DO PIAUÍ - PI - ID: 26000MVI",
+     "link": "https://www.catho.com.br/vagas/vigilante-patrimonial-horista-lagoa-do-barro-do-piaui-pi-id-26000mvi/39897325",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/vigilante-patrimonial-horista-lagoa-do-barro-do-piaui-pi-id-26000mvi/39897325"
+    },
+    {
+     "titulo": "VIGILANTE PATRIMONIAL INTERMITENTE - OEIRAS - PI - ID: 26000Q2T",
+     "link": "https://www.catho.com.br/vagas/vigilante-patrimonial-intermitente-oeiras-pi-id-26000q2t/39897327",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/vigilante-patrimonial-intermitente-oeiras-pi-id-26000q2t/39897327"
+    },
+    {
+     "titulo": "Analista de Planejamento e Controle Financeiro Júnior",
+     "link": "https://www.catho.com.br/vagas/analista-de-planejamento-e-controle-financeiro-junior/39888380",
      "publicado": "2026-12-30",
      "recolhida": "2026-12-31",
-     "candidatura": "https://www.catho.com.br/vagas/consultor-de-vendas-externo/39891379"
+     "candidatura": "https://www.catho.com.br/vagas/analista-de-planejamento-e-controle-financeiro-junior/39888380"
+    },
+    {
+     "titulo": "Médico de Saúde da Família",
+     "link": "https://www.catho.com.br/vagas/medico-de-saude-da-familia/39891063",
+     "publicado": "2026-12-30",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/medico-de-saude-da-familia/39891063"
+    },
+    {
+     "titulo": "Coordenador de Operações - Higienização/Limpeza",
+     "link": "https://www.catho.com.br/vagas/coordenador-de-operacoes-higienizacaolimpeza/39893763",
+     "publicado": "2026-12-30",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/coordenador-de-operacoes-higienizacaolimpeza/39893763"
     }
    ],
-   "actualizado": "2026-12-31T01:59:59.664Z"
+   "actualizado": "2026-12-31T09:28:23.487Z"
   },
   {
    "nome": "CIEE",
    "url": "https://portal.ciee.org.br/",
    "vagas": [
+    {
+     "titulo": "Estágio - Indústria - TÉC. - Santo André - código 6335419",
+     "link": "https://portal.ciee.org.br/",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://portal.ciee.org.br/"
+    },
+    {
+     "titulo": "Estágio - Ensino Médio - Santo André - código 6335418",
+     "link": "https://portal.ciee.org.br/",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://portal.ciee.org.br/"
+    },
+    {
+     "titulo": "Estágio - Campo do direito - São Bernardo do Campo - código 6335416",
+     "link": "https://portal.ciee.org.br/",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://portal.ciee.org.br/"
+    },
+    {
+     "titulo": "Estágio - Elétrica-Eletrônica - Santo André - código 6335415",
+     "link": "https://portal.ciee.org.br/",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://portal.ciee.org.br/"
+    },
     {
      "titulo": "Estágio - Ensino Médio - Birigüi - código 6335411",
      "link": "https://portal.ciee.org.br/",
@@ -899,33 +1057,9 @@
      "link": "https://portal.ciee.org.br/",
      "recolhida": "2026-12-30",
      "candidatura": "https://portal.ciee.org.br/"
-    },
-    {
-     "titulo": "Estágio - Logística - TÉC. - MANAUS - código 6335333",
-     "link": "https://portal.ciee.org.br/",
-     "recolhida": "2026-12-30",
-     "candidatura": "https://portal.ciee.org.br/"
-    },
-    {
-     "titulo": "Estágio - Informática - Rio de Janeiro - código 6335332",
-     "link": "https://portal.ciee.org.br/",
-     "recolhida": "2026-12-30",
-     "candidatura": "https://portal.ciee.org.br/"
-    },
-    {
-     "titulo": "Estágio - Educação - Cabo Frio - código 6335313",
-     "link": "https://portal.ciee.org.br/",
-     "recolhida": "2026-12-30",
-     "candidatura": "https://portal.ciee.org.br/"
-    },
-    {
-     "titulo": "Aprendiz - Rio de Janeiro - código 6335312",
-     "link": "https://portal.ciee.org.br/",
-     "recolhida": "2026-12-30",
-     "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2026-12-31T02:00:01.400Z"
+   "actualizado": "2026-12-31T09:28:25.414Z"
   },
   {
    "nome": "LinkedIn",
