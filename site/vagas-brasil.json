@@ -17,30 +17,38 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2841675/auxiliar-comercial"
     },
     {
-     "titulo": "Auxiliar Logístico (Repr. de Envios I)",
-     "link": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i",
+     "titulo": "Estágio Administrativo - Cotia/SP",
+     "link": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp",
      "recolhida": "2026-12-31",
-     "candidatura": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i"
+     "candidatura": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp"
     },
     {
-     "titulo": "Auxiliar de Logística - Campinas",
-     "link": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas",
+     "titulo": "Estagio Administrativo - Maringá",
+     "link": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa",
      "recolhida": "2026-12-31",
-     "candidatura": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas"
+     "candidatura": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa"
     },
     {
-     "titulo": "Analista Administrativo de Manutenção (Pcd)",
-     "link": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd",
+     "titulo": "Auxiliar de Logística - Cajamar",
+     "link": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar",
      "recolhida": "2026-12-31",
-     "candidatura": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd"
+     "candidatura": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
     }
    ],
-   "actualizado": "2026-12-31T22:19:55.465Z"
+   "actualizado": "2026-12-31T22:50:21.038Z"
   },
   {
    "nome": "InfoJobs",
    "url": "https://www.infojobs.com.br/empregos.aspx",
    "vagas": [
+    {
+     "titulo": "Auxiliar De Serviços De Alimentação | Limpeza",
+     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-alimentacao-limpeza-em-sao-paulo__12339803.aspx",
+     "publicado": "2026-12-31",
+     "validade": "2027-04-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-alimentacao-limpeza-em-sao-paulo__12339803.aspx"
+    },
     {
      "titulo": "Auxiliar Administrativo",
      "link": "https://www.infojobs.com.br/vaga-de-auxiliar-administrativo-em-sao-paulo__12339794.aspx",
@@ -106,14 +114,6 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-ajudante-padaria-jaguare-em-sao-paulo__12339749.aspx"
     },
     {
-     "titulo": "Separador De Mercadorias - ATUAR EM BARUERI",
-     "link": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx"
-    },
-    {
      "titulo": "Operador De Loja – BRAS - ATUAR COM LOJA DE PRESENTES",
      "link": "https://www.infojobs.com.br/vaga-de-operador-loja-bras-atuar-loja-presentes-em-sao-paulo__12339747.aspx",
      "publicado": "2026-12-31",
@@ -130,6 +130,14 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-feminino-itapevi-em-sao-paulo__12339748.aspx"
     },
     {
+     "titulo": "Separador De Mercadorias - ATUAR EM BARUERI",
+     "link": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx",
+     "publicado": "2026-12-31",
+     "validade": "2027-04-01",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx"
+    },
+    {
      "titulo": "Ajudante Geral - PRODUÇÃO - Barueri",
      "link": "https://www.infojobs.com.br/vaga-de-ajudante-geral-producao-barueri-em-sao-paulo__12339744.aspx",
      "publicado": "2026-12-31",
@@ -144,14 +152,6 @@
      "validade": "2027-04-01",
      "recolhida": "2026-12-31",
      "candidatura": "https://www.infojobs.com.br/vaga-de-manobrista-em-sao-paulo__12339743.aspx"
-    },
-    {
-     "titulo": "Atendente De Ouvidoria – Produto: Banco Daycoval",
-     "link": "https://www.infojobs.com.br/vaga-de-atendente-ouvidoria-produto-banco-daycoval-em-sao-paulo__12339742.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-atendente-ouvidoria-produto-banco-daycoval-em-sao-paulo__12339742.aspx"
     },
     {
      "titulo": "VENDEDOR (A) - SHOPPING PATIO PAULISTA",
@@ -194,7 +194,7 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12331661.aspx"
     }
    ],
-   "actualizado": "2026-12-31T22:19:57.723Z"
+   "actualizado": "2026-12-31T22:50:23.425Z"
   },
   {
    "nome": "Empregos.com.br",
@@ -341,7 +341,7 @@
      "candidatura": "https://www.empregos.com.br/vaga/12127021/auxiliar-de-logistica-em-pouso-alegre-mg"
     }
    ],
-   "actualizado": "2026-12-31T22:20:01.466Z"
+   "actualizado": "2026-12-31T22:50:27.374Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -359,6 +359,14 @@
    "nome": "RioVagas",
    "url": "https://riovagas.com.br/",
    "vagas": [
+    {
+     "titulo": "Vendedor(a) Interno – Clínica de Odontologia – R$ 1.750,00 – Nova Iguaçu – 5 vagas",
+     "link": "https://riovagas.com.br/riovagas/consultor-de-vendas-interno-clinica-de-odontologia-r-1-75000-nova-iguacu-5-vagas/",
+     "publicado": "2026-12-31",
+     "validade": "2027-01-15",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://riovagas.com.br/riovagas/consultor-de-vendas-interno-clinica-de-odontologia-r-1-75000-nova-iguacu-5-vagas/"
+    },
     {
      "titulo": "Operador(a) de Call Center – Plano de Assistência Funeral – R$ 1.621,00 – Marechal Hermes – 3 vagas",
      "link": "https://riovagas.com.br/riovagas/operador-de-callcenter-plano-de-assistencia-funeral-r-1-62100-marechal-hermes-3-vagas/",
@@ -510,17 +518,9 @@
      "validade": "2027-01-15",
      "recolhida": "2026-12-31",
      "candidatura": "https://riovagas.com.br/riovagas/motorista-cat-d-gestao-de-residuos-ate-r-2-80000-bonsucesso-5-vagas/"
-    },
-    {
-     "titulo": "Técnico(a) em Segurança do Trabalho – Serviços Portuários – R$ 3.137,40 – Itaguaí – 2 vagas",
-     "link": "https://riovagas.com.br/riovagas/tecnico-em-seguranca-do-trabalho-i-segmento-portuario-r-3-13740-itaguai-2-vagas/",
-     "publicado": "2026-12-31",
-     "validade": "2027-01-15",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://riovagas.com.br/riovagas/tecnico-em-seguranca-do-trabalho-i-segmento-portuario-r-3-13740-itaguai-2-vagas/"
     }
    ],
-   "actualizado": "2026-12-31T22:20:38.919Z"
+   "actualizado": "2026-12-31T22:51:03.857Z"
   },
   {
    "nome": "PCI Concursos",
@@ -541,7 +541,7 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2026-12-31T22:20:42.593Z"
+   "actualizado": "2026-12-31T22:51:07.451Z"
   },
   {
    "nome": "Gupy",
@@ -692,7 +692,7 @@
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTA5ODMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2026-12-31T22:20:43.644Z"
+   "actualizado": "2026-12-31T22:51:08.443Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -779,7 +779,7 @@
      "candidatura": "https://monacoatacado.vagas.solides.com.br/vaga/972384"
     }
    ],
-   "actualizado": "2026-12-31T22:20:51.287Z"
+   "actualizado": "2026-12-31T22:51:16.321Z"
   },
   {
    "nome": "Catho",
@@ -814,11 +814,11 @@
      "candidatura": "https://www.catho.com.br/vagas/analista-financeiro-aruja-sp/39899080"
     },
     {
-     "titulo": "Supervisor de Operações de Restaurante",
-     "link": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942",
+     "titulo": "Ajudante Geral - Bomba Hidráulica",
+     "link": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038",
      "publicado": "2026-12-31",
      "recolhida": "2026-12-31",
-     "candidatura": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942"
+     "candidatura": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038"
     },
     {
      "titulo": "Analista de Qualidade",
@@ -826,13 +826,6 @@
      "publicado": "2026-12-31",
      "recolhida": "2026-12-31",
      "candidatura": "https://www.catho.com.br/vagas/analista-de-qualidade/39897311"
-    },
-    {
-     "titulo": "Ajudante Geral - Bomba Hidráulica",
-     "link": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038",
-     "publicado": "2026-12-31",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038"
     },
     {
      "titulo": "Auxiliar Administrativo",
@@ -868,6 +861,13 @@
      "publicado": "2026-12-31",
      "recolhida": "2026-12-31",
      "candidatura": "https://www.catho.com.br/vagas/analista-fiscal/39902735"
+    },
+    {
+     "titulo": "Supervisor de Operações de Restaurante",
+     "link": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942",
+     "publicado": "2026-12-31",
+     "recolhida": "2026-12-31",
+     "candidatura": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942"
     },
     {
      "titulo": "Consultor(a) de Vendas",
@@ -926,7 +926,7 @@
      "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902730"
     }
    ],
-   "actualizado": "2026-12-31T22:20:52.265Z"
+   "actualizado": "2026-12-31T22:51:17.076Z"
   },
   {
    "nome": "CIEE",
@@ -1053,7 +1053,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2026-12-31T22:20:54.383Z"
+   "actualizado": "2026-12-31T22:51:19.107Z"
   },
   {
    "nome": "LinkedIn",
