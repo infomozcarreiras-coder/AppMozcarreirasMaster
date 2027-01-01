@@ -11,10 +11,16 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2846002/analista-de-report-preparacao-de-reports-executivos-ato-brasil"
     },
     {
-     "titulo": "Estagiário Financeiro Administrativo",
-     "link": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo",
+     "titulo": "Estágio Administrativo - Cotia/SP",
+     "link": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo"
+     "candidatura": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp"
+    },
+    {
+     "titulo": "Estagio Administrativo - Maringá",
+     "link": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa"
     },
     {
      "titulo": "Auxiliar de Logística - Cajamar",
@@ -27,20 +33,86 @@
      "link": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva",
      "recolhida": "2027-01-01",
      "candidatura": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva"
-    },
-    {
-     "titulo": "Bombeiro Civil Industrial",
-     "link": "https://www.vagas.com.br/vagas/v2846470/bombeiro-civil-industrial",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2846470/bombeiro-civil-industrial"
     }
    ],
-   "actualizado": "2027-01-01T03:49:56.036Z"
+   "actualizado": "2027-01-01T07:01:59.821Z"
   },
   {
    "nome": "InfoJobs",
    "url": "https://www.infojobs.com.br/empregos.aspx",
    "vagas": [
+    {
+     "titulo": "Consultor De Atendimento| SAC",
+     "link": "https://www.infojobs.com.br/vaga-de-consultor-atendimento-sac-em-sao-paulo__12339819.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-consultor-atendimento-sac-em-sao-paulo__12339819.aspx"
+    },
+    {
+     "titulo": "Agente De Atendimento Ao Cliente Turismo",
+     "link": "https://www.infojobs.com.br/vaga-de-agente-atendimento-ao-cliente-turismo-em-sao-paulo__12339820.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-agente-atendimento-ao-cliente-turismo-em-sao-paulo__12339820.aspx"
+    },
+    {
+     "titulo": "Telecomunicação Receptivo - Segunda À Sexta",
+     "link": "https://www.infojobs.com.br/vaga-de-telecomunicacao-receptivo-segunda-sexta-em-sao-paulo__12339813.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-telecomunicacao-receptivo-segunda-sexta-em-sao-paulo__12339813.aspx"
+    },
+    {
+     "titulo": "Agente De Atendimento A Clientes - Taboão Da Serra",
+     "link": "https://www.infojobs.com.br/vaga-de-agente-atendimento-clientes-taboao-da-serra-em-sao-paulo__12339814.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-agente-atendimento-clientes-taboao-da-serra-em-sao-paulo__12339814.aspx"
+    },
+    {
+     "titulo": "Especialista Com Vendas - Segunda À Sexta Com Comissões",
+     "link": "https://www.infojobs.com.br/vaga-de-especialista-vendas-segunda-sexta-comissoes-em-sao-paulo__12339815.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-especialista-vendas-segunda-sexta-comissoes-em-sao-paulo__12339815.aspx"
+    },
+    {
+     "titulo": "Telemarketing - Possibilidade Home Office | SEGUNDA À SEXTA",
+     "link": "https://www.infojobs.com.br/vaga-de-telemarketing-possibilidade-home-office-segunda-sexta-em-sao-paulo__12339816.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-telemarketing-possibilidade-home-office-segunda-sexta-em-sao-paulo__12339816.aspx"
+    },
+    {
+     "titulo": "ATENDIMENTO RECEPTIVO |VENDAS CONSULTIVAS",
+     "link": "https://www.infojobs.com.br/vaga-de-atendimento-receptivo-vendas-consultivas-em-sao-paulo__12339818.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-atendimento-receptivo-vendas-consultivas-em-sao-paulo__12339818.aspx"
+    },
+    {
+     "titulo": "Atendimento Ao Cliente (SAC Receptivo)",
+     "link": "https://www.infojobs.com.br/vaga-de-atendimento-ao-cliente-sac-receptivo-em-sao-paulo__12339810.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-atendimento-ao-cliente-sac-receptivo-em-sao-paulo__12339810.aspx"
+    },
+    {
+     "titulo": "Op Telemarketing Receptivo Seg A Sex",
+     "link": "https://www.infojobs.com.br/vaga-de-op-telemarketing-receptivo-seg-sex-em-sao-paulo__12339811.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-op-telemarketing-receptivo-seg-sex-em-sao-paulo__12339811.aspx"
+    },
     {
      "titulo": "Auxiliar Suporte Help Desk - Barra Funda /Perdizes",
      "link": "https://www.infojobs.com.br/vaga-de-auxiliar-suporte-help-desk-barra-funda-perdizes-em-sao-paulo__12339806.aspx",
@@ -72,86 +144,6 @@
      "validade": "2027-04-01",
      "recolhida": "2026-12-31",
      "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-administrativo-em-sao-paulo__12339794.aspx"
-    },
-    {
-     "titulo": "Assistente De Instalação",
-     "link": "https://www.infojobs.com.br/vaga-de-assistente-instalacao-em-sao-paulo__12339787.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-assistente-instalacao-em-sao-paulo__12339787.aspx"
-    },
-    {
-     "titulo": "Vendedora Moda Feminina",
-     "link": "https://www.infojobs.com.br/vaga-de-vendedora-moda-feminina-em-sao-paulo__12339778.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-vendedora-moda-feminina-em-sao-paulo__12339778.aspx"
-    },
-    {
-     "titulo": "Gerente De TI #500",
-     "link": "https://www.infojobs.com.br/vaga-de-gerente-ti-500-em-sao-paulo__12339769.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-gerente-ti-500-em-sao-paulo__12339769.aspx"
-    },
-    {
-     "titulo": "Ajudante De Cozinha",
-     "link": "https://www.infojobs.com.br/vaga-de-ajudante-cozinha-em-sao-paulo__12339768.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-ajudante-cozinha-em-sao-paulo__12339768.aspx"
-    },
-    {
-     "titulo": "Estagiário Administrativo - Escola De Idiomas - Bela Vista - SP",
-     "link": "https://www.infojobs.com.br/vaga-de-estagiario-administrativo-escola-idiomas-bela-vista-sp-em-sao-paulo__12339767.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-estagiario-administrativo-escola-idiomas-bela-vista-sp-em-sao-paulo__12339767.aspx"
-    },
-    {
-     "titulo": "Auxiliar De Produção",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-producao-em-sao-paulo__12339766.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-producao-em-sao-paulo__12339766.aspx"
-    },
-    {
-     "titulo": "Ajudante De Padaria - JAGUARÉ",
-     "link": "https://www.infojobs.com.br/vaga-de-ajudante-padaria-jaguare-em-sao-paulo__12339749.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-ajudante-padaria-jaguare-em-sao-paulo__12339749.aspx"
-    },
-    {
-     "titulo": "Separador De Mercadorias - ATUAR EM BARUERI",
-     "link": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-separador-mercadorias-atuar-barueri-em-sao-paulo__12339746.aspx"
-    },
-    {
-     "titulo": "Operador De Loja – BRAS - ATUAR COM LOJA DE PRESENTES",
-     "link": "https://www.infojobs.com.br/vaga-de-operador-loja-bras-atuar-loja-presentes-em-sao-paulo__12339747.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-operador-loja-bras-atuar-loja-presentes-em-sao-paulo__12339747.aspx"
-    },
-    {
-     "titulo": "Auxiliar De Limpeza FEMININO - ITAPEVI",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-feminino-itapevi-em-sao-paulo__12339748.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-limpeza-feminino-itapevi-em-sao-paulo__12339748.aspx"
     },
     {
      "titulo": "VENDEDOR (A) - SHOPPING PATIO PAULISTA",
@@ -194,154 +186,154 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12331661.aspx"
     }
    ],
-   "actualizado": "2027-01-01T03:49:57.806Z"
+   "actualizado": "2027-01-01T07:02:01.014Z"
   },
   {
    "nome": "Empregos.com.br",
    "url": "https://www.empregos.com.br/vagas",
    "vagas": [
     {
-     "titulo": "Padeiro em guarulhos sp",
-     "link": "https://www.empregos.com.br/vaga/12127040/padeiro-em-guarulhos-sp",
+     "titulo": "Vendedora de seguro e plano de saude em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127121/vendedora-de-seguro-e-plano-de-saude-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127040/padeiro-em-guarulhos-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127121/vendedora-de-seguro-e-plano-de-saude-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Balconista em guarulhos sp",
-     "link": "https://www.empregos.com.br/vaga/12127039/balconista-em-guarulhos-sp",
+     "titulo": "Vendedor de moveis planejados em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127120/vendedor-de-moveis-planejados-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127039/balconista-em-guarulhos-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127120/vendedor-de-moveis-planejados-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Gerente em guarulhos sp",
-     "link": "https://www.empregos.com.br/vaga/12127038/gerente-em-guarulhos-sp",
+     "titulo": "Vendedor em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127119/vendedor-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127038/gerente-em-guarulhos-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127119/vendedor-em-taubate-sp"
     },
     {
-     "titulo": "Subchef de cozinha em ipojuca pe",
-     "link": "https://www.empregos.com.br/vaga/12127037/subchef-de-cozinha-em-ipojuca-pe",
+     "titulo": "Vendedor em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127118/vendedor-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127037/subchef-de-cozinha-em-ipojuca-pe"
+     "candidatura": "https://www.empregos.com.br/vaga/12127118/vendedor-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Gard manger em ipojuca pe",
-     "link": "https://www.empregos.com.br/vaga/12127036/gard-manger-em-ipojuca-pe",
+     "titulo": "Tecnico eletroeletronico em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127117/tecnico-eletroeletronico-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127036/gard-manger-em-ipojuca-pe"
+     "candidatura": "https://www.empregos.com.br/vaga/12127117/tecnico-eletroeletronico-em-taubate-sp"
     },
     {
-     "titulo": "Gerente de unidade em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127035/gerente-de-unidade-em-ribeirao-preto-sp",
+     "titulo": "Tecnico de servico truck center em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127116/tecnico-de-servico-truck-center-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127035/gerente-de-unidade-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127116/tecnico-de-servico-truck-center-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Garcom em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127034/garcom-em-ribeirao-preto-sp",
+     "titulo": "Tecnico de servico auto center em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127115/tecnico-de-servico-auto-center-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127034/garcom-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127115/tecnico-de-servico-auto-center-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Consultor de vendas senior em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127033/consultor-de-vendas-senior-em-ribeirao-preto-sp",
+     "titulo": "Supervisor de loja em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127114/supervisor-de-loja-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127033/consultor-de-vendas-senior-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127114/supervisor-de-loja-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar operacional em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127032/auxiliar-operacional-em-ribeirao-preto-sp",
+     "titulo": "Repositor de flv em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127113/repositor-de-flv-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127032/auxiliar-operacional-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127113/repositor-de-flv-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de marcenaria em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127031/auxiliar-de-marcenaria-em-ribeirao-preto-sp",
+     "titulo": "Pintor industrial em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127112/pintor-industrial-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127031/auxiliar-de-marcenaria-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127112/pintor-industrial-em-taubate-sp"
     },
     {
-     "titulo": "Auxiliar de jardinagem em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127030/auxiliar-de-jardinagem-em-ribeirao-preto-sp",
+     "titulo": "Operadora de caixa em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127111/operadora-de-caixa-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127030/auxiliar-de-jardinagem-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127111/operadora-de-caixa-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de escritorio em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127029/auxiliar-de-escritorio-em-ribeirao-preto-sp",
+     "titulo": "Operador de maquina injetora em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127110/operador-de-maquina-injetora-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127029/auxiliar-de-escritorio-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127110/operador-de-maquina-injetora-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de almoxarifado em ribeirao preto sp",
-     "link": "https://www.empregos.com.br/vaga/12127028/auxiliar-de-almoxarifado-em-ribeirao-preto-sp",
+     "titulo": "Operador de logistica em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127109/operador-de-logistica-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127028/auxiliar-de-almoxarifado-em-ribeirao-preto-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127109/operador-de-logistica-em-taubate-sp"
     },
     {
-     "titulo": "Porteiro avenida paulista em sao paulo sp",
-     "link": "https://www.empregos.com.br/vaga/12127027/porteiro-avenida-paulista-em-sao-paulo-sp",
+     "titulo": "Montador de estruturas metalicas em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127108/montador-de-estruturas-metalicas-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127027/porteiro-avenida-paulista-em-sao-paulo-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127108/montador-de-estruturas-metalicas-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de limpeza zona sul interlagos guarapiranga vila mariana brooklin em sao paulo sp",
-     "link": "https://www.empregos.com.br/vaga/12127026/auxiliar-de-limpeza-zona-sul-interlagos-guarapiranga-vila-mariana-brooklin-em-sao-paulo-sp",
+     "titulo": "Mecanico de manutencao em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127107/mecanico-de-manutencao-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127026/auxiliar-de-limpeza-zona-sul-interlagos-guarapiranga-vila-mariana-brooklin-em-sao-paulo-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127107/mecanico-de-manutencao-em-taubate-sp"
     },
     {
-     "titulo": "Porteiro controlador de acesso volante em guarulhos sp",
-     "link": "https://www.empregos.com.br/vaga/12127025/porteiro-controlador-de-acesso-volante-em-guarulhos-sp",
+     "titulo": "Mecanico automotivo em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127106/mecanico-automotivo-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127025/porteiro-controlador-de-acesso-volante-em-guarulhos-sp"
+     "candidatura": "https://www.empregos.com.br/vaga/12127106/mecanico-automotivo-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Estoquista em campina grande pb",
-     "link": "https://www.empregos.com.br/vaga/12127024/estoquista-em-campina-grande-pb",
+     "titulo": "Mecanico automotivo em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127105/mecanico-automotivo-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127024/estoquista-em-campina-grande-pb"
+     "candidatura": "https://www.empregos.com.br/vaga/12127105/mecanico-automotivo-em-taubate-sp"
     },
     {
-     "titulo": "Assistente de rh em maracanau ce",
-     "link": "https://www.empregos.com.br/vaga/12127023/assistente-de-rh-em-maracanau-ce",
+     "titulo": "Impressor digital em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127104/impressor-digital-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127023/assistente-de-rh-em-maracanau-ce"
+     "candidatura": "https://www.empregos.com.br/vaga/12127104/impressor-digital-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de rh em pouso alegre mg",
-     "link": "https://www.empregos.com.br/vaga/12127022/auxiliar-de-rh-em-pouso-alegre-mg",
+     "titulo": "Hidrojatista em sao jose dos campos sp",
+     "link": "https://www.empregos.com.br/vaga/12127103/hidrojatista-em-sao-jose-dos-campos-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127022/auxiliar-de-rh-em-pouso-alegre-mg"
+     "candidatura": "https://www.empregos.com.br/vaga/12127103/hidrojatista-em-sao-jose-dos-campos-sp"
     },
     {
-     "titulo": "Auxiliar de logistica em pouso alegre mg",
-     "link": "https://www.empregos.com.br/vaga/12127021/auxiliar-de-logistica-em-pouso-alegre-mg",
+     "titulo": "Gerente de loja em taubate sp",
+     "link": "https://www.empregos.com.br/vaga/12127102/gerente-de-loja-em-taubate-sp",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127021/auxiliar-de-logistica-em-pouso-alegre-mg"
+     "candidatura": "https://www.empregos.com.br/vaga/12127102/gerente-de-loja-em-taubate-sp"
     }
    ],
-   "actualizado": "2027-01-01T03:50:00.736Z"
+   "actualizado": "2027-01-01T07:02:04.206Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -520,7 +512,7 @@
      "candidatura": "https://riovagas.com.br/riovagas/motorista-cat-d-gestao-de-residuos-ate-r-2-80000-bonsucesso-5-vagas/"
     }
    ],
-   "actualizado": "2027-01-01T03:50:34.325Z"
+   "actualizado": "2027-01-01T07:02:37.194Z"
   },
   {
    "nome": "PCI Concursos",
@@ -541,7 +533,7 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2027-01-01T03:50:37.155Z"
+   "actualizado": "2027-01-01T07:02:39.412Z"
   },
   {
    "nome": "Gupy",
@@ -708,7 +700,7 @@
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2027-01-01T03:50:37.889Z"
+   "actualizado": "2027-01-01T07:02:39.983Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -787,18 +779,123 @@
      "candidatura": "https://solonetwork.vagas.solides.com.br/vaga/971432"
     }
    ],
-   "actualizado": "2027-01-01T03:50:43.730Z"
+   "actualizado": "2027-01-01T07:02:45.179Z"
   },
   {
    "nome": "Catho",
    "url": "https://www.catho.com.br/vagas/",
    "vagas": [
     {
-     "titulo": "Assistente Administrativo Compras e Controle de Processos - Porto Alegre/RS.",
-     "link": "https://www.catho.com.br/vagas/assistente-administrativo-compras-e-controle-de-processos-porto-alegrers./39899089",
+     "titulo": "Assistente de Serviço de Alimentação",
+     "link": "https://www.catho.com.br/vagas/assistente-de-servico-de-alimentacao/39906342",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/assistente-de-servico-de-alimentacao/39906342"
+    },
+    {
+     "titulo": "Auxiliar de Serviços de Alimentação",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao/39906351",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao/39906351"
+    },
+    {
+     "titulo": "Assistente de Instalação",
+     "link": "https://www.catho.com.br/vagas/assistente-de-instalacao/39906363",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/assistente-de-instalacao/39906363"
+    },
+    {
+     "titulo": "Atendimento ao Cliente - Ecommerce Tarde/Noite",
+     "link": "https://www.catho.com.br/vagas/atendimento-ao-cliente-ecommerce-tardenoite/39908049",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-ao-cliente-ecommerce-tardenoite/39908049"
+    },
+    {
+     "titulo": "Atendimento ao Cliente BH",
+     "link": "https://www.catho.com.br/vagas/atendimento-ao-cliente-bh/39908056",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-ao-cliente-bh/39908056"
+    },
+    {
+     "titulo": "Telecomunicação Receptivo Segunda à Sexta",
+     "link": "https://www.catho.com.br/vagas/telecomunicacao-receptivo-segunda-a-sexta/39908052",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/telecomunicacao-receptivo-segunda-a-sexta/39908052"
+    },
+    {
+     "titulo": "Agente de Atendimento a Clientes Taboão da Serra",
+     "link": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39908053",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39908053"
+    },
+    {
+     "titulo": "Atendimento receptivo vendas consultivas",
+     "link": "https://www.catho.com.br/vagas/atendimento-receptivo-vendas-consultivas/39908057",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/atendimento-receptivo-vendas-consultivas/39908057"
+    },
+    {
+     "titulo": "Especialista com Vendas Segunda à sexta com comissões",
+     "link": "https://www.catho.com.br/vagas/especialista-com-vendas-segunda-a-sexta-com-comissoes/39908054",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/especialista-com-vendas-segunda-a-sexta-com-comissoes/39908054"
+    },
+    {
+     "titulo": "Telemarketing possibilidade home office segunda à sexta",
+     "link": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39908055",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39908055"
+    },
+    {
+     "titulo": "Telemarketing Chat BH Com possibilidade de home office",
+     "link": "https://www.catho.com.br/vagas/telemarketing-chat-bh-com-possibilidade-de-home-office/39908051",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/telemarketing-chat-bh-com-possibilidade-de-home-office/39908051"
+    },
+    {
+     "titulo": "Auxiliar de Seviços de Alimentação",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-sevicos-de-alimentacao/39906350",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-sevicos-de-alimentacao/39906350"
+    },
+    {
+     "titulo": "Consultor(a) de Vendas de Cosméticos | Escala 5x2 - Fechamento | Shopping Tijuca/RJ",
+     "link": "https://www.catho.com.br/vagas/consultora-de-vendas-de-cosmeticos-escala-5x2-fechamento-shopping-tijucarj/39906332",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/consultora-de-vendas-de-cosmeticos-escala-5x2-fechamento-shopping-tijucarj/39906332"
+    },
+    {
+     "titulo": "Auxiliar de Serviços de Alimentação | Limpeza",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao-limpeza/39906349",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao-limpeza/39906349"
+    },
+    {
+     "titulo": "Captador Independente Consultoria de Recursos Humanos",
+     "link": "https://www.catho.com.br/vagas/captador-independente-consultoria-de-recursos-humanos/39906360",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/captador-independente-consultoria-de-recursos-humanos/39906360"
+    },
+    {
+     "titulo": "Porteiro de Condomínio",
+     "link": "https://www.catho.com.br/vagas/porteiro-de-condominio/39900931",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/assistente-administrativo-compras-e-controle-de-processos-porto-alegrers./39899089"
+     "candidatura": "https://www.catho.com.br/vagas/porteiro-de-condominio/39900931"
     },
     {
      "titulo": "Especialista em Operações de Segurança e Resposta a Incidentes",
@@ -820,121 +917,9 @@
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
      "candidatura": "https://www.catho.com.br/vagas/analista-financeiro-aruja-sp/39899080"
-    },
-    {
-     "titulo": "Ajudante Geral - Bomba Hidráulica",
-     "link": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/ajudante-geral-bomba-hidraulica/39899038"
-    },
-    {
-     "titulo": "Auxiliar Administrativo",
-     "link": "https://www.catho.com.br/vagas/auxiliar-administrativo/39900819",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/auxiliar-administrativo/39900819"
-    },
-    {
-     "titulo": "Assistente de Processamento de Dados",
-     "link": "https://www.catho.com.br/vagas/assistente-de-processamento-de-dados/39900820",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/assistente-de-processamento-de-dados/39900820"
-    },
-    {
-     "titulo": "Analista de Qualidade",
-     "link": "https://www.catho.com.br/vagas/analista-de-qualidade/39897311",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/analista-de-qualidade/39897311"
-    },
-    {
-     "titulo": "Assistente de Cadastro",
-     "link": "https://www.catho.com.br/vagas/assistente-de-cadastro/39900816",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/assistente-de-cadastro/39900816"
-    },
-    {
-     "titulo": "Supervisor de Operações de Restaurante",
-     "link": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/supervisor-de-operacoes-de-restaurante/39900942"
-    },
-    {
-     "titulo": "Analista de PCP Sênior",
-     "link": "https://www.catho.com.br/vagas/analista-de-pcp-senior/39902727",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/analista-de-pcp-senior/39902727"
-    },
-    {
-     "titulo": "Analista Fiscal",
-     "link": "https://www.catho.com.br/vagas/analista-fiscal/39902735",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/analista-fiscal/39902735"
-    },
-    {
-     "titulo": "Consultor(a) de Vendas",
-     "link": "https://www.catho.com.br/vagas/consultora-de-vendas/39902827",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/consultora-de-vendas/39902827"
-    },
-    {
-     "titulo": "Nutricionista São José do Rio Preto/SP",
-     "link": "https://www.catho.com.br/vagas/nutricionista-sao-jose-do-rio-pretosp/39900888",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/nutricionista-sao-jose-do-rio-pretosp/39900888"
-    },
-    {
-     "titulo": "Assistente Administrativo",
-     "link": "https://www.catho.com.br/vagas/assistente-administrativo/39899076",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/assistente-administrativo/39899076"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39902723",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902723"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39902720",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902720"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39902726",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902726"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39902729",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902729"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39902730",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39902730"
     }
    ],
-   "actualizado": "2027-01-01T03:50:44.431Z"
+   "actualizado": "2027-01-01T07:02:45.618Z"
   },
   {
    "nome": "CIEE",
@@ -1061,7 +1046,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2027-01-01T03:50:46.301Z"
+   "actualizado": "2027-01-01T07:02:47.121Z"
   },
   {
    "nome": "LinkedIn",
