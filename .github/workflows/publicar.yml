@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       verificar:
-        description: Só testar chaves e flyer (não publica)
+        description: Só testar chaves (não publica)
         type: boolean
         default: true
 permissions:
@@ -25,26 +25,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save cheerio@1.0.0 playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --no-save cheerio@1.0.0
       - run: node publicar.mjs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           BLOG_ID_BR: ${{ vars.BLOG_ID_BR }}
-          FB_PAGE_TOKEN_BR: ${{ secrets.FB_PAGE_TOKEN_BR }}
           RASCUNHO: ${{ vars.RASCUNHO }}
           PUBLICAR_ANTIGAS: ${{ vars.PUBLICAR_ANTIGAS }}
           MAX_POR_EXECUCAO: ${{ vars.MAX_POR_EXECUCAO }}
           VERIFICAR: ${{ inputs.verificar }}
-      - if: inputs.verificar
-        uses: actions/upload-artifact@v4
-        with:
-          name: flyers-teste
-          path: flyer-teste-*.png
       - if: always()
         run: |
           [ -f publicados.json ] || exit 0
