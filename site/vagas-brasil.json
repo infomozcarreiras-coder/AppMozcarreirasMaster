@@ -11,36 +11,68 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2846002/analista-de-report-preparacao-de-reports-executivos-ato-brasil"
     },
     {
-     "titulo": "Estágio Administrativo - Cotia/SP",
-     "link": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp",
+     "titulo": "Auxiliar Logístico (Repr. de Envios I)",
+     "link": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845263/estagio-administrativo-cotia-sp"
+     "candidatura": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i"
     },
     {
-     "titulo": "Estagio Administrativo - Maringá",
-     "link": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa",
+     "titulo": "Auxiliar de Logística - Campinas",
+     "link": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845274/estagio-administrativo-maringa"
+     "candidatura": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas"
     },
     {
-     "titulo": "Auxiliar de Logística - Cajamar",
-     "link": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar",
+     "titulo": "Analista Administrativo de Manutenção (Pcd)",
+     "link": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
+     "candidatura": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd"
     },
     {
-     "titulo": "Auxiliar de Logística Shopee - Vaga Efetiva",
-     "link": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva",
+     "titulo": "Desenvolvedor Full Stack",
+     "link": "https://www.vagas.com.br/vagas/v2846562/desenvolvedor-full-stack",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva"
+     "candidatura": "https://www.vagas.com.br/vagas/v2846562/desenvolvedor-full-stack"
     }
    ],
-   "actualizado": "2027-01-01T07:04:32.023Z"
+   "actualizado": "2027-01-01T12:50:29.242Z"
   },
   {
    "nome": "InfoJobs",
    "url": "https://www.infojobs.com.br/empregos.aspx",
    "vagas": [
+    {
+     "titulo": "Atendente De Restaurante",
+     "link": "https://www.infojobs.com.br/vaga-de-atendente-restaurante-em-sao-paulo__12339825.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-atendente-restaurante-em-sao-paulo__12339825.aspx"
+    },
+    {
+     "titulo": "Pedreiro Para Reboco E Contrapiso, Whats .. - Precisa Morar Perto",
+     "link": "https://www.infojobs.com.br/vaga-de-pedreiro-reboco-contrapiso,-whats-precisa-morar-perto-em-sao-paulo__12339824.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-pedreiro-reboco-contrapiso,-whats-precisa-morar-perto-em-sao-paulo__12339824.aspx"
+    },
+    {
+     "titulo": "Edital 01/2027 - Técnico De Enfermagem - Eixo Materno-Infantil - Americana SP – Hospital Municipal",
+     "link": "https://www.infojobs.com.br/vaga-de-edital-012027-tecnico-enfermagem-eixo-materno-em-sao-paulo__12339823.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-edital-012027-tecnico-enfermagem-eixo-materno-em-sao-paulo__12339823.aspx"
+    },
+    {
+     "titulo": "Edital 01/2027 - Enfermeiro (A) - Eixo Materno-Infantil - Americana SP – Hospital Municipal",
+     "link": "https://www.infojobs.com.br/vaga-de-edital-012027-enfermeiro-eixo-materno-infantil-em-sao-paulo__12339821.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-edital-012027-enfermeiro-eixo-materno-infantil-em-sao-paulo__12339821.aspx"
+    },
     {
      "titulo": "Consultor De Atendimento| SAC",
      "link": "https://www.infojobs.com.br/vaga-de-consultor-atendimento-sac-em-sao-paulo__12339819.aspx",
@@ -114,38 +146,6 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-op-telemarketing-receptivo-seg-sex-em-sao-paulo__12339811.aspx"
     },
     {
-     "titulo": "Auxiliar Suporte Help Desk - Barra Funda /Perdizes",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-suporte-help-desk-barra-funda-perdizes-em-sao-paulo__12339806.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-suporte-help-desk-barra-funda-perdizes-em-sao-paulo__12339806.aspx"
-    },
-    {
-     "titulo": "Auxiliar De Estoque - Barra Funda/Perdizes",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-estoque-barra-fundaperdizes-em-sao-paulo__12339805.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-estoque-barra-fundaperdizes-em-sao-paulo__12339805.aspx"
-    },
-    {
-     "titulo": "Auxiliar De Serviços De Alimentação | Limpeza",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-alimentacao-limpeza-em-sao-paulo__12339803.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-alimentacao-limpeza-em-sao-paulo__12339803.aspx"
-    },
-    {
-     "titulo": "Auxiliar Administrativo",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-administrativo-em-sao-paulo__12339794.aspx",
-     "publicado": "2026-12-31",
-     "validade": "2027-04-01",
-     "recolhida": "2026-12-31",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-administrativo-em-sao-paulo__12339794.aspx"
-    },
-    {
      "titulo": "VENDEDOR (A) - SHOPPING PATIO PAULISTA",
      "link": "https://www.infojobs.com.br/vaga-de-vendedor-shopping-patio-paulista-em-sao-paulo__12331815.aspx",
      "publicado": "2026-12-28",
@@ -186,7 +186,7 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12331661.aspx"
     }
    ],
-   "actualizado": "2027-01-01T07:04:33.264Z"
+   "actualizado": "2027-01-01T12:50:30.658Z"
   },
   {
    "nome": "Empregos.com.br",
@@ -333,7 +333,7 @@
      "candidatura": "https://www.empregos.com.br/vaga/12127102/gerente-de-loja-em-taubate-sp"
     }
    ],
-   "actualizado": "2027-01-01T07:04:36.112Z"
+   "actualizado": "2027-01-01T12:50:33.004Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -512,7 +512,7 @@
      "candidatura": "https://riovagas.com.br/riovagas/motorista-cat-d-gestao-de-residuos-ate-r-2-80000-bonsucesso-5-vagas/"
     }
    ],
-   "actualizado": "2027-01-01T07:05:08.944Z"
+   "actualizado": "2027-01-01T12:50:41.718Z"
   },
   {
    "nome": "PCI Concursos",
@@ -533,7 +533,7 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2027-01-01T07:05:11.594Z"
+   "actualizado": "2027-01-01T12:50:44.612Z"
   },
   {
    "nome": "Gupy",
@@ -700,7 +700,7 @@
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNDYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2027-01-01T07:05:12.270Z"
+   "actualizado": "2027-01-01T12:50:45.333Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -779,12 +779,54 @@
      "candidatura": "https://solonetwork.vagas.solides.com.br/vaga/971432"
     }
    ],
-   "actualizado": "2027-01-01T07:05:17.790Z"
+   "actualizado": "2027-01-01T12:50:51.529Z"
   },
   {
    "nome": "Catho",
    "url": "https://www.catho.com.br/vagas/",
    "vagas": [
+    {
+     "titulo": "Analista Contábil Pleno",
+     "link": "https://www.catho.com.br/vagas/analista-contabil-pleno/39909793",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/analista-contabil-pleno/39909793"
+    },
+    {
+     "titulo": "Edital 01/2027 Enfermeiro (a) Eixo MaternoInfantil Americana SP - Hospital Municipal",
+     "link": "https://www.catho.com.br/vagas/edital-012027-enfermeiro-a-eixo-maternoinfantil-americana-sp-hospital-municipal/39908059",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/edital-012027-enfermeiro-a-eixo-maternoinfantil-americana-sp-hospital-municipal/39908059"
+    },
+    {
+     "titulo": "Edital 01/2027 Técnico de Enfermagem Eixo MaternoInfantil Americana SP - Hospital Municipal",
+     "link": "https://www.catho.com.br/vagas/edital-012027-tecnico-de-enfermagem-eixo-maternoinfantil-americana-sp-hospital-municipal/39908060",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/edital-012027-tecnico-de-enfermagem-eixo-maternoinfantil-americana-sp-hospital-municipal/39908060"
+    },
+    {
+     "titulo": "Cozinheiro - Pinheiros - Noite (86agdxhtu)",
+     "link": "https://www.catho.com.br/vagas/cozinheiro-pinheiros-noite-86agdxhtu/39909779",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/cozinheiro-pinheiros-noite-86agdxhtu/39909779"
+    },
+    {
+     "titulo": "Atendente - Vila Mariana - Noite (86ag7kekq)",
+     "link": "https://www.catho.com.br/vagas/atendente-vila-mariana-noite-86ag7kekq/39909782",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/atendente-vila-mariana-noite-86ag7kekq/39909782"
+    },
+    {
+     "titulo": "Técnico de Meio Ambiente",
+     "link": "https://www.catho.com.br/vagas/tecnico-de-meio-ambiente/39909822",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/tecnico-de-meio-ambiente/39909822"
+    },
     {
      "titulo": "Assistente de Serviço de Alimentação",
      "link": "https://www.catho.com.br/vagas/assistente-de-servico-de-alimentacao/39906342",
@@ -800,6 +842,13 @@
      "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao/39906351"
     },
     {
+     "titulo": "Assistente Comercial",
+     "link": "https://www.catho.com.br/vagas/assistente-comercial/39909785",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-01",
+     "candidatura": "https://www.catho.com.br/vagas/assistente-comercial/39909785"
+    },
+    {
      "titulo": "Assistente de Instalação",
      "link": "https://www.catho.com.br/vagas/assistente-de-instalacao/39906363",
      "publicado": "2027-01-01",
@@ -807,119 +856,70 @@
      "candidatura": "https://www.catho.com.br/vagas/assistente-de-instalacao/39906363"
     },
     {
-     "titulo": "Atendimento ao Cliente - Ecommerce Tarde/Noite",
-     "link": "https://www.catho.com.br/vagas/atendimento-ao-cliente-ecommerce-tardenoite/39908049",
+     "titulo": "Garçom - Sumaré - Noite (86ajzdupm)",
+     "link": "https://www.catho.com.br/vagas/garcom-sumare-noite-86ajzdupm/39909772",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/atendimento-ao-cliente-ecommerce-tardenoite/39908049"
+     "candidatura": "https://www.catho.com.br/vagas/garcom-sumare-noite-86ajzdupm/39909772"
     },
     {
-     "titulo": "Atendimento ao Cliente BH",
-     "link": "https://www.catho.com.br/vagas/atendimento-ao-cliente-bh/39908056",
+     "titulo": "Garçom - São Paulo - Noite (86ag52q9x)",
+     "link": "https://www.catho.com.br/vagas/garcom-sao-paulo-noite-86ag52q9x/39909773",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/atendimento-ao-cliente-bh/39908056"
+     "candidatura": "https://www.catho.com.br/vagas/garcom-sao-paulo-noite-86ag52q9x/39909773"
     },
     {
-     "titulo": "Telecomunicação Receptivo Segunda à Sexta",
-     "link": "https://www.catho.com.br/vagas/telecomunicacao-receptivo-segunda-a-sexta/39908052",
+     "titulo": "Auxiliar de Cozinha - Vila Mariana - Intermediário (86ag7k8nv)",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-cozinha-vila-mariana-intermediario-86ag7k8nv/39909774",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/telecomunicacao-receptivo-segunda-a-sexta/39908052"
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-cozinha-vila-mariana-intermediario-86ag7k8nv/39909774"
     },
     {
-     "titulo": "Agente de Atendimento a Clientes Taboão da Serra",
-     "link": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39908053",
+     "titulo": "Auxiliar de Pizzaiolo - Itaim Bibi - Noite (86af3k9gx)",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-pizzaiolo-itaim-bibi-noite-86af3k9gx/39909777",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/agente-de-atendimento-a-clientes-taboao-da-serra/39908053"
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-pizzaiolo-itaim-bibi-noite-86af3k9gx/39909777"
     },
     {
-     "titulo": "Atendimento receptivo vendas consultivas",
-     "link": "https://www.catho.com.br/vagas/atendimento-receptivo-vendas-consultivas/39908057",
+     "titulo": "Auxiliar de Pizzaiolo - Vila Madalena - Noite (86acd5en6)",
+     "link": "https://www.catho.com.br/vagas/auxiliar-de-pizzaiolo-vila-madalena-noite-86acd5en6/39909780",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/atendimento-receptivo-vendas-consultivas/39908057"
+     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-pizzaiolo-vila-madalena-noite-86acd5en6/39909780"
     },
     {
-     "titulo": "Especialista com Vendas Segunda à sexta com comissões",
-     "link": "https://www.catho.com.br/vagas/especialista-com-vendas-segunda-a-sexta-com-comissoes/39908054",
+     "titulo": "Zelador de Condomínio",
+     "link": "https://www.catho.com.br/vagas/zelador-de-condominio/39909783",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/especialista-com-vendas-segunda-a-sexta-com-comissoes/39908054"
+     "candidatura": "https://www.catho.com.br/vagas/zelador-de-condominio/39909783"
     },
     {
-     "titulo": "Telemarketing possibilidade home office segunda à sexta",
-     "link": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39908055",
+     "titulo": "Tanatopraxista, necromaquiadora, agente funerario",
+     "link": "https://www.catho.com.br/vagas/tanatopraxista-necromaquiadora-agente-funerario/39909770",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/telemarketing-possibilidade-home-office-segunda-a-sexta/39908055"
+     "candidatura": "https://www.catho.com.br/vagas/tanatopraxista-necromaquiadora-agente-funerario/39909770"
     },
     {
-     "titulo": "Telemarketing Chat BH Com possibilidade de home office",
-     "link": "https://www.catho.com.br/vagas/telemarketing-chat-bh-com-possibilidade-de-home-office/39908051",
+     "titulo": "Operador de Caixa",
+     "link": "https://www.catho.com.br/vagas/operador-de-caixa/39911502",
      "publicado": "2027-01-01",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/telemarketing-chat-bh-com-possibilidade-de-home-office/39908051"
+     "candidatura": "https://www.catho.com.br/vagas/operador-de-caixa/39911502"
     },
     {
-     "titulo": "Auxiliar de Seviços de Alimentação",
-     "link": "https://www.catho.com.br/vagas/auxiliar-de-sevicos-de-alimentacao/39906350",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-sevicos-de-alimentacao/39906350"
-    },
-    {
-     "titulo": "Consultor(a) de Vendas de Cosméticos | Escala 5x2 - Fechamento | Shopping Tijuca/RJ",
-     "link": "https://www.catho.com.br/vagas/consultora-de-vendas-de-cosmeticos-escala-5x2-fechamento-shopping-tijucarj/39906332",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/consultora-de-vendas-de-cosmeticos-escala-5x2-fechamento-shopping-tijucarj/39906332"
-    },
-    {
-     "titulo": "Auxiliar de Serviços de Alimentação | Limpeza",
-     "link": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao-limpeza/39906349",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-servicos-de-alimentacao-limpeza/39906349"
-    },
-    {
-     "titulo": "Captador Independente Consultoria de Recursos Humanos",
-     "link": "https://www.catho.com.br/vagas/captador-independente-consultoria-de-recursos-humanos/39906360",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/captador-independente-consultoria-de-recursos-humanos/39906360"
-    },
-    {
-     "titulo": "Auxiliar de limpeza 12x36 diurno (cajamar)",
-     "link": "https://www.catho.com.br/vagas/auxiliar-de-limpeza-12x36-diurno-cajamar/39900870",
+     "titulo": "Líder de portaria diurno campo limpo escala 12x36",
+     "link": "https://www.catho.com.br/vagas/lider-de-portaria-diurno-campo-limpo-escala-12x36/39900824",
      "publicado": "2026-12-31",
      "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-limpeza-12x36-diurno-cajamar/39900870"
-    },
-    {
-     "titulo": "Especialista em Operações de Segurança e Resposta a Incidentes",
-     "link": "https://www.catho.com.br/vagas/especialista-em-operacoes-de-seguranca-e-resposta-a-incidentes/39900896",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/especialista-em-operacoes-de-seguranca-e-resposta-a-incidentes/39900896"
-    },
-    {
-     "titulo": "Analista Financeiro",
-     "link": "https://www.catho.com.br/vagas/analista-financeiro/39900868",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/analista-financeiro/39900868"
-    },
-    {
-     "titulo": "Analista Financeiro Arujá - SP",
-     "link": "https://www.catho.com.br/vagas/analista-financeiro-aruja-sp/39899080",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/analista-financeiro-aruja-sp/39899080"
+     "candidatura": "https://www.catho.com.br/vagas/lider-de-portaria-diurno-campo-limpo-escala-12x36/39900824"
     }
    ],
-   "actualizado": "2027-01-01T07:05:18.332Z"
+   "actualizado": "2027-01-01T12:50:52.096Z"
   },
   {
    "nome": "CIEE",
@@ -1046,7 +1046,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2027-01-01T07:05:19.898Z"
+   "actualizado": "2027-01-01T12:50:53.707Z"
   },
   {
    "nome": "LinkedIn",
