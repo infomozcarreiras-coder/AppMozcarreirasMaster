@@ -11,36 +11,60 @@
      "candidatura": "https://www.vagas.com.br/vagas/v2846002/analista-de-report-preparacao-de-reports-executivos-ato-brasil"
     },
     {
-     "titulo": "Estagiário Financeiro Administrativo",
-     "link": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2844752/estagiario-financeiro-administrativo"
+     "titulo": "Auxiliar Logístico (Repr. de Envios I)",
+     "link": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.vagas.com.br/vagas/v2846257/auxiliar-logistico-repr-de-envios-i"
     },
     {
-     "titulo": "Auxiliar de Logística - Cajamar",
-     "link": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845404/auxiliar-de-logistica-cajamar"
+     "titulo": "Auxiliar de Logística - Campinas",
+     "link": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.vagas.com.br/vagas/v2846288/auxiliar-de-logistica-campinas"
     },
     {
-     "titulo": "Auxiliar de Logística Shopee - Vaga Efetiva",
-     "link": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2845436/auxiliar-de-logistica-shopee-vaga-efetiva"
+     "titulo": "Analista Administrativo de Manutenção (Pcd)",
+     "link": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.vagas.com.br/vagas/v2846568/analista-administrativo-de-manutencao-pcd"
     },
     {
-     "titulo": "Bombeiro Civil Industrial",
-     "link": "https://www.vagas.com.br/vagas/v2846470/bombeiro-civil-industrial",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.vagas.com.br/vagas/v2846470/bombeiro-civil-industrial"
+     "titulo": "Desenvolvedor Full Stack",
+     "link": "https://www.vagas.com.br/vagas/v2846562/desenvolvedor-full-stack",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.vagas.com.br/vagas/v2846562/desenvolvedor-full-stack"
     }
    ],
-   "actualizado": "2027-01-01T20:53:15.108Z"
+   "actualizado": "2027-01-02T01:59:50.186Z"
   },
   {
    "nome": "InfoJobs",
    "url": "https://www.infojobs.com.br/empregos.aspx",
    "vagas": [
+    {
+     "titulo": "Auxiliar De Serviços Gerais - Empacotador(A)",
+     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-gerais-empacotadora-em-sao-paulo__12339897.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-servicos-gerais-empacotadora-em-sao-paulo__12339897.aspx"
+    },
+    {
+     "titulo": "Mutirão De Vagas Grupo Pão De Açúcar Consolação/Bela Vista (Presencial)",
+     "link": "https://www.infojobs.com.br/vaga-de-mutirao-vagas-grupo-pao-acucar-consolacaobela-vista-presencial-em-sao-paulo__12339894.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-mutirao-vagas-grupo-pao-acucar-consolacaobela-vista-presencial-em-sao-paulo__12339894.aspx"
+    },
+    {
+     "titulo": "Analista Contábil",
+     "link": "https://www.infojobs.com.br/vaga-de-analista-contabil-em-sao-paulo__12339892.aspx",
+     "publicado": "2027-01-01",
+     "validade": "2027-04-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.infojobs.com.br/vaga-de-analista-contabil-em-sao-paulo__12339892.aspx"
+    },
     {
      "titulo": "Tecnico Smartphones",
      "link": "https://www.infojobs.com.br/vaga-de-tecnico-smartphones-em-sao-paulo__12339885.aspx",
@@ -114,30 +138,6 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-estagiario-educacao-fisica-santo-andre-1276-em-sao-paulo__12339863.aspx"
     },
     {
-     "titulo": "Vendedor Externo - Alimento ( ABC/ ZS De São Paulo)",
-     "link": "https://www.infojobs.com.br/vaga-de-vendedor-externo-alimento-abc-zs-sao-paulo-em-sao-paulo__12339862.aspx",
-     "publicado": "2027-01-01",
-     "validade": "2027-04-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-vendedor-externo-alimento-abc-zs-sao-paulo-em-sao-paulo__12339862.aspx"
-    },
-    {
-     "titulo": "Vendedora - Closer Em Alphaville",
-     "link": "https://www.infojobs.com.br/vaga-de-vendedora-closer-alphaville-em-sao-paulo__12339858.aspx",
-     "publicado": "2027-01-01",
-     "validade": "2027-04-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-vendedora-closer-alphaville-em-sao-paulo__12339858.aspx"
-    },
-    {
-     "titulo": "Auxiliar De Manutenção Geral",
-     "link": "https://www.infojobs.com.br/vaga-de-auxiliar-manutencao-geral-em-sao-paulo__12339855.aspx",
-     "publicado": "2027-01-01",
-     "validade": "2027-04-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.infojobs.com.br/vaga-de-auxiliar-manutencao-geral-em-sao-paulo__12339855.aspx"
-    },
-    {
      "titulo": "VENDEDOR (A) - SHOPPING PATIO PAULISTA",
      "link": "https://www.infojobs.com.br/vaga-de-vendedor-shopping-patio-paulista-em-sao-paulo__12331815.aspx",
      "publicado": "2026-12-28",
@@ -178,154 +178,154 @@
      "candidatura": "https://www.infojobs.com.br/vaga-de-costureira-guarulhos-em-sao-paulo__12331661.aspx"
     }
    ],
-   "actualizado": "2027-01-01T20:53:17.213Z"
+   "actualizado": "2027-01-02T01:59:51.924Z"
   },
   {
    "nome": "Empregos.com.br",
    "url": "https://www.empregos.com.br/vagas",
    "vagas": [
     {
-     "titulo": "Vendedora de seguro e plano de saude em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127121/vendedora-de-seguro-e-plano-de-saude-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127121/vendedora-de-seguro-e-plano-de-saude-em-sao-jose-dos-campos-sp"
+     "titulo": "Copeiro servico de nutricao e dietetica santa casa bh em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127451/copeiro-servico-de-nutricao-e-dietetica-santa-casa-bh-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127451/copeiro-servico-de-nutricao-e-dietetica-santa-casa-bh-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Vendedor de moveis planejados em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127120/vendedor-de-moveis-planejados-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127120/vendedor-de-moveis-planejados-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar de servicos gerais higienizacao e limpeza santa casa bh diarista em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127450/auxiliar-de-servicos-gerais-higienizacao-e-limpeza-santa-casa-bh-diarista-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127450/auxiliar-de-servicos-gerais-higienizacao-e-limpeza-santa-casa-bh-diarista-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Vendedor em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127119/vendedor-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127119/vendedor-em-taubate-sp"
+     "titulo": "Auxiliar de servicos gerais exclusiva para pcdreabilitado higienizacao e limpeza ambulatorio especializados em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127449/auxiliar-de-servicos-gerais-exclusiva-para-pcdreabilitado-higienizacao-e-limpeza-ambulatorio-especializados-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127449/auxiliar-de-servicos-gerais-exclusiva-para-pcdreabilitado-higienizacao-e-limpeza-ambulatorio-especializados-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Vendedor em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127118/vendedor-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127118/vendedor-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar de laboratorio colhedor santa casa bh noturno em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127448/auxiliar-de-laboratorio-colhedor-santa-casa-bh-noturno-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127448/auxiliar-de-laboratorio-colhedor-santa-casa-bh-noturno-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Tecnico eletroeletronico em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127117/tecnico-eletroeletronico-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127117/tecnico-eletroeletronico-em-taubate-sp"
+     "titulo": "Auxiliar de laboratorio colhedor santa casa bh diurno em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127447/auxiliar-de-laboratorio-colhedor-santa-casa-bh-diurno-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127447/auxiliar-de-laboratorio-colhedor-santa-casa-bh-diurno-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Tecnico de servico truck center em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127116/tecnico-de-servico-truck-center-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127116/tecnico-de-servico-truck-center-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar de laboratorio colhedor santa casa bh diurno em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127446/auxiliar-de-laboratorio-colhedor-santa-casa-bh-diurno-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127446/auxiliar-de-laboratorio-colhedor-santa-casa-bh-diurno-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Tecnico de servico auto center em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127115/tecnico-de-servico-auto-center-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127115/tecnico-de-servico-auto-center-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar de farmacia central de kits cdt santa casa bh noturno em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127445/auxiliar-de-farmacia-central-de-kits-cdt-santa-casa-bh-noturno-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127445/auxiliar-de-farmacia-central-de-kits-cdt-santa-casa-bh-noturno-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Supervisor de loja em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127114/supervisor-de-loja-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127114/supervisor-de-loja-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar de cozinha servico de nutricao e dietetica santa casa bh em belo horizonte mg",
+     "link": "https://www.empregos.com.br/vaga/12127444/auxiliar-de-cozinha-servico-de-nutricao-e-dietetica-santa-casa-bh-em-belo-horizonte-mg",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127444/auxiliar-de-cozinha-servico-de-nutricao-e-dietetica-santa-casa-bh-em-belo-horizonte-mg"
     },
     {
-     "titulo": "Repositor de flv em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127113/repositor-de-flv-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127113/repositor-de-flv-em-sao-jose-dos-campos-sp"
+     "titulo": "Operador de loja recebimento em cajamar sp",
+     "link": "https://www.empregos.com.br/vaga/12127443/operador-de-loja-recebimento-em-cajamar-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127443/operador-de-loja-recebimento-em-cajamar-sp"
     },
     {
-     "titulo": "Pintor industrial em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127112/pintor-industrial-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127112/pintor-industrial-em-taubate-sp"
+     "titulo": "Operador de loja mercearia em cajamar sp",
+     "link": "https://www.empregos.com.br/vaga/12127442/operador-de-loja-mercearia-em-cajamar-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127442/operador-de-loja-mercearia-em-cajamar-sp"
     },
     {
-     "titulo": "Operadora de caixa em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127111/operadora-de-caixa-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127111/operadora-de-caixa-em-sao-jose-dos-campos-sp"
+     "titulo": "Operador de loja ii foco frente de caixa caiubi em itaquaquecetuba sp",
+     "link": "https://www.empregos.com.br/vaga/12127441/operador-de-loja-ii-foco-frente-de-caixa-caiubi-em-itaquaquecetuba-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127441/operador-de-loja-ii-foco-frente-de-caixa-caiubi-em-itaquaquecetuba-sp"
     },
     {
-     "titulo": "Operador de maquina injetora em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127110/operador-de-maquina-injetora-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127110/operador-de-maquina-injetora-em-sao-jose-dos-campos-sp"
+     "titulo": "Operador de loja frios e laticinios em cajamar sp",
+     "link": "https://www.empregos.com.br/vaga/12127440/operador-de-loja-frios-e-laticinios-em-cajamar-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127440/operador-de-loja-frios-e-laticinios-em-cajamar-sp"
     },
     {
-     "titulo": "Operador de logistica em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127109/operador-de-logistica-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127109/operador-de-logistica-em-taubate-sp"
+     "titulo": "Operador de empilhadeira em cajamar sp",
+     "link": "https://www.empregos.com.br/vaga/12127439/operador-de-empilhadeira-em-cajamar-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127439/operador-de-empilhadeira-em-cajamar-sp"
     },
     {
-     "titulo": "Montador de estruturas metalicas em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127108/montador-de-estruturas-metalicas-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127108/montador-de-estruturas-metalicas-em-sao-jose-dos-campos-sp"
+     "titulo": "Lider de pereciveis loja em maua sp",
+     "link": "https://www.empregos.com.br/vaga/12127438/lider-de-pereciveis-loja-em-maua-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127438/lider-de-pereciveis-loja-em-maua-sp"
     },
     {
-     "titulo": "Mecanico de manutencao em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127107/mecanico-de-manutencao-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127107/mecanico-de-manutencao-em-taubate-sp"
+     "titulo": "Auxiliar geral pereciveis em cajamar sp",
+     "link": "https://www.empregos.com.br/vaga/12127437/auxiliar-geral-pereciveis-em-cajamar-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127437/auxiliar-geral-pereciveis-em-cajamar-sp"
     },
     {
-     "titulo": "Mecanico automotivo em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127106/mecanico-automotivo-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127106/mecanico-automotivo-em-sao-jose-dos-campos-sp"
+     "titulo": "Auxiliar geral pereciveis em maua sp",
+     "link": "https://www.empregos.com.br/vaga/12127436/auxiliar-geral-pereciveis-em-maua-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127436/auxiliar-geral-pereciveis-em-maua-sp"
     },
     {
-     "titulo": "Mecanico automotivo em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127105/mecanico-automotivo-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127105/mecanico-automotivo-em-taubate-sp"
+     "titulo": "Auxiliar de camara fria em braganca paulista sp",
+     "link": "https://www.empregos.com.br/vaga/12127435/auxiliar-de-camara-fria-em-braganca-paulista-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127435/auxiliar-de-camara-fria-em-braganca-paulista-sp"
     },
     {
-     "titulo": "Impressor digital em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127104/impressor-digital-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127104/impressor-digital-em-sao-jose-dos-campos-sp"
+     "titulo": "Tecnico de enfermagem uram unidade rapida de atendimento por motociclista em sao paulo sp",
+     "link": "https://www.empregos.com.br/vaga/12127434/tecnico-de-enfermagem-uram-unidade-rapida-de-atendimento-por-motociclista-em-sao-paulo-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127434/tecnico-de-enfermagem-uram-unidade-rapida-de-atendimento-por-motociclista-em-sao-paulo-sp"
     },
     {
-     "titulo": "Hidrojatista em sao jose dos campos sp",
-     "link": "https://www.empregos.com.br/vaga/12127103/hidrojatista-em-sao-jose-dos-campos-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127103/hidrojatista-em-sao-jose-dos-campos-sp"
+     "titulo": "Enfermeiro caps em sao paulo sp",
+     "link": "https://www.empregos.com.br/vaga/12127433/enfermeiro-caps-em-sao-paulo-sp",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127433/enfermeiro-caps-em-sao-paulo-sp"
     },
     {
-     "titulo": "Gerente de loja em taubate sp",
-     "link": "https://www.empregos.com.br/vaga/12127102/gerente-de-loja-em-taubate-sp",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.empregos.com.br/vaga/12127102/gerente-de-loja-em-taubate-sp"
+     "titulo": "Montador de torre de telecomunicacoes em primavera pa",
+     "link": "https://www.empregos.com.br/vaga/12127432/montador-de-torre-de-telecomunicacoes-em-primavera-pa",
+     "publicado": "2027-01-01",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.empregos.com.br/vaga/12127432/montador-de-torre-de-telecomunicacoes-em-primavera-pa"
     }
    ],
-   "actualizado": "2027-01-01T20:53:20.434Z"
+   "actualizado": "2027-01-02T01:59:56.609Z"
   },
   {
    "nome": "Trabalha Brasil",
@@ -343,6 +343,22 @@
    "nome": "RioVagas",
    "url": "https://riovagas.com.br/",
    "vagas": [
+    {
+     "titulo": "Vendedor(a) Interno – Prestação de Serviços – R$ 1.830,00 + Comissão – Pedra de Guaratiba – 2 vagas – Sem Experiência",
+     "link": "https://riovagas.com.br/riovagas/vendedor-interno-prestacao-de-servicos-r-1-83000-comissao-pedra-de-guaratiba-2-vagas-sem-experiencia/",
+     "publicado": "2027-01-01",
+     "validade": "2027-01-16",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://riovagas.com.br/riovagas/vendedor-interno-prestacao-de-servicos-r-1-83000-comissao-pedra-de-guaratiba-2-vagas-sem-experiencia/"
+    },
+    {
+     "titulo": "Analista de Qualidade e Administrativo – Saúde – R$ 4.150,00 – Ilha do Governador",
+     "link": "https://riovagas.com.br/riovagas/analista-de-qualidade-e-administrativo-saude-r-4-15000-ilha-do-governador/",
+     "publicado": "2027-01-01",
+     "validade": "2027-01-16",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://riovagas.com.br/riovagas/analista-de-qualidade-e-administrativo-saude-r-4-15000-ilha-do-governador/"
+    },
     {
      "titulo": "Churrasqueiro Profissional – Restaurante – Pretensão Salarial – São Gonçalo – 2 vagas",
      "link": "https://riovagas.com.br/riovagas/churrasqueiro-profissional-restaurante-pretensao-salarial-sao-goncalo-2-vagas/",
@@ -486,25 +502,9 @@
      "validade": "2027-01-16",
      "recolhida": "2027-01-01",
      "candidatura": "https://riovagas.com.br/riovagas/maitre-restaurante-pretensao-salarial-niteroi/"
-    },
-    {
-     "titulo": "Lavador(a) de Pratos – Restaurante – Pretensão Salarial – Niterói – 2 vagas",
-     "link": "https://riovagas.com.br/riovagas/lavador-de-pratos-restaurante-pretensao-salarial-niteroi-2-vagas/",
-     "publicado": "2027-01-01",
-     "validade": "2027-01-16",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://riovagas.com.br/riovagas/lavador-de-pratos-restaurante-pretensao-salarial-niteroi-2-vagas/"
-    },
-    {
-     "titulo": "Recepcionista – Pizzaria – Pretensão Salarial – São Gonçalo",
-     "link": "https://riovagas.com.br/riovagas/recepcionista-pizzaria-pretensao-salarial-sao-goncalo/",
-     "publicado": "2027-01-01",
-     "validade": "2027-01-16",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://riovagas.com.br/riovagas/recepcionista-pizzaria-pretensao-salarial-sao-goncalo/"
     }
    ],
-   "actualizado": "2027-01-01T20:53:29.040Z"
+   "actualizado": "2027-01-02T02:00:32.787Z"
   },
   {
    "nome": "PCI Concursos",
@@ -525,12 +525,156 @@
      "candidatura": "https://www.pciconcursos.com.br/noticias/banco-central-do-brasil-abre-concurso-com-100-vagas-de-auditor-no-df-rj-e-sp"
     }
    ],
-   "actualizado": "2027-01-01T20:53:31.965Z"
+   "actualizado": "2027-01-02T02:00:36.036Z"
   },
   {
    "nome": "Gupy",
    "url": "https://portal.gupy.io/",
    "vagas": [
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( NOSSA SENHORA DO O - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( NOSSA SENHORA DO O - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( NOSSA SENHORA DO O - SAO PAULO/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "|LOJAS RENNER| Assistente de Loja - LOJAS RENNER - SH DOM PEDRO CAMPINAS - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "|LOJAS RENNER| Fiscal de Loja - Parque shopping - Lojas Renner",
+     "link": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-01-15",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://lojasrenner.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( SAO GERALDO - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
+    {
+     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
+     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+     "publicado": "2027-01-01",
+     "validade": "2027-03-02",
+     "recolhida": "2027-01-02",
+     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
+    },
     {
      "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
      "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNTAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
@@ -546,153 +690,9 @@
      "validade": "2027-03-02",
      "recolhida": "2027-01-01",
      "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( AREA RURAL DE SÃO CARLOS - SAO CARLOS/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyNDgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE ( PARQUE LAUSANNE - VALINHOS/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMzIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE ( PARQUE LAUSANNE - VALINHOS/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE ( PARQUE LAUSANNE - VALINHOS/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMjksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( BELA VISTA - PORTO ALEGRE/RS) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMTMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE DE RESTAURANTE II ( BELA VISTA - PORTO ALEGRE/RS) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMTIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "|LOJAS CAMICADO| Assistente de Loja Intermitente - Taguatinga Shopping Brasília - Camicado",
-     "link": "https://camicadocarreiras.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-02-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://camicadocarreiras.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "|LOJAS CAMICADO| Jovem Aprendiz - Taguatinga Shopping - Brasília - Camicado",
-     "link": "https://camicadocarreiras.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-02-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://camicadocarreiras.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "APRENDIZ DE ATENDENTE DE RESTAURANTE ( JOQUEI CLUBE - FORTALEZA/CE) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTEyMDAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( SANTA CRUZ - RIO DE JANEIRO/RJ) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjUsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( VILA FLORIDA - GUARULHOS/SP) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( MARACANA - COLOMBO/PR) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - CURITIBA/PR) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjIsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - TRES LAGOAS/MS) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - TRES LAGOAS/MS) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNjAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( VILA VALQUEIRE - RIO DE JANEIRO/RJ) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( BAIRRO ALTO - CURITIBA/PR) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
-    },
-    {
-     "titulo": "ATENDENTE RESTAURANTE 12X36 ( CENTRO - CURITIBA/PR) - McDonald's Restaurante - Arcos Dorados",
-     "link": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-     "publicado": "2027-01-01",
-     "validade": "2027-03-02",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://restaurantemc.gupy.io/job/eyJqb2JJZCI6MTMwOTExNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"
     }
    ],
-   "actualizado": "2027-01-01T20:53:32.721Z"
+   "actualizado": "2027-01-02T02:00:36.881Z"
   },
   {
    "nome": "Sólides Vagas",
@@ -771,154 +771,21 @@
      "candidatura": "https://solonetwork.vagas.solides.com.br/vaga/971432"
     }
    ],
-   "actualizado": "2027-01-01T20:53:38.712Z"
+   "actualizado": "2027-01-02T02:00:43.978Z"
   },
   {
    "nome": "Catho",
    "url": "https://www.catho.com.br/vagas/",
    "vagas": [
     {
-     "titulo": "Gerente de Restaurante",
-     "link": "https://www.catho.com.br/vagas/gerente-de-restaurante/39913276",
+     "titulo": "Op Telemarketing Receptivo Seg a Sex",
+     "link": "https://www.catho.com.br/vagas/op-telemarketing-receptivo-seg-a-sex/39908050",
      "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/gerente-de-restaurante/39913276"
-    },
-    {
-     "titulo": "Projetista de Esquadrias de Alumínio",
-     "link": "https://www.catho.com.br/vagas/projetista-de-esquadrias-de-aluminio/39915021",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/projetista-de-esquadrias-de-aluminio/39915021"
-    },
-    {
-     "titulo": "Edital 01/2027 Enfermeiro (a) Eixo MaternoInfantil Americana SP - Hospital Municipal",
-     "link": "https://www.catho.com.br/vagas/edital-012027-enfermeiro-a-eixo-maternoinfantil-americana-sp-hospital-municipal/39908059",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/edital-012027-enfermeiro-a-eixo-maternoinfantil-americana-sp-hospital-municipal/39908059"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911505",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911505"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911506",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911506"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911507",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911507"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911508",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911508"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911509",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911509"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911510",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911510"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911511",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911511"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911512",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911512"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911513",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911513"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911514",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911514"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911515",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911515"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911516",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911516"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911517",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911517"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911518",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911518"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911519",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911519"
-    },
-    {
-     "titulo": "Dançarina de funk",
-     "link": "https://www.catho.com.br/vagas/dancarina-de-funk/39911520",
-     "publicado": "2027-01-01",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/dancarina-de-funk/39911520"
-    },
-    {
-     "titulo": "Auxiliar de limpeza 12x36 diurno (cajamar)",
-     "link": "https://www.catho.com.br/vagas/auxiliar-de-limpeza-12x36-diurno-cajamar/39900870",
-     "publicado": "2026-12-31",
-     "recolhida": "2027-01-01",
-     "candidatura": "https://www.catho.com.br/vagas/auxiliar-de-limpeza-12x36-diurno-cajamar/39900870"
+     "recolhida": "2027-01-02",
+     "candidatura": "https://www.catho.com.br/vagas/op-telemarketing-receptivo-seg-a-sex/39908050"
     }
    ],
-   "actualizado": "2027-01-01T20:53:39.373Z"
+   "actualizado": "2027-01-02T02:00:44.676Z"
   },
   {
    "nome": "CIEE",
@@ -1045,7 +912,7 @@
      "candidatura": "https://portal.ciee.org.br/"
     }
    ],
-   "actualizado": "2027-01-01T20:53:41.262Z"
+   "actualizado": "2027-01-02T02:00:46.643Z"
   },
   {
    "nome": "LinkedIn",
